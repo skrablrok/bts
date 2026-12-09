@@ -1,5 +1,0 @@
-/* BT Inženiring — global responsive tweaks (section rules live next to their sections) */
-@media (max-width: 560px) {
-  body { font-size: 16.5px; }
-  .btn { min-height: 50px; padding: 0 1.25rem; }
-}

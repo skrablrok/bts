@@ -1,0 +1,12 @@
+# Interni dokumenti in delovne mape – ostanejo na računalniku, ne gredo na GitHub
+CLIENT_*.md
+PROJECT_STATUS.md
+*.docx
+_backup*/
+_tmp_pregled/
+_arhiv_neuporabljeno/
+_verzija_2_katalog/
+.claude/
+.vscode/
+3d/*.blend
+3d/blender/
