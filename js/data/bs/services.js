@@ -30,7 +30,7 @@ BTS.services = [
       "tag": "O usluzi",
       "title": "Ograda koja se slaže s objektom",
       "paragraphs": [
-        "Ograda štiti, a ujedno je posjetilac primijeti među prvima. Zato je crtamo za konkretan balkon, stepenište ili dvorište: visinu, razmak ispune i način pričvršćivanja određujemo na obilasku, a linije usklađujemo s fasadom i vratima.",
+        "Ograda pruža sigurnost, a ujedno je jedna od prvih stvari koje posjetilac primijeti. Zato je crtamo za konkretan balkon, stepenište ili dvorište: visinu, razmak ispune i način pričvršćivanja određujemo na obilasku, a linije usklađujemo s fasadom i vratima.",
         "Materijal i površinsku obradu biramo zajedno s Vama, u skladu s objektom i okolinom."
       ]
     },
@@ -287,7 +287,7 @@ BTS.services = [
     "name": "Nadstrešnice",
     "navName": "Nadstrešnice",
     "seo": {
-      "title": "Nadstrešnice i nadstrešnice za auto | BT Inženiring – Grupacija BTINOX",
+      "title": "Nadstrešnice za ulaze, dvorišta i automobile | BT Inženiring – Grupacija BTINOX",
       "description": "Čelične nadstrešnice po mjeri – nadstrešnice za auto, ulazne nadstrešnice i natkrivanja dvorišta za kuće i industriju. Mjerenje, izrada i montaža."
     },
     "hero": {
@@ -306,7 +306,7 @@ BTS.services = [
       "tag": "O usluzi",
       "title": "Krov koji se slaže s objektom",
       "paragraphs": [
-        "Nadstrešnica je često prvo što posjetilac primijeti. Zato je crtamo za konkretan objekat – s linijama koje se slažu s fasadom, ogradom i vratima, i s konstrukcijom dimenzioniranom za snijeg i vjetar na lokaciji.",
+        "Nadstrešnica je često prvo što posjetilac primijeti. Zato je crtamo za konkretan objekat – s linijama koje se slažu s fasadom, ogradom i vratima, i s konstrukcijom dimenzionisanom za snijeg i vjetar na lokaciji.",
         "Noseću konstrukciju izrađujemo od čeličnih profila, a pokrov i površinsku obradu biramo zajedno s Vama."
       ]
     },
@@ -360,7 +360,7 @@ BTS.services = [
     "applications": [
       "Porodične kuće i garaže",
       "Ulazi u poslovne objekte",
-      "Parkinzi firmi",
+      "Parkinzi kompanija",
       "Utovarne rampe i dvorišta"
     ],
     "technical": [
@@ -398,13 +398,13 @@ BTS.services = [
     "photo": {
       "src": "../slike/storitve/nadstreski.jpg",
       "small": "../slike/storitve/nadstreski-1200.jpg",
-      "alt": "Čelična nadstrešnica za auto s drvenim stropom pored moderne kuće",
+      "alt": "Čelična nadstrešnica za auto s drvenim plafonom pored moderne kuće",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
       "image": "../3d/scene/nadstresek_avto.jpg",
-      "alt": "Nadstrešnica za auto sa stropom od letvica",
+      "alt": "Nadstrešnica za auto s plafonom od letvica",
       "dim": "3 200 × 5 400 mm",
       "text": "Nadstrešnice za auto, ulazne nadstrešnice i natkrivanja dvorišta po mjeri objekta.",
       "tags": "Nadstrešnice · ulazi · dvorišta"
@@ -485,7 +485,7 @@ BTS.services = [
         },
         {
           "title": "Protuklizna gazišta",
-          "text": "Na vanjskim i industrijskim stepenicama pobrinemo se za protuklizna gazišta."
+          "text": "Na vanjskim i industrijskim stepenicama osiguravamo protuklizna gazišta."
         },
         {
           "title": "Stepenice i ograda zajedno",
@@ -735,7 +735,7 @@ BTS.services = [
         },
         {
           "title": "Čelični nosači i okviri",
-          "text": "Nosači za ojačanje objekata, mostiće te oslonci za mašine i instalacije."
+          "text": "Nosači za ojačanje objekata, mostići te oslonci za mašine i instalacije."
         },
         {
           "title": "Fasadne podkonstrukcije i obloge",

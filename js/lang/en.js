@@ -29,6 +29,7 @@ window.BTS_I18N = {
  "Zapri meni": "Close menu",
  "Odpri meni": "Open menu",
  "Izberite …": "Choose …",
+ "Drugo": "Other",
  "Matična št.": "Reg. no.",
  "Ilustracija": "Illustration",
  "Ilustrativna fotografija": "Illustrative photo",
@@ -38,6 +39,7 @@ window.BTS_I18N = {
  "Izvedba": "Completed work",
  "Vizualizacija": "Visualisation",
  "Imetnik:": "Holder:",
+ "Zemljevid": "Map",
  "Države": "Countries",
  "Regije": "Regions",
  "Kraji": "Towns",
@@ -92,6 +94,5 @@ window.BTS_I18N = {
  "E-pošta": "Email",
  "Delovni čas": "Working hours",
  "Del skupine": "Part of the group",
- "Zemljevid": "Map",
  "Navodila za pot": "Directions"
 };

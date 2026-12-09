@@ -11,15 +11,15 @@ BTS.company = {
     "shortName": "BTINOX",
     "url": "https://btinox.si",
     "logo": "../index/btinox_logo.png",
-    "relation": "inženjerski i proizvodni partner firme BTINOX d.o.o.",
+    "relation": "inženjerski i proizvodni partner kompanije BTINOX d.o.o.",
     "confirmed": false
   },
-  "shortDescription": "Bravarski radovi i čelične konstrukcije po mjeri. Inženjerski i proizvodni partner firme BTINOX d.o.o.",
+  "shortDescription": "Bravarski radovi i čelične konstrukcije po mjeri. Inženjerski i proizvodni partner kompanije BTINOX d.o.o.",
   "about": {
     "confirmed": false,
     "lead": "Izrađujemo čelične elemente koji su <em>precizno izmjereni, čisto zavareni i pravilno montirani</em> – od jedne ograde ispred kuće do protupožarnih stepenica na proizvodnoj hali.",
     "body": [
-      "BT Inženiring d.o.o. je inženjerski i proizvodni partner firme BTINOX d.o.o. Zajedno izvodimo bravarske radove, čelične konstrukcije i proizvode od nehrđajućeg čelika – od prvog crteža do montaže na objektu.",
+      "BT Inženiring d.o.o. je inženjerski i proizvodni partner kompanije BTINOX d.o.o. Zajedno izvodimo bravarske radove, čelične konstrukcije i proizvode od nehrđajućeg čelika – od prvog crteža do montaže na objektu.",
       "Zavarujemo po certificiranom postupku zavarivanja grupacije. Od obilaska i crteža do primopredaje objekta vodi Vas ista osoba."
     ]
   },
@@ -64,7 +64,7 @@ BTS.company = {
   "machinery": {
     "items": []
   },
-  "certificationsNote": "Certifikati su izdati firmi BTINOX d.o.o., u okviru koje djelujemo.",
+  "certificationsNote": "Certifikati su izdati kompaniji BTINOX d.o.o., u okviru koje djelujemo.",
   "certifications": [
     {
       "name": "Certifikat za zavarivanje",

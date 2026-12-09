@@ -90,7 +90,7 @@
     fill('[data-svc-options]', '<option value="" selected>' + tx('Izberite …') + '</option>' + liveServices.map(function (s) {
       var sel = page === 'service' && document.body.getAttribute('data-service') === s.id ? ' selected' : '';
       return '<option' + sel + '>' + esc(s.name) + '</option>';
-    }).join('') + '<option>Drugo</option>');
+    }).join('') + '<option>' + tx('Drugo') + '</option>');
     // mark current page in nav
     var here = location.pathname.split('/').pop() || 'index.html';
     $$('.nav__links a, .nav__submenu a, .mob-menu a, .footer a').forEach(function (a) {
@@ -220,7 +220,7 @@
     var cities = (L.cities || []).slice();
     if (L.includeProjectLocations) P.forEach(function (p) { if (p.published && has(p.location) && cities.indexOf(p.location) < 0) cities.push(p.location); });
     var offices = (K.addresses || []).map(function (a) {
-      return '<li class="loc__office"><b>' + esc(a.label) + '</b><span>' + addrLine(a) + '</span><a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(a.street + ', ' + a.postalCode + ' ' + a.city + (a.countryName ? ', ' + a.countryName : '')) + '">Zemljevid</a></li>';
+      return '<li class="loc__office"><b>' + esc(a.label) + '</b><span>' + addrLine(a) + '</span><a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(a.street + ', ' + a.postalCode + ' ' + a.city + (a.countryName ? ', ' + a.countryName : '')) + '">' + tx('Zemljevid') + '</a></li>';
     }).join('');
     var groups = [[tx('Države'), L.countries], [tx('Regije'), L.regions], [tx('Kraji'), cities]].filter(function (g) { return has(g[1]); });
     var coverage = has(L.coverageText) ? '<p class="loc__lead">' + esc(L.coverageText) + '</p>' : miss('Kje delate? (vsa Slovenija / regije / tujina)');
