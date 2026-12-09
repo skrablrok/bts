@@ -1,10 +1,11 @@
 /* hero3d.js — BT Inženiring full-bleed 3D showroom
    Models: Blender (3d/bts_hero.blend) → glTF. Lighting: studio HDR rendered in the same file.
    Each model stays at real size; the camera re-frames itself per model.
-   Auto turntable, drag to rotate, rail tabs to switch, photo fallback on small screens. */
-import * as THREE from 'three';
-import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
-import { RGBELoader } from 'three/addons/loaders/RGBELoader.js';
+   Auto turntable, drag to rotate, rail tabs to switch.
+   Hitrost: three.js in modeli se naložijo šele po naložitvi strani (prej se vidi fotografija),
+   modeli so stisnjeni (meshopt), naloži se samo trenutni + naslednji model.
+   Telefoni: nižja ločljivost, manjše sence, 30 sličic/s. Varčevanje s podatki / brez WebGL → fotografija. */
+let THREE, GLTFLoader, RGBELoader, MeshoptDecoder;
 
 const stage = document.getElementById('heroCanvas3d');
 const tabs = [...document.querySelectorAll('.showcase__tab')];
@@ -39,17 +40,24 @@ function webglOK() {
   try { const c = document.createElement('canvas'); return !!(c.getContext('webgl2') || c.getContext('webgl')); }
   catch (e) { return false; }
 }
-const wants3D = () => innerWidth > 760 && webglOK();
+const conn = navigator.connection || {};
+const saveData = !!conn.saveData || /(^|-)2g$/.test(conn.effectiveType || '');
+const MOBILE = matchMedia('(max-width: 760px), (pointer: coarse)').matches;
+const wants3D = () => !saveData && webglOK();
 
-if (stage && wants3D()) init();
-else if (stage) {
-  const onResize = () => { if (wants3D()) { removeEventListener('resize', onResize); init(); } };
-  addEventListener('resize', onResize, { passive: true });
-  if (!REDUCED) setInterval(() => {
-    if (switchTo) return;
-    current = (current + 1) % MODELS.length; setTabs(current); showStill(current);
-  }, HOLD * 1000);
+// until the 3D scene is ready, the photo cycles through the models
+if (stage && !REDUCED) setInterval(() => {
+  if (switchTo) return;
+  current = (current + 1) % MODELS.length; setTabs(current); showStill(current);
+}, HOLD * 1000);
+
+// start 3D only after the page (text, photo, fonts) has loaded
+function start() {
+  if (!stage || !wants3D()) return;
+  const go = () => init().catch(() => {});
+  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200);
 }
+if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 
 function radialTexture(inner, outer) {
   const c = document.createElement('canvas'); c.width = c.height = 512;
@@ -60,14 +68,20 @@ function radialTexture(inner, outer) {
   return new THREE.CanvasTexture(c);
 }
 
-function init() {
-  const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
-  renderer.setPixelRatio(Math.min(devicePixelRatio, 1.75));
+async function init() {
+  [THREE, { GLTFLoader }, { RGBELoader }, { MeshoptDecoder }] = await Promise.all([
+    import('three'),
+    import('three/addons/loaders/GLTFLoader.js'),
+    import('three/addons/loaders/RGBELoader.js'),
+    import('three/addons/libs/meshopt_decoder.module.js'),
+  ]);
+  const renderer = new THREE.WebGLRenderer({ antialias: !MOBILE || devicePixelRatio < 2, powerPreference: MOBILE ? 'default' : 'high-performance' });
+  renderer.setPixelRatio(Math.min(devicePixelRatio, MOBILE ? 1.5 : 1.75));
   renderer.setClearColor(0x0a0f1e, 1);
   renderer.toneMapping = THREE.AgXToneMapping;
   renderer.toneMappingExposure = 1.3;
   renderer.shadowMap.enabled = true;
-  renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+  renderer.shadowMap.type = MOBILE ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
   stage.appendChild(renderer.domElement);
 
   const scene = new THREE.Scene();
@@ -85,7 +99,7 @@ function init() {
   const key = new THREE.DirectionalLight(0xffe9d2, 3.0);           // warm late-afternoon key
   key.position.set(7, 8, 7);
   key.castShadow = true;
-  key.shadow.mapSize.set(2048, 2048);
+  key.shadow.mapSize.set(MOBILE ? 1024 : 2048, MOBILE ? 1024 : 2048);
   Object.assign(key.shadow.camera, { left: -7, right: 7, top: 7, bottom: -7, near: 1, far: 30 });
   key.shadow.radius = 5; key.shadow.bias = -0.0004; key.shadow.normalBias = 0.025;
   scene.add(key);
@@ -97,7 +111,7 @@ function init() {
   const texL = new THREE.TextureLoader();
   const concCol = texL.load('3d/tex/conc_col.jpg'); concCol.colorSpace = THREE.SRGBColorSpace;
   const concNrm = texL.load('3d/tex/conc_nrm.jpg');
-  [concCol, concNrm].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); t.anisotropy = 8; });
+  [concCol, concNrm].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); t.anisotropy = MOBILE ? 4 : 8; });
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(13, 64),
     new THREE.MeshStandardMaterial({
@@ -113,6 +127,7 @@ function init() {
   scene.add(turntable);
 
   const loader = new GLTFLoader();
+  loader.setMeshoptDecoder(MeshoptDecoder);
   const slots = MODELS.map(() => ({ root: null, mats: [], radius: 3, height: 2, loading: null }));
 
   function addWall(root, backZ, topY) {
@@ -184,7 +199,8 @@ function init() {
     const s = slots[i];
     const fovV = THREE.MathUtils.degToRad(camera.fov);
     const fitH = (s.height * 0.62) / Math.tan(fovV / 2);
-    const fitW = (s.radius * 1.15) / (Math.tan(fovV / 2) * camera.aspect * 0.5);
+    const half = camera.aspect < 1 ? 0.95 : 0.5;     // phones: the model may use the full width
+    const fitW = (s.radius * 1.15) / (Math.tan(fovV / 2) * camera.aspect * half);
     camGoal.dist = Math.max(fitH, fitW, 5.4) * 0.95;
     camGoal.look = s.height * 0.45;
     camGoal.h = s.height * 0.55 + camGoal.dist * 0.12;
@@ -200,6 +216,7 @@ function init() {
       if (user) idleT = 0;
       current = i; setTabs(i);
       frameFor(i);
+      load((i + 1) % MODELS.length);               // prefetch only the next model
     });
   }
   switchTo = activate;
@@ -219,6 +236,8 @@ function init() {
     camera.aspect = w / h;
     // push the model into the right part of the frame, away from the headline
     camera.filmOffset = w > 1100 ? -7.5 : w > 760 ? -5 : 0;
+    // phones: the headline covers the top, so move the model into the lower part of the frame
+    if (w <= 760) camera.setViewOffset(w, h, 0, -h * 0.25, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
     if (shown >= 0) frameFor(shown);
   }
@@ -229,10 +248,13 @@ function init() {
   new IntersectionObserver((e) => { onScreen = e[0].isIntersecting; }, { threshold: 0.01 }).observe(stage);
 
   const clock = new THREE.Clock();
+  const minStep = MOBILE ? 1 / 31 : 0;              // phones: ~30 fps saves battery
+  let acc = 0;
   const ease = (x) => x * x * (3 - 2 * x);
   function frame() {
     requestAnimationFrame(frame);
-    const raw = clock.getDelta();
+    let raw = clock.getDelta();
+    if (minStep) { acc += raw; if (acc < minStep) return; raw = acc; acc = 0; }
     const dt = Math.min(raw, 0.05);
     const dtF = Math.min(raw, 0.25);              // fades/camera use real time, even on slow GPUs
     if (!onScreen || document.hidden) return;
@@ -258,6 +280,7 @@ function init() {
     camState.look += (camGoal.look - camState.look) * k;
     camera.position.set(0, camState.h + hs * camState.dist * 0.35, camState.dist * (1 + hs * 0.25));
     camera.lookAt(0, camState.look, 0);
+    scene.fog.near = camState.dist + 5; scene.fog.far = camState.dist + 21;   // fog follows the camera distance
 
     if (!REDUCED && fadeT >= 1 && idleT > 4) {
       holdT += dt;
@@ -274,6 +297,5 @@ function init() {
     Object.assign(camState, camGoal);
     stage.classList.add('is-3d');
     frame();
-    setTimeout(() => MODELS.forEach((_, i) => load(i)), 1500);
   });
 }
