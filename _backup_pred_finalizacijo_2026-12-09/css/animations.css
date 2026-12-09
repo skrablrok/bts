@@ -1,0 +1,115 @@
+/* BT Inženiring — motion: one quiet fade-in */
+.js .reveal { opacity: 0; transform: translateY(18px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js .reveal.visible { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .js .reveal { opacity: 1; transform: none; transition: none; } }
+
+/* ================= scroll effects (js/scrollfx.js) ================= */
+
+/* 2 — headings: outline that fills with solid ink as you scroll */
+.fx .fx-fill {
+  color: transparent;
+  -webkit-text-stroke: 1.2px var(--fx-ink, var(--ink));
+  background: linear-gradient(90deg, var(--fx-ink, var(--ink)) var(--fill, 0%), transparent var(--fill, 0%));
+  -webkit-background-clip: text;
+  background-clip: text;
+}
+.fx .section-head--light .fx-fill, .fx .feature__body .fx-fill,
+.fx .cta-band .fx-fill, .fx .cta-banner .fx-fill,
+.fx .features-section .fx-fill, .fx .about-page-values .fx-fill { --fx-ink: #fff; }
+
+/* 3 — tiles: image wipes up, then the dimension line draws */
+.fx .tile .tile__img { clip-path: inset(100% 0 0 0); transition: clip-path 1s cubic-bezier(.7, 0, .2, 1); }
+.fx .tile .tile__img img { transform: scale(1.18); transition: transform 1.4s cubic-bezier(.2, .7, .2, 1); }
+.fx .tile.in .tile__img { clip-path: inset(0 0 0 0); }
+.fx .tile.in .tile__img img { transform: scale(1); }
+.fx .tile.in:hover .tile__img img { transform: scale(1.04); transition-duration: .7s; }
+.fx .tiles .tile:nth-child(3n+2) .tile__img { transition-delay: .12s; }
+.fx .tiles .tile:nth-child(3n+3) .tile__img { transition-delay: .24s; }
+
+.dim { position: relative; height: 26px; margin-top: 10px; display: flex; align-items: center; justify-content: center; }
+.dim__line {
+  position: absolute; left: 0; right: 0; top: 50%; height: 1px;
+  background: var(--accent);
+  transform-origin: center; transform: scaleX(0);
+  transition: transform .9s cubic-bezier(.6, 0, .2, 1) .7s;
+}
+.dim__line::before, .dim__line::after {          /* end ticks + arrowheads */
+  content: ''; position: absolute; top: -6px; width: 1px; height: 13px; background: var(--accent);
+}
+.dim__line::before { left: 0; } .dim__line::after { right: 0; }
+.dim__label {
+  position: relative;
+  background: var(--bg); padding: 0 .6rem;
+  font-size: 12px; font-weight: 700; letter-spacing: .12em; color: var(--accent);
+  opacity: 0; transform: translateY(4px);
+  transition: opacity .4s ease 1.45s, transform .4s ease 1.45s;
+}
+.tile.in .dim__line, .fx-off .dim__line { transform: scaleX(1); }
+.tile.in .dim__label, .fx-off .dim__label { opacity: 1; transform: none; }
+.tile .tile__body { padding-top: .75rem; }
+
+/* 4 — velocity marquee */
+.marquee { overflow: hidden; padding: clamp(1.5rem, 3vw, 2.5rem) 0; background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.marquee + .marquee { border-top: 0; padding-top: 0; }
+.marquee__track { display: flex; width: max-content; will-change: transform; }
+.marquee__track span {
+  font-size: clamp(44px, 7.5vw, 120px); font-weight: 800; font-stretch: 125%;
+  text-transform: uppercase; line-height: 1; letter-spacing: -.02em;
+  white-space: nowrap; padding-right: .45em;
+}
+.marquee__track span:nth-child(odd) { color: transparent; -webkit-text-stroke: 1.5px var(--ink); }
+.marquee__track span:nth-child(even) { color: var(--ink); }
+.marquee__track span i { font-style: normal; color: var(--accent); -webkit-text-stroke: 0; padding-left: .45em; }
+.marquee--dark { background: var(--dark); border-color: var(--dark); }
+.marquee--dark .marquee__track span:nth-child(odd) { -webkit-text-stroke-color: rgba(255,255,255,.55); }
+.marquee--dark .marquee__track span:nth-child(even) { color: #fff; }
+
+/* 5 — odometer digits */
+.odo { display: inline-block; position: relative; height: 1em; line-height: 1; overflow: hidden; vertical-align: top; }
+.odo__col { display: block; white-space: pre; line-height: 1; transform: translateY(0); }
+.fx .in .odo__col, .fx-off .odo__col { transform: translateY(calc(var(--d) * -1em)); transition: transform 1.6s cubic-bezier(.2, .8, .2, 1); }
+.odo__sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.figure__num { line-height: 1; }
+
+/* 6 — quality block */
+.feature__img img { transform-origin: 40% 60%; will-change: transform; }
+.fx .checks li { opacity: 0; transform: translateX(-16px); transition: opacity .5s ease, transform .6s cubic-bezier(.2, .7, .2, 1); }
+.fx .checks.in li { opacity: 1; transform: none; }
+.fx .checks.in li:nth-child(2) { transition-delay: .12s; }
+.fx .checks.in li:nth-child(3) { transition-delay: .24s; }
+
+/* 7 — weld seam across the process steps */
+.steps { position: relative; }
+.steps::before {
+  content: ''; position: absolute; left: 0; right: 0; top: -14px; height: 3px;
+  background: linear-gradient(90deg, var(--accent), var(--accent-lt));
+  transform-origin: left; transform: scaleX(var(--weld, 0));
+  box-shadow: 0 0 14px rgba(122,170,255,.0);
+}
+.fx .steps::after {                               /* the hot spark at the tip */
+  content: ''; position: absolute; top: -18px; left: calc(var(--weld, 0) * 100% - 5px);
+  width: 11px; height: 11px; border-radius: 50%;
+  background: #fff; box-shadow: 0 0 0 3px var(--accent-lt), 0 0 22px 6px rgba(122,170,255,.85);
+  opacity: var(--spark, 0);
+  transition: opacity .3s ease;
+}
+.fx .step { border-top-color: var(--rule); transition: border-color .4s ease; }
+.fx .step.on { border-top-color: var(--ink); }
+.fx .step .step__num { transition: color .5s ease; }
+.fx .step.on .step__num { color: var(--accent); }
+
+/* 8 — page hero parallax room */
+.fx .page-hero__bg { will-change: transform; }
+
+/* generic stagger for grids that only fade */
+.fx .clients li, .fx .type-card, .fx .svc-card, .fx .feat-card, .fx .value-card { opacity: 0; transform: translateY(14px); transition: opacity .6s ease, transform .6s cubic-bezier(.2, .7, .2, 1), border-color .2s ease, background-color .2s ease; }
+.fx .clients.in li, .fx .type-card.in, .fx .svc-card.in, .fx .feat-card.in, .fx .value-card.in { opacity: 1; transform: none; }
+.fx .clients.in li:nth-child(5n+2) { transition-delay: .06s; } .fx .clients.in li:nth-child(5n+3) { transition-delay: .12s; }
+.fx .clients.in li:nth-child(5n+4) { transition-delay: .18s; } .fx .clients.in li:nth-child(5n+5) { transition-delay: .24s; }
+
+/* photo slots: same wipe as the tiles */
+.fx .shot img { clip-path: inset(100% 0 0 0); transition: clip-path 1s cubic-bezier(.7, 0, .2, 1), transform .8s cubic-bezier(.2,.7,.2,1); }
+.fx .shot.in img { clip-path: inset(0 0 0 0); }
+.fx .shot:nth-child(2) img { transition-delay: .1s, 0s; } .fx .shot:nth-child(3) img { transition-delay: .2s, 0s; }
+.fx .shot:nth-child(4) img { transition-delay: .3s, 0s; } .fx .shot:nth-child(5) img { transition-delay: .15s, 0s; } .fx .shot:nth-child(6) img { transition-delay: .25s, 0s; }
+.fx .photo-band img { will-change: transform; }

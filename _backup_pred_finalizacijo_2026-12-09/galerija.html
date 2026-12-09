@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="sl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Galerija | BT Inženiring – Skupina BTINOX</title>
+    <meta name="description" content="Galerija izvedenih del BT Inženiring – ograje, stopnice, požarne stopnice, drsna vrata in jeklene konstrukcije.">
+    <meta name="author" content="SKRABLWEB">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="css/base.css">
+    <link rel="stylesheet" href="css/nav.css">
+    <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <link rel="stylesheet" href="css/animations.css">
+    <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+    <div class="topbar">
+        <div class="topbar__inner">
+            <ul class="topbar__list topbar__list--left">
+                <li><a class="topbar__group" href="https://btinox.si" target="_blank" rel="noopener">Član skupine <b>BTINOX</b> ↗</a></li>
+                <li>Certificirano varjenje <b>SIST EN 1090-2 · EXC 2</b></li>
+                <li>Pon–pet 7.00–16.00</li>
+            </ul>
+            <ul class="topbar__list">
+                <li><a href="tel:+38630391432"><b>+386 30 391 432</b></a></li>
+                <li><a href="mailto:info@btinox.si">info@btinox.si</a></li>
+            </ul>
+        </div>
+    </div>
+
+    <nav class="nav" id="nav">
+        <div class="nav__container">
+            <div class="nav__logo-group">
+                <a href="index.html" class="nav__logo"><img src="index/bts_logo.png" alt="BT Inženiring"></a>
+                <span class="nav__logo-divider"></span>
+                <a href="https://btinox.si" target="_blank" rel="noopener" class="nav__logo nav__logo--partner" aria-label="BTINOX d.o.o."><img src="index/btinox_logo.png" alt="BTINOX"></a>
+            </div>
+            <ul class="nav__links" id="navLinks">
+                <li class="has-dropdown">
+                    <a href="index.html#storitve" class="nav__link">Storitve <span class="chev" aria-hidden="true">▾</span></a>
+                    <ul class="nav__submenu">
+                        <li><a href="ograje.html">Ograje</a></li>
+                        <li><a href="stopnice.html">Stopnice</a></li>
+                        <li><a href="pozarne-stopnice.html">Požarne stopnice</a></li>
+                        <li><a href="drsna-vrata.html">Drsna vrata</a></li>
+                        <li><a href="konstrukcije.html">Jeklene konstrukcije</a></li>
+                        <li><a href="kljucavnicarska-dela.html">Ključavničarska dela</a></li>
+                    </ul>
+                </li>
+                <li><a href="o-nas.html" class="nav__link">O nas</a></li>
+                <li><a href="projekti.html" class="nav__link">Projekti</a></li>
+                <li><a href="galerija.html" class="nav__link" aria-current="page">Galerija</a></li>
+                <li><a href="kontakt.html" class="nav__link nav__link--cta">Povpraševanje</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Meni"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <ul>
+            <li><a href="index.html" class="mob-link">Domov</a></li>
+            <li>
+                <button class="mob-dropdown-toggle">Storitve <span class="chev" aria-hidden="true">▾</span></button>
+                <ul class="mob-submenu">
+                    <li><a href="ograje.html" class="mob-sublink">Ograje</a></li>
+                    <li><a href="stopnice.html" class="mob-sublink">Stopnice</a></li>
+                    <li><a href="pozarne-stopnice.html" class="mob-sublink">Požarne stopnice</a></li>
+                    <li><a href="drsna-vrata.html" class="mob-sublink">Drsna vrata</a></li>
+                    <li><a href="konstrukcije.html" class="mob-sublink">Jeklene konstrukcije</a></li>
+                    <li><a href="kljucavnicarska-dela.html" class="mob-sublink">Ključavničarska dela</a></li>
+                </ul>
+            </li>
+            <li><a href="o-nas.html" class="mob-link">O nas</a></li>
+            <li><a href="projekti.html" class="mob-link">Projekti</a></li>
+            <li><a href="galerija.html" class="mob-link">Galerija</a></li>
+            <li><a href="kontakt.html" class="mob-link">Kontakt</a></li>
+        </ul>
+    </div>
+    <div class="mob-overlay" id="mobOverlay"></div>
+
+
+    <section class="page-hero ">
+        <div class="page-hero__bg" style="background-image: url('3d/scene/ograja.jpg');"></div>
+        <div class="page-hero__overlay"></div>
+        <div class="page-hero__content container">
+            <nav class="breadcrumb" aria-label="Drobtine"><a href="index.html">Domov</a><span class="breadcrumb__sep">/</span><span aria-current="page">Galerija</span></nav>
+            <h1 class="page-hero__title">Galerija</h1>
+            <p class="page-hero__sub">Izvedeni projekti in vizualizacije tipičnih izvedb – ograje, stopnice, vrata in jeklene konstrukcije.</p>
+            
+        </div>
+        
+    </section>
+
+    <section class="sec">
+        <div class="container">
+            <div class="filter-bar" role="toolbar" aria-label="Filter galerije"><button class="filter-btn active" data-filter="all">Vse</button><button class="filter-btn" data-filter="ograje">Ograje</button><button class="filter-btn" data-filter="stopnice">Stopnice</button><button class="filter-btn" data-filter="pozarne">Požarne stopnice</button><button class="filter-btn" data-filter="vrata">Drsna vrata</button><button class="filter-btn" data-filter="konstrukcije">Konstrukcije</button><button class="filter-btn" data-filter="kljucavnicarska">Ključavničarska dela</button></div>
+            <!-- FOTO: slike/galerija/<kategorija>-1.jpg … -3.jpg  (kategorije: ograje, stopnice, pozarne, vrata, konstrukcije, kljucavnicarska)
+                 Fotografije se prikažejo pred vizualizacijami; prazna mesta se ne prikažejo. -->
+            <div class="ggrid" data-filter-target="category" data-lightbox>
+                <figure class="gitem slot" data-slot data-category="ograje">
+                    <img src="slike/galerija/ograje-1.jpg" alt="Ograje – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Ograje</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="ograje">
+                    <img src="slike/galerija/ograje-2.jpg" alt="Ograje – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Ograje</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="ograje">
+                    <img src="slike/galerija/ograje-3.jpg" alt="Ograje – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Ograje</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="stopnice">
+                    <img src="slike/galerija/stopnice-1.jpg" alt="Stopnice – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Stopnice</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="stopnice">
+                    <img src="slike/galerija/stopnice-2.jpg" alt="Stopnice – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Stopnice</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="stopnice">
+                    <img src="slike/galerija/stopnice-3.jpg" alt="Stopnice – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Stopnice</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="pozarne">
+                    <img src="slike/galerija/pozarne-1.jpg" alt="Požarne stopnice – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Požarne stopnice</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="pozarne">
+                    <img src="slike/galerija/pozarne-2.jpg" alt="Požarne stopnice – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Požarne stopnice</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="pozarne">
+                    <img src="slike/galerija/pozarne-3.jpg" alt="Požarne stopnice – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Požarne stopnice</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="vrata">
+                    <img src="slike/galerija/vrata-1.jpg" alt="Drsna vrata – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Drsna vrata</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="vrata">
+                    <img src="slike/galerija/vrata-2.jpg" alt="Drsna vrata – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Drsna vrata</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="vrata">
+                    <img src="slike/galerija/vrata-3.jpg" alt="Drsna vrata – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Drsna vrata</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="konstrukcije">
+                    <img src="slike/galerija/konstrukcije-1.jpg" alt="Konstrukcije – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Konstrukcije</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="konstrukcije">
+                    <img src="slike/galerija/konstrukcije-2.jpg" alt="Konstrukcije – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Konstrukcije</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="konstrukcije">
+                    <img src="slike/galerija/konstrukcije-3.jpg" alt="Konstrukcije – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Konstrukcije</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="kljucavnicarska">
+                    <img src="slike/galerija/kljucavnicarska-1.jpg" alt="Ključavničarska dela – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Ključavničarska dela</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="kljucavnicarska">
+                    <img src="slike/galerija/kljucavnicarska-2.jpg" alt="Ključavničarska dela – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Ključavničarska dela</figcaption>
+                </figure>
+                <figure class="gitem slot" data-slot data-category="kljucavnicarska">
+                    <img src="slike/galerija/kljucavnicarska-3.jpg" alt="Ključavničarska dela – izveden projekt" loading="lazy" data-size="1600 × 1200">
+                    <figcaption>Ključavničarska dela</figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="vrata">
+                    <img src="3d/scene/drsna_vrata_zaluzija.jpg" alt="Samonosna drsna vrata z žaluzijskim polnilom – vizualizacija" loading="lazy">
+                    <figcaption>Samonosna drsna vrata z žaluzijskim polnilom <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="ograje">
+                    <img src="3d/scene/ograja_panel.jpg" alt="Ograjni panel s ploskimi deskami – vizualizacija" loading="lazy">
+                    <figcaption>Ograjni panel s ploskimi deskami <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="konstrukcije">
+                    <img src="3d/scene/nadstresek_avto.jpg" alt="Nadstrešek za avto z letvičnim stropom – vizualizacija" loading="lazy">
+                    <figcaption>Nadstrešek za avto z letvičnim stropom <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="pozarne">
+                    <img src="3d/scene/ploscad_stopnice.jpg" alt="Požarne stopnice s ploščadjo – vizualizacija" loading="lazy">
+                    <figcaption>Požarne stopnice s ploščadjo <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="ograje">
+                    <img src="3d/scene/ograja.jpg" alt="Lamelna ograja, RAL 7016 – vizualizacija" loading="lazy">
+                    <figcaption>Lamelna ograja, RAL 7016 <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="stopnice">
+                    <img src="3d/scene/stopnice.jpg" alt="Stopnice s centralnim nosilcem in hrastovimi nastopi – vizualizacija" loading="lazy">
+                    <figcaption>Stopnice s centralnim nosilcem in hrastovimi nastopi <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="pozarne">
+                    <img src="3d/scene/pozarne_stopnice.jpg" alt="Vroče cinkane požarne stopnice – vizualizacija" loading="lazy">
+                    <figcaption>Vroče cinkane požarne stopnice <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="vrata">
+                    <img src="3d/scene/drsna_vrata.jpg" alt="Samonosna drsna vrata – vizualizacija" loading="lazy">
+                    <figcaption>Samonosna drsna vrata <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="konstrukcije">
+                    <img src="3d/scene/nadstresek.jpg" alt="Konzolni nadstrešek s steklom – vizualizacija" loading="lazy">
+                    <figcaption>Konzolni nadstrešek s steklom <em>Vizualizacija</em></figcaption>
+                </figure>
+                <figure class="gitem gitem--render" data-category="kljucavnicarska">
+                    <img src="3d/scene/vhodna_vrata.jpg" alt="Vhodna vrata z nabiralnikom iz corten jekla – vizualizacija" loading="lazy">
+                    <figcaption>Vhodna vrata z nabiralnikom iz corten jekla <em>Vizualizacija</em></figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-band">
+        <div class="container cta-band__inner">
+            <div class="reveal"><h2>Vam je kaj od tega všeč?</h2><p>Pošljite nam fotografijo ali skico – pripravimo rešitev za vaš objekt.</p></div>
+            <div class="cta-band__side reveal">
+                <a class="cta-band__phone" href="tel:+38630391432">+386 30 391 432</a>
+                <a href="kontakt.html" class="btn">Pošljite povpraševanje</a>
+                <small>ali pišite na info@btinox.si</small>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="footer__group">
+            <a href="https://btinox.si" target="_blank" rel="noopener" class="footer__group-inner">
+                <img src="index/btinox_logo.png" alt="BTINOX d.o.o.">
+                <span>BT Inženiring d.o.o. je član skupine <b>BTINOX</b> – certifikati, reference in izkušnje skupine stojijo za vsakim našim izdelkom.</span>
+                <em>btinox.si ↗</em>
+            </a>
+        </div>
+        <div class="footer__top">
+            <div class="footer__brand">
+                <div class="footer__logo-group">
+                    <div class="footer__logo"><img src="index/bts_logo.png" alt="BT Inženiring"></div>
+                    <span class="footer__logo-divider"></span>
+                    <a href="https://btinox.si" target="_blank" rel="noopener" class="footer__logo footer__logo--partner" aria-label="BTINOX d.o.o."><img src="index/btinox_logo.png" alt="BTINOX"></a>
+                </div>
+                <p>Ključavničarska dela in jeklene konstrukcije po meri. Inženirski in proizvodni partner podjetja BTINOX d.o.o.</p>
+                <a href="https://www.linkedin.com/company/btinox" target="_blank" rel="noopener" class="footer__linkedin" aria-label="LinkedIn"></a>
+            </div>
+            <div class="footer__col">
+                <h4>Storitve</h4>
+                <ul>
+                    <li><a href="ograje.html">Ograje</a></li>
+                    <li><a href="stopnice.html">Stopnice</a></li>
+                    <li><a href="pozarne-stopnice.html">Požarne stopnice</a></li>
+                    <li><a href="drsna-vrata.html">Drsna vrata</a></li>
+                    <li><a href="konstrukcije.html">Jeklene konstrukcije</a></li>
+                    <li><a href="kljucavnicarska-dela.html">Ključavničarska dela</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Podjetje</h4>
+                <ul>
+                    <li><a href="o-nas.html">O nas</a></li>
+                    <li><a href="projekti.html">Projekti</a></li>
+                    <li><a href="galerija.html">Galerija</a></li>
+                    <li><a href="https://btinox.si" target="_blank" rel="noopener">BTINOX d.o.o.</a></li>
+                </ul>
+            </div>
+            <div class="footer__col">
+                <h4>Kontakt</h4>
+                <p>Kidričeva cesta 6<br>1270 Litija</p>
+                <a href="tel:+38630391432">+386 30 391 432</a>
+                <a href="mailto:info@btinox.si">info@btinox.si</a>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>© 2026 BT Inženiring d.o.o. · član skupine BTINOX</p>
+            <p>Izdelava: <a href="https://skrablweb.si" target="_blank" rel="noopener">SKRABLWEB</a></p>
+        </div>
+    </footer>
+    <script src="js/nav.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/scrollfx.js"></script>
+    <script src="js/slots.js"></script>
+    <script src="js/filters.js"></script>
+</body>
+</html>

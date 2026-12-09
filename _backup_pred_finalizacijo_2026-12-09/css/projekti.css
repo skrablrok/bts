@@ -1,0 +1,24 @@
+/* BT Inženiring — projekti */
+.projects-section { padding: clamp(4rem, 8vw, 7rem) 0 clamp(5rem, 10vw, 8.5rem); background: var(--white); }
+.projects-section .section-head h2, .projects-section h2.light { color: var(--ink); }
+.projects-section .section-head p, .projects-section p.light { color: var(--muted); }
+.projects-section .section-tag--light { color: var(--accent); }
+.projects-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem 2rem; }
+.project-card { display: flex; flex-direction: column; background: var(--bg); }
+.project-canvas-wrap { position: relative; background: var(--dark-2); }
+.project-canvas { width: 100%; height: 240px; display: block; }
+.project-status { position: absolute; top: 0; left: 0; font-size: 11.5px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; padding: .55rem .8rem; background: var(--white); color: var(--ink); }
+.project-status::before { content: '●\2002'; }
+.project-status--active::before { color: #2f9e57; }
+.project-status--done::before { color: var(--muted); }
+.project-status--plan::before { color: var(--accent); }
+.project-card__body { padding: 1.6rem 1.6rem 1.8rem; }
+.project-card__body .section-tag { margin-bottom: .75rem; }
+.project-card__body h3 { font-size: 22px; margin-bottom: .7rem; }
+.project-meta { display: flex; flex-wrap: wrap; gap: .25rem 1.2rem; margin-bottom: .9rem; font-size: 13px; color: var(--muted); }
+.project-meta i { display: none; }
+.project-card__body > p { font-size: 15.5px; color: var(--ink-2); margin-bottom: 1.1rem; }
+.project-tags { display: flex; flex-wrap: wrap; gap: .4rem; }
+.project-tag { font-size: 12px; font-weight: 600; padding: .3rem .55rem; background: var(--white); color: var(--ink-2); }
+@media (max-width: 1000px) { .projects-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 620px) { .projects-grid { grid-template-columns: 1fr; } .project-canvas { height: 210px; } }

@@ -1,306 +1,158 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="sl">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ograje po meri | BT Inženiring – Skupina BTINOX</title>
-    <meta name="description" content="Kakovostne inox in jeklene ograje po meri – balkonske, stopniščne, panelne in zunanje ograje. Načrtovanje, proizvodnja in montaža po vsej Sloveniji.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css">
+    <meta name="description" content="Inox in jeklene ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža.">
+    <meta name="author" content="SKRABLWEB">
+    <meta name="theme-color" content="#0a0f1e">
+    <meta name="format-detection" content="telephone=no">
+    <!-- canonical in og:url doda orodja/objava.js, ko je znana domena -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="sl_SI">
+    <meta property="og:site_name" content="BT Inženiring">
+    <meta property="og:title" content="Ograje po meri | BT Inženiring – Skupina BTINOX">
+    <meta property="og:description" content="Inox in jeklene ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža.">
+    <meta property="og:image" content="3d/scene/ograja_panel.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" href="favicon.ico" sizes="any">
+    <link rel="icon" type="image/png" sizes="32x32" href="ikone/favicon-32.png">
+    <link rel="apple-touch-icon" href="ikone/apple-touch-icon.png">
+    <script>document.documentElement.classList.add('js')</script>
+    <link rel="preload" href="fonts/archivo-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="css/base.css">
     <link rel="stylesheet" href="css/nav.css">
-    <link rel="stylesheet" href="css/hero.css">
     <link rel="stylesheet" href="css/sections.css">
+    <link rel="stylesheet" href="css/subpages.css">
+    <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
-    <link rel="stylesheet" href="css/subpages.css">
-    <link rel="stylesheet" href="css/projekti.css">
 </head>
-<body>
+<body data-page="service" data-service="ograje">
 
-<div class="cursor-dot" id="cursorDot"></div>
-<div class="cursor-ring" id="cursorRing"></div>
-<div class="progress-bar" id="progressBar"></div>
+    <a class="skip-link" href="#vsebina">Preskoči na vsebino</a>
+    <div class="topbar">
+        <div class="topbar__inner">
+            <ul class="topbar__list topbar__list--left">
+                <li><a class="topbar__group" href="https://btinox.si" target="_blank" rel="noopener">Član skupine <b>BTINOX</b> ↗</a></li>
+                <li>Certificirano varjenje <b>SIST EN 1090-2 · EXC 2</b></li>
+                <li data-bind-wrap><span data-bind="hours">Pon–pet 7.00–16.00</span></li>
+            </ul>
+            <ul class="topbar__list">
+                <li data-bind-wrap><a data-bind="phone" href="tel:+38630391432"><b>+386 30 391 432</b></a></li>
+                <li data-bind-wrap><a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a></li>
+            </ul>
+        </div>
+    </div>
 
-<nav class="nav" id="nav">
-    <div class="nav__container">
-        <a href="index.html" class="nav__logo">
-            <img src="index/bts_logo.png" alt="BT Inženiring">
-        </a>
-        <ul class="nav__links" id="navLinks">
-            <li><a href="index.html" class="nav__link">Domov</a></li>
-            <li class="has-dropdown">
-                <a href="index.html#storitve" class="nav__link">Storitve <i class='bx bx-chevron-down'></i></a>
-                <ul class="nav__submenu">
-                    <li><a href="ograje.html">Ograje</a></li>
-                    <li><a href="stopnice.html">Stopnice</a></li>
-                    <li><a href="pozarne-stopnice.html">Požarne stopnice</a></li>
-                    <li><a href="drsna-vrata.html">Drsna vrata</a></li>
-                    <li><a href="konstrukcije.html">Jeklene konstrukcije</a></li>
-                    <li><a href="kljucavnicarska-dela.html">Ključavničarska dela</a></li>
-                </ul>
+    <nav class="nav" id="nav" aria-label="Glavni meni">
+        <div class="nav__container">
+            <div class="nav__logo-group">
+                <a href="index.html" class="nav__logo"><img src="index/bts_logo.png" alt="BT Inženiring – domov" width="120" height="48"></a>
+                <span class="nav__logo-divider"></span>
+                <a href="https://btinox.si" target="_blank" rel="noopener" class="nav__logo nav__logo--partner" aria-label="BTINOX d.o.o. (odpre se v novem zavihku)"><img src="index/btinox_logo.png" alt="BTINOX" width="120" height="32"></a>
+            </div>
+            <ul class="nav__links" id="navLinks">
+                <li class="has-dropdown">
+                    <a href="index.html#storitve" class="nav__link">Storitve <span class="chev" aria-hidden="true">▾</span></a>
+                    <ul class="nav__submenu" data-svc-nav><li><a href="ograje.html">Ograje</a></li><li><a href="drsna-vrata.html">Drsna vrata</a></li><li><a href="nadstreski.html">Nadstreški</a></li><li><a href="stopnice.html">Stopnice</a></li><li><a href="pozarne-stopnice.html">Požarne stopnice</a></li><li><a href="konstrukcije.html">Jeklene konstrukcije</a></li><li><a href="kljucavnicarska-dela.html">Ključavničarska dela</a></li></ul>
+                </li>
+                <li><a href="o-nas.html" class="nav__link">O nas</a></li>
+                <li><a href="projekti.html" class="nav__link">Projekti</a></li>
+                <li><a href="galerija.html" class="nav__link">Galerija</a></li>
+                <li><a href="kontakt.html" class="nav__link nav__link--cta">Povpraševanje</a></li>
+            </ul>
+            <button class="hamburger" id="hamburger" aria-label="Odpri meni" aria-expanded="false" aria-controls="mobileMenu"><span></span><span></span><span></span></button>
+        </div>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu" aria-label="Meni">
+        <ul>
+            <li><a href="index.html" class="mob-link">Domov</a></li>
+            <li>
+                <button class="mob-dropdown-toggle" aria-expanded="false">Storitve <span class="chev" aria-hidden="true">▾</span></button>
+                <ul class="mob-submenu" data-svc-mob><li><a href="ograje.html" class="mob-sublink">Ograje</a></li><li><a href="drsna-vrata.html" class="mob-sublink">Drsna vrata</a></li><li><a href="nadstreski.html" class="mob-sublink">Nadstreški</a></li><li><a href="stopnice.html" class="mob-sublink">Stopnice</a></li><li><a href="pozarne-stopnice.html" class="mob-sublink">Požarne stopnice</a></li><li><a href="konstrukcije.html" class="mob-sublink">Jeklene konstrukcije</a></li><li><a href="kljucavnicarska-dela.html" class="mob-sublink">Ključavničarska dela</a></li></ul>
             </li>
-            <li><a href="o-nas.html" class="nav__link">O nas</a></li>
-            <li><a href="galerija.html" class="nav__link">Galerija</a></li>
-            <li><a href="projekti.html" class="nav__link">Projekti</a></li>
-            <li><a href="kontakt.html" class="nav__link nav__link--cta">Kontakt</a></li>
+            <li><a href="o-nas.html" class="mob-link">O nas</a></li>
+            <li><a href="projekti.html" class="mob-link">Projekti</a></li>
+            <li><a href="galerija.html" class="mob-link">Galerija</a></li>
+            <li><a href="kontakt.html" class="mob-link">Kontakt</a></li>
         </ul>
-        <button class="hamburger" id="hamburger" aria-label="Meni"><span></span><span></span><span></span></button>
+        <div class="mob-contact">
+            <a data-bind="phone" href="tel:+38630391432">+386 30 391 432</a>
+            <a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a>
+        </div>
     </div>
-</nav>
-<div class="mobile-menu" id="mobileMenu">
-    <ul>
-        <li><a href="index.html" class="mob-link">Domov</a></li>
-                    <li>
-                <button class="mob-dropdown-toggle">Storitve <i class='bx bx-chevron-down'></i></button>
-                <ul class="mob-submenu">
-                    <li><a href="ograje.html" class="mob-sublink">Ograje</a></li>
-                    <li><a href="stopnice.html" class="mob-sublink">Stopnice</a></li>
-                    <li><a href="pozarne-stopnice.html" class="mob-sublink">Požarne stopnice</a></li>
-                    <li><a href="drsna-vrata.html" class="mob-sublink">Drsna vrata</a></li>
-                    <li><a href="konstrukcije.html" class="mob-sublink">Jeklene konstrukcije</a></li>
-                    <li><a href="kljucavnicarska-dela.html" class="mob-sublink">Ključavničarska dela</a></li>
+    <div class="mob-overlay" id="mobOverlay"></div>
+
+    <!-- Vsa vsebina te strani je v js/data/services.js  (id: 'ograje') -->
+    <main id="vsebina" data-service-page>
+        <section class="page-hero page-hero--svc">
+            <div class="page-hero__bg" style="background-image:url('slike/storitve/ograje.jpg')"></div>
+            <div class="page-hero__overlay"></div>
+            <div class="page-hero__content container">
+                <h1 class="page-hero__title">Ograje po <span>meri</span></h1>
+                <p class="page-hero__sub">Balkonske, stopniščne, terasne in dvoriščne ograje po meri – izmerjene na objektu, izdelane v lastni delavnici in montirane na mestu.</p>
+            </div>
+        </section>
+        <noscript><div class="container sec"><p>Ograja varuje, obenem pa jo obiskovalec opazi med prvimi. Zato jo narišemo za konkreten balkon, stopnišče ali dvorišče: višino, razmik polnil in način pritrditve določimo na ogledu, linije pa uskladimo s fasado in vrati.</p><p><a href="kontakt.html">Pošljite povpraševanje</a></p></div></noscript>
+    </main>
+
+    <footer class="footer">
+        <div class="footer__group">
+            <a href="https://btinox.si" target="_blank" rel="noopener" class="footer__group-inner">
+                <img src="index/btinox_logo.png" alt="BTINOX d.o.o." width="140" height="36" loading="lazy">
+                <span>BT Inženiring d.o.o. je član skupine <b>BTINOX</b> in dela po certificiranih varilnih postopkih skupine.</span>
+                <em>btinox.si ↗</em>
+            </a>
+        </div>
+        <div class="footer__top">
+            <div class="footer__brand">
+                <div class="footer__logo-group">
+                    <div class="footer__logo"><img src="index/bts_logo.png" alt="BT Inženiring" width="120" height="48" loading="lazy"></div>
+                    <span class="footer__logo-divider"></span>
+                    <a href="https://btinox.si" target="_blank" rel="noopener" class="footer__logo footer__logo--partner" aria-label="BTINOX d.o.o."><img src="index/btinox_logo.png" alt="BTINOX" width="120" height="32" loading="lazy"></a>
+                </div>
+                <p data-bind="short">Ključavničarska dela in jeklene konstrukcije po meri. Inženirski in proizvodni partner podjetja BTINOX d.o.o.</p>
+                <div class="footer__social" data-social></div>
+            </div>
+            <div class="footer__col">
+                <h2 class="footer__h">Storitve</h2>
+                <ul data-svc-foot><li><a href="ograje.html">Ograje</a></li><li><a href="drsna-vrata.html">Drsna vrata</a></li><li><a href="nadstreski.html">Nadstreški</a></li><li><a href="stopnice.html">Stopnice</a></li><li><a href="pozarne-stopnice.html">Požarne stopnice</a></li><li><a href="konstrukcije.html">Jeklene konstrukcije</a></li><li><a href="kljucavnicarska-dela.html">Ključavničarska dela</a></li></ul>
+            </div>
+            <div class="footer__col">
+                <h2 class="footer__h">Podjetje</h2>
+                <ul>
+                    <li><a href="o-nas.html">O nas</a></li>
+                    <li><a href="projekti.html">Projekti</a></li>
+                    <li><a href="galerija.html">Galerija</a></li>
+                    <li><a href="kontakt.html">Kontakt</a></li>
+                    <li><a href="https://btinox.si" target="_blank" rel="noopener">BTINOX d.o.o.</a></li>
                 </ul>
-            </li>
-        <li><a href="o-nas.html" class="mob-link">O nas</a></li>
-        <li><a href="galerija.html" class="mob-link">Galerija</a></li>
-        <li><a href="projekti.html" class="mob-link">Projekti</a></li>
-        <li><a href="kontakt.html" class="mob-link">Kontakt</a></li>
-    </ul>
-</div>
-<div class="mob-overlay" id="mobOverlay"></div>
+            </div>
+            <div class="footer__col">
+                <h2 class="footer__h">Kontakt</h2>
+                <p data-bind-wrap><span data-bind="address-lines">Maršala Tita 15<br>72220 Zavidovići<br>Bosna in Hercegovina</span></p>
+                <a data-bind="phone" href="tel:+38630391432">+386 30 391 432</a>
+                <a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a>
+            </div>
+        </div>
+        <div class="footer__bottom">
+            <p>© <span data-bind="year">2026</span> <span data-bind="company">BT Inženiring d.o.o.</span> · član skupine BTINOX<span class="footer__reg" data-registry></span></p>
+            <p><a href="zasebnost.html">Varstvo osebnih podatkov</a> · Izdelava: <a href="https://skrablweb.si" target="_blank" rel="noopener">SKRABLWEB</a></p>
+        </div>
+    </footer>
 
-<!-- PAGE HERO -->
-<section class="page-hero">
-    <div class="page-hero__bg" style="background-image: url('index/slika_za_naslov.png');"></div>
-    <div class="page-hero__overlay"></div>
-    <div class="page-hero__content container">
-        <nav class="breadcrumb" aria-label="Breadcrumb">
-            <a href="index.html">Domov</a>
-            <span class="breadcrumb__sep">›</span>
-            <a href="index.html#storitve">Storitve</a>
-            <span class="breadcrumb__sep">›</span>
-            <span>Ograje</span>
-        </nav>
-        <h1 class="page-hero__title">Ograje po <span>meri</span></h1>
-        <p class="page-hero__sub">Inox in jeklene ograje za balkone, terase, stopnišča in vrtove – načrtovane in izdelane v lastni delavnici, montirane po vsej Sloveniji.</p>
-        <a href="kontakt.html" class="btn btn-primary">Zahtevaj ponudbo</a>
-    </div>
-</section>
-
-<!-- SVC INTRO -->
-<section class="svc-intro">
-    <div class="container svc-intro__grid">
-        <div class="svc-intro__text reveal">
-            <span class="section-tag">O storitvi</span>
-            <h2>Vsaka ograda je edinstvena</h2>
-            <p>Ograja ni le varnostni element – je del arhitekture objekta. V BT Inženiring projektiramo in izdelujemo ograje, ki združujejo funkcionalnost, varnost in estetiko. Vsak projekt začnemo z ogledom in natančnimi izmerami na lokaciji.</p>
-            <p>Delamo z nerjavnim jeklom (inox), navadnim jeklom in kombinacijami z lesom ali steklom. Površinska obdelava, galvanizacija ali barvanje po naročilu.</p>
-            <ul class="chk-list">
-                <li>Inox AISI 304 / AISI 316</li>
-                <li>Jeklene in kombinirane izvedbe</li>
-                <li>Protizdrsni ročaji in zaključki</li>
-                <li>Certifikat SIST EN 1090-2</li>
-            </ul>
-            <a href="kontakt.html" class="btn btn-primary">Pošlji povpraševanje</a>
-        </div>
-        <div class="svc-intro__img reveal">
-            <div class="svc-intro__img-wrap">
-                <img src="index/storitve_o_nas.jpg" alt="Ograje po meri – BT Inženiring">
-                <div class="svc-intro__badge">&#10003; Kakovostno po meri</div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- FEATURES SECTION -->
-<section class="features-section">
-    <div class="container">
-        <div class="section-head section-head--light reveal">
-            <span class="section-tag section-tag--light">Prednosti</span>
-            <h2 class="light">Zakaj izbrati BT Inženiring?</h2>
-        </div>
-        <div class="features-grid">
-            <div class="feat-card reveal">
-                <i class='bx bx-ruler'></i>
-                <h3>Mere po naročilu</h3>
-                <p>Vsako ogrado prilagodimo vašim točnim meram in željam.</p>
-            </div>
-            <div class="feat-card reveal">
-                <i class='bx bx-shield-alt-2'></i>
-                <h3>Visoka varnost</h3>
-                <p>Ustrezamo standardom za varnostne ograje in varovalne sisteme.</p>
-            </div>
-            <div class="feat-card reveal">
-                <i class='bx bx-wrench'></i>
-                <h3>Lastna delavnica</h3>
-                <p>Celoten postopek od varjenja do poliranja v naši delavnici v Litiji.</p>
-            </div>
-            <div class="feat-card reveal">
-                <i class='bx bx-check-shield'></i>
-                <h3>Certifikat EN 1090-2</h3>
-                <p>Varjenje po standardu SIST EN 1090-2, EXC 2 – certifikat na voljo.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- TYPES SECTION -->
-<section class="types-section">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="section-tag">Vrste ograj</span>
-            <h2>Rešitve za vsak objekt</h2>
-        </div>
-        <div class="types-grid">
-            <div class="type-card reveal">
-                <div class="type-card__bg" style="background-image: url('index/farmacija.jpg');"></div>
-                <div class="type-card__body">
-                    <h3>Balkonske in terasne ograje</h3>
-                    <p>Elegantne inox ali jeklene ograje za balkone in terase – z zahtevanimi varnostnimi razdaljami.</p>
-                </div>
-            </div>
-            <div class="type-card reveal">
-                <div class="type-card__bg" style="background-image: url('index/biofarmacija.jpg');"></div>
-                <div class="type-card__body">
-                    <h3>Stopniščne ograje</h3>
-                    <p>Notranje in zunanje stopniščne ograje z ročajem – ravne, zaobljene ali po meri.</p>
-                </div>
-            </div>
-            <div class="type-card reveal">
-                <div class="type-card__bg" style="background-image: url('index/prehrambena_industrija.jpg');"></div>
-                <div class="type-card__body">
-                    <h3>Panelne in zunanje ograje</h3>
-                    <p>Jeklene panelne ograje za okolico objektov, parkirišča in industrijska območja.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- PROCES SECTION -->
-<section class="proces" style="background-image: url('index/gospodarske_panoge.png');">
-    <div class="container">
-        <div class="section-head section-head--light reveal">
-            <span class="section-tag section-tag--light">Potek dela</span>
-            <h2 class="light">Od povpraševanja do montaže</h2>
-        </div>
-        <div class="steps">
-            <div class="step reveal">
-                <div class="step__num">01</div>
-                <h3>Povpraševanje in izmere</h3>
-                <p>Kontaktirajte nas in dogovorimo se za brezplačen ogled ter natančne izmere na lokaciji.</p>
-            </div>
-            <div class="step-arrow reveal">›</div>
-            <div class="step reveal">
-                <div class="step__num">02</div>
-                <h3>Načrtovanje in ponudba</h3>
-                <p>Pripravimo tehnično dokumentacijo in cenovno ponudbo prilagojeno vašim zahtevam.</p>
-            </div>
-            <div class="step-arrow reveal">›</div>
-            <div class="step reveal">
-                <div class="step__num">03</div>
-                <h3>Proizvodnja v delavnici</h3>
-                <p>Ograje varimo, brusimo in površinsko obdelamo v naši delavnici v Litiji.</p>
-            </div>
-            <div class="step-arrow reveal">›</div>
-            <div class="step reveal">
-                <div class="step__num">04</div>
-                <h3>Dostava in montaža</h3>
-                <p>Poskrbimo za dostavo in strokovno montažo na vaši lokaciji po vsej Sloveniji.</p>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- CTA BANNER -->
-<section class="cta-banner">
-    <div class="container">
-        <h2 class="light">Imate projekt v mislih?</h2>
-        <p class="light">Kontaktirajte nas za brezplačno svetovanje in ponudbo.</p>
-        <div class="cta-banner__btns">
-            <a href="kontakt.html" class="btn btn-primary">Pošlji povpraševanje</a>
-            <a href="tel:+38630391432" class="btn btn-ghost">+386 30 391 432</a>
-        </div>
-    </div>
-</section>
-
-<!-- RELATED SERVICES -->
-<section class="related-services">
-    <div class="container">
-        <div class="section-head reveal">
-            <span class="section-tag">Več storitev</span>
-            <h2>Odkrijte tudi ostale storitve</h2>
-        </div>
-        <div class="services-grid">
-            <div class="svc-card reveal">
-                <div class="svc-card__icon"><i class='bx bx-trending-up'></i></div>
-                <h3>Stopnice</h3>
-                <p>Kovinske in inox stopnice po meri – ravne, spiralne ali dvokrake za vsak prostor.</p>
-                <div class="svc-card__line"></div>
-                <a href="stopnice.html" class="svc-card__more">Izvedite več <i class='bx bx-arrow-back bx-rotate-180'></i></a>
-            </div>
-            <div class="svc-card reveal">
-                <div class="svc-card__icon"><i class='bx bx-exit'></i></div>
-                <h3>Požarne stopnice</h3>
-                <p>Jeklene požarne stopnice, skladne s predpisi – za stanovanjske in poslovne objekte.</p>
-                <div class="svc-card__line"></div>
-                <a href="pozarne-stopnice.html" class="svc-card__more">Izvedite več <i class='bx bx-arrow-back bx-rotate-180'></i></a>
-            </div>
-            <div class="svc-card reveal">
-                <div class="svc-card__icon"><i class='bx bx-building'></i></div>
-                <h3>Jeklene konstrukcije</h3>
-                <p>Jeklene nosilne konstrukcije za nadstreške, mostičke in industrijske objekte.</p>
-                <div class="svc-card__line"></div>
-                <a href="konstrukcije.html" class="svc-card__more">Izvedite več <i class='bx bx-arrow-back bx-rotate-180'></i></a>
-            </div>
-        </div>
-    </div>
-</section>
-
-<footer class="footer">
-    <div class="footer__top">
-        <div class="footer__brand">
-            <div class="footer__logo"><img src="index/bts_logo.png" alt="BT Inženiring"></div>
-            <p>Kakovostna ključavničarska in kovinska dela po meri. Del <strong>skupine BTINOX</strong>.</p>
-            <a href="https://www.linkedin.com/company/btinox" target="_blank" class="footer__linkedin"><i class='bx bxl-linkedin-square'></i></a>
-        </div>
-        <div class="footer__col">
-            <h4>Storitve</h4>
-            <ul>
-                <li><a href="ograje.html">Ograje</a></li>
-                <li><a href="stopnice.html">Stopnice</a></li>
-                <li><a href="pozarne-stopnice.html">Požarne stopnice</a></li>
-                <li><a href="drsna-vrata.html">Drsna vrata</a></li>
-                <li><a href="konstrukcije.html">Jeklene konstrukcije</a></li>
-            </ul>
-        </div>
-        <div class="footer__col">
-            <h4>Podjetje</h4>
-            <ul>
-                <li><a href="o-nas.html">O nas</a></li>
-                <li><a href="galerija.html">Galerija</a></li>
-                <li><a href="kontakt.html">Kontakt</a></li>
-                <li><a href="index.html">BTINOX d.o.o.</a></li>
-            </ul>
-        </div>
-        <div class="footer__col">
-            <h4>Kontakt</h4>
-            <p>Kidričeva cesta 6<br>1270 Litija, Slovenija</p>
-            <a href="tel:+38630391432">+386 30 391 432</a>
-            <a href="mailto:info@btinox.si">info@btinox.si</a>
-        </div>
-    </div>
-    <div class="footer__bottom">
-        <p>© 2025 BT Inženiring d.o.o. Vse pravice pridržane. | by <a href="https://skrablweb.si" target="_blank">Skrablweb</a></p>
-    </div>
-</footer>
-<script src="js/nav.js"></script>
-<script src="js/animations.js"></script>
+    <!-- VSEBINA: vse podatke urejaš v js/data/*.js -->
+    <script src="js/data/company.js"></script>
+    <script src="js/data/contact.js"></script>
+    <script src="js/data/services.js"></script>
+    <script src="js/data/projects.js"></script>
+    <script src="js/data/locations.js"></script>
+    <script src="js/site.js"></script>
+    <script src="js/nav.js"></script>
+    <script src="js/animations.js"></script>
+    <script src="js/scrollfx.js"></script>
 </body>
 </html>
-
-
-

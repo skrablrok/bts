@@ -1,0 +1,41 @@
+FOTOGRAFIJE – BT Inženiring
+===========================
+
+POMEMBNO: stran NE išče več fotografij po imenih datotek v tej mapi.
+Vsaka fotografija je navedena v podatkovni datoteki – tako na strani
+nikoli ni praznih okvirjev ali napak v konzoli.
+
+FOTOGRAFIJE PROJEKTOV
+  Mapa:      slike/projekti/<id-projekta>/01.jpg, 02.jpg, …
+  Vpis:      js/data/projects.js  → cover: '…/01.jpg'  in  gallery: [ … ]
+  Velikost:  2000 px po daljši stranici, JPG ~80 %, največ ~400 KB (squoosh.app)
+  Projekt se prikaže na: Projekti, podstran projekta, Galerija,
+  domača stran (featured: true) in stran ustrezne storitve.
+
+FOTOGRAFIJE STORITEV (glava strani + ploščice)
+  slike/storitve/<id>.jpg (2000 px) in <id>-1200.jpg (1200 px)
+  Zdaj: 5 ilustracij iz Canve (AI) + 2 brezplačni s Pexels – NISO izdelki podjetja.
+  Zamenjaj z lastno fotografijo pod istim imenom in v js/data/services.js nastavi photo.kind: 'own'
+  (oznaka »Ilustracija« takrat izgine).
+
+GALERIJA
+  Trenutno prikazuje napis »Prihaja kmalu«. Ko so fotografije projektov vpisane v projects.js,
+  v galerija.html zamenjaj razdelek <section class="soon"> z mrežo galerije (glej CLIENT_HANDOVER_GUIDE.md).
+
+DELAVNICA IN EKIPA (pas čez celo širino)
+  slike/delavnica.jpg  (2400 × 1000) – domača stran
+  slike/ekipa.jpg      (2400 × 1000) – stran O nas
+  Trenutni datoteki sta fotografiji iz banke slik (Unsplash/Pexels).
+  Ko ju zamenjaš s pravima, v js/data/company.js → photos nastavi stock: false.
+
+ČLANI EKIPE
+  slike/ekipa/<ime>.jpg (800 × 1000, pokončno) → js/data/company.js → team.members
+
+NASVETI ZA FOTOGRAFIRANJE
+- Oblačno vreme ali zgodaj zjutraj / pozno popoldne – brez trdih senc.
+- Vsak izdelek dvakrat: celota in en detajl (zvar, ročaj, pritrditev).
+- Ležeče, objekt naj zapolni kader, brez avtomobilov in orodja v ospredju.
+- Pošljite izvirne datoteke (ne prek Viberja/WhatsAppa – stisnejo se).
+
+PREDOGLED MANJKAJOČIH PODATKOV IN FOTOGRAFIJ
+  Odpri katerokoli stran z ?predogled  (npr. projekti.html?predogled)

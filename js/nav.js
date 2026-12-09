@@ -34,14 +34,14 @@ document.addEventListener('DOMContentLoaded', function () {
      MOBILE MENU
   ================================================================ */
   function openMenu() {
-    if (hamburger)  hamburger.classList.add('active');
+    if (hamburger)  { hamburger.classList.add('active'); hamburger.setAttribute('aria-expanded', 'true'); hamburger.setAttribute('aria-label', 'Zapri meni'); }
     if (mobileMenu) mobileMenu.classList.add('active');
     if (mobOverlay) mobOverlay.classList.add('active');
     document.body.classList.add('menu-open');
   }
 
   function closeMenu() {
-    if (hamburger)  hamburger.classList.remove('active');
+    if (hamburger)  { hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); hamburger.setAttribute('aria-label', 'Odpri meni'); }
     if (mobileMenu) mobileMenu.classList.remove('active');
     if (mobOverlay) mobOverlay.classList.remove('active');
     document.body.classList.remove('menu-open');
@@ -61,12 +61,17 @@ document.addEventListener('DOMContentLoaded', function () {
   mobLinks.forEach(function (l) {
     l.addEventListener('click', closeMenu);
   });
+  document.querySelectorAll('.mob-sublink').forEach(function (l) { l.addEventListener('click', closeMenu); });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && mobileMenu && mobileMenu.classList.contains('active')) { closeMenu(); if (hamburger) hamburger.focus(); }
+  });
 
   /* Mobile Storitve accordion */
   document.querySelectorAll('.mob-dropdown-toggle').forEach(function (btn) {
     btn.addEventListener('click', function () {
       var isOpen = this.classList.contains('open');
       this.classList.toggle('open', !isOpen);
+      this.setAttribute('aria-expanded', String(!isOpen));
       var sub = this.nextElementSibling;
       if (sub) sub.classList.toggle('open', !isOpen);
     });
@@ -77,13 +82,15 @@ document.addEventListener('DOMContentLoaded', function () {
   ================================================================ */
   document.querySelectorAll('a[href^="#"]').forEach(function (a) {
     a.addEventListener('click', function (e) {
-      var target = document.querySelector(a.getAttribute('href'));
+      var id = a.getAttribute('href');
+      if (id.length < 2) return;
+      var target = document.querySelector(id);
       if (!target) return;
       e.preventDefault();
       var navH = nav ? nav.offsetHeight : 0;
       window.scrollTo({
         top: target.getBoundingClientRect().top + window.scrollY - navH - 16,
-        behavior: 'smooth',
+        behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
       });
       closeMenu();
     });
