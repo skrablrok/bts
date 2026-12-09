@@ -34,14 +34,14 @@ document.addEventListener('DOMContentLoaded', function () {
      MOBILE MENU
   ================================================================ */
   function openMenu() {
-    if (hamburger)  { hamburger.classList.add('active'); hamburger.setAttribute('aria-expanded', 'true'); hamburger.setAttribute('aria-label', 'Zapri meni'); }
+    if (hamburger)  { hamburger.classList.add('active'); hamburger.setAttribute('aria-expanded', 'true'); hamburger.setAttribute('aria-label', (window.BTS_T ? BTS_T('Zapri meni') : 'Zapri meni')); }
     if (mobileMenu) mobileMenu.classList.add('active');
     if (mobOverlay) mobOverlay.classList.add('active');
     document.body.classList.add('menu-open');
   }
 
   function closeMenu() {
-    if (hamburger)  { hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); hamburger.setAttribute('aria-label', 'Odpri meni'); }
+    if (hamburger)  { hamburger.classList.remove('active'); hamburger.setAttribute('aria-expanded', 'false'); hamburger.setAttribute('aria-label', (window.BTS_T ? BTS_T('Odpri meni') : 'Odpri meni')); }
     if (mobileMenu) mobileMenu.classList.remove('active');
     if (mobOverlay) mobOverlay.classList.remove('active');
     document.body.classList.remove('menu-open');

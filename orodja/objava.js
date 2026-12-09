@@ -40,28 +40,38 @@ const pages = fs.readdirSync(ROOT).filter(f => f.endsWith('.html'));
 const live = new Set(B.services.filter(s => s.published !== false).map(s => s.url));
 const priority = { 'index.html': '1.0', 'kontakt.html': '0.9', 'projekti.html': '0.8', 'o-nas.html': '0.7', 'galerija.html': '0.6', 'zasebnost.html': '0.2' };
 const urls = [];
+// jezikovne različice (ustvari jih orodja/prevodi/prevedi.js): koren = slovenščina, en/, bs/
+const langs = [''].concat(['en', 'bs'].filter(l => fs.existsSync(path.join(ROOT, l))).map(l => l + '/'));
+const pageUrl = (dir, file) => base + '/' + dir + (file === 'index.html' ? '' : file);
 
-for (const file of pages) {
-  const fp = path.join(ROOT, file);
-  let html = fs.readFileSync(fp, 'utf8');
-  const url = file === 'index.html' ? base + '/' : base + '/' + file;
+for (const dir of langs) {
+  for (const file of pages) {
+    const fp = path.join(ROOT, dir, file);
+    if (!fs.existsSync(fp)) continue;
+    let html = fs.readFileSync(fp, 'utf8');
+    const url = pageUrl(dir, file);
 
-  // canonical (project.html gets a canonical per ?id at runtime → leave the template generic)
-  html = html.replace(/\s*<link rel="canonical"[^>]*>/g, '').replace(/\s*<meta property="og:url"[^>]*>/g, '');
-  if (file !== 'projekt.html' && !skip.has(file)) {
-    html = html.replace(/(<meta property="og:type"[^>]*>)/, `<link rel="canonical" href="${url}">\n    <meta property="og:url" content="${url}">\n    $1`);
+    // canonical (project.html gets a canonical per ?id at runtime → leave the template generic)
+    html = html.replace(/\s*<link rel="canonical"[^>]*>/g, '').replace(/\s*<meta property="og:url"[^>]*>/g, '');
+    if (file !== 'projekt.html' && !skip.has(file)) {
+      html = html.replace(/(<meta property="og:type"[^>]*>)/, `<link rel="canonical" href="${url}">\n    <meta property="og:url" content="${url}">\n    $1`);
+    }
+    // absolute og:image
+    html = html.replace(/<meta property="og:image" content="(?!https?:)([^"]+)">/, (m, p) => `<meta property="og:image" content="${base}/${p.replace(/^(\.\.\/)+/, '').replace(/^\//, '')}">`);
+    // absolute hreflang links
+    html = html.replace(/<link rel="alternate" hreflang="([^"]+)" href="(?!https?:)([^"]*)">/g, (m, hl, h) => {
+      const code = hl === 'x-default' ? '' : hl;
+      return `<link rel="alternate" hreflang="${hl}" href="${pageUrl(code && code !== 'sl' ? code + '/' : '', file)}">`;
+    });
+    fs.writeFileSync(fp, html);
+
+    const isService = B.services.some(s => s.url === file);
+    if (skip.has(file) || file === 'projekt.html' || (isService && !live.has(file))) continue;
+    urls.push({ loc: url, pr: priority[file] || (isService ? '0.8' : '0.5') });
   }
-  // absolute og:image
-  html = html.replace(/<meta property="og:image" content="(?!https?:)([^"]+)">/, (m, p) => `<meta property="og:image" content="${base}/${p.replace(/^\//, '')}">`);
-  fs.writeFileSync(fp, html);
-
-  const isService = B.services.some(s => s.url === file);
-  if (skip.has(file) || file === 'projekt.html' || (isService && !live.has(file))) continue;
-  urls.push({ loc: url, pr: priority[file] || (isService ? '0.8' : '0.5') });
-}
-
-for (const p of B.projects.filter(p => p.published)) {
-  urls.push({ loc: `${base}/projekt.html?id=${encodeURIComponent(p.id)}`, pr: '0.6' });
+  for (const p of B.projects.filter(p => p.published)) {
+    urls.push({ loc: `${base}/${dir}projekt.html?id=${encodeURIComponent(p.id)}`, pr: '0.6' });
+  }
 }
 
 const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
@@ -70,4 +80,4 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
 fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /_*\nDisallow: /orodja/\n\nSitemap: ${base}/sitemap.xml\n`);
 
-console.log(`\n  Domena: ${base}\n  Strani posodobljene: ${pages.length}\n  sitemap.xml: ${urls.length} naslovov (od tega projektov: ${B.projects.filter(p => p.published).length})\n  robots.txt: posodobljen\n`);
+console.log(`\n  Domena: ${base}\n  Strani posodobljene: ${pages.length} × ${langs.length} jezik(i)\n  sitemap.xml: ${urls.length} naslovov (od tega projektov: ${B.projects.filter(p => p.published).length})\n  robots.txt: posodobljen\n`);

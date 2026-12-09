@@ -42,7 +42,7 @@ BTS.services = [
     "navName": "Ograje",
     "seo": {
       "title": "Ograje po meri | BT Inženiring – Skupina BTINOX",
-      "description": "Inox in jeklene ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža."
+      "description": "Ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža."
     },
     "hero": {
       "image": "slike/storitve/ograje.jpg",

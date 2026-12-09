@@ -11,15 +11,16 @@
 (function () {
   'use strict';
   var K = (window.BTS && BTS.contact) || {}, F = K.form || {};
+  var tx = window.BTS_T || function (x) { return x; };
   var forms = document.querySelectorAll('form[data-inquiry]');
   if (!forms.length) return;
 
   var MSG = {
-    required: 'To polje je obvezno.',
-    email: 'Vpišite veljaven e-naslov, npr. ime@podjetje.si.',
-    phone: 'Vpišite veljavno telefonsko številko (samo številke, presledki, +).',
-    short: 'Opišite projekt v vsaj nekaj besedah (najmanj 15 znakov).',
-    consent: 'Za pošiljanje potrebujemo vaše soglasje.'
+    required: tx('To polje je obvezno.'),
+    email: tx('Vpišite veljaven e-naslov, npr. ime@podjetje.si.'),
+    phone: tx('Vpišite veljavno telefonsko številko (samo številke, presledki, +).'),
+    short: tx('Opišite projekt v vsaj nekaj besedah (najmanj 15 znakov).'),
+    consent: tx('Za pošiljanje potrebujemo vaše soglasje.')
   };
 
   function errEl(field) {
@@ -64,7 +65,7 @@
     if (!noFocus) { n.focus({ preventScroll: true }); n.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); }
   }
 
-  var fallback = (K.phone ? '<a href="tel:' + K.phone.href + '">' + K.phone.display + '</a>' : '') + (K.phone && K.email ? ' ali ' : '') + (K.email ? '<a href="mailto:' + K.email.value + '">' + K.email.value + '</a>' : '');
+  var fallback = (K.phone ? '<a href="tel:' + K.phone.href + '">' + K.phone.display + '</a>' : '') + (K.phone && K.email ? ' ' + tx('ali') + ' ' : '') + (K.email ? '<a href="mailto:' + K.email.value + '">' + K.email.value + '</a>' : '');
 
   forms.forEach(function (form) {
     form.setAttribute('novalidate', '');
@@ -88,7 +89,7 @@
       e.preventDefault();
       var ok = true, first = null;
       fields.forEach(function (f) { if (!check(f)) { ok = false; first = first || f; } });
-      if (!ok) { notice(form, 'error', '<b>Preverite označena polja.</b>', true); first.focus(); return; }
+      if (!ok) { notice(form, 'error', '<b>' + tx('Preverite označena polja.') + '</b>', true); first.focus(); return; }
       var hp = form.querySelector('[name=website]');
       if (hp && hp.value) return;                       // bot
 
@@ -97,7 +98,7 @@
       if (!F.active || !F.endpoint) {
         // Honest fallback: open the visitor's e-mail program with the message prepared.
         var href = 'mailto:' + (F.recipient || (K.email && K.email.value) || '') + '?subject=' + encodeURIComponent(F.subject || 'Povpraševanje') + '&body=' + encodeURIComponent(mailtoBody(d));
-        notice(form, 'info', '<b>Sporočilo je pripravljeno.</b> Odprl se bo vaš e-poštni program – sporočilo pošljite od tam. Če se ne odpre, nas pokličite ali pišite: ' + fallback + '.<br><a class="link-arrow" href="' + href + '">Odpri e-pošto znova</a>');
+        notice(form, 'info', '<b>' + tx('Sporočilo je pripravljeno.') + '</b> ' + tx('Odprl se bo vaš e-poštni program – sporočilo pošljite od tam. Če se ne odpre, nas pokličite ali pišite:') + ' ' + fallback + '.<br><a class="link-arrow" href="' + href + '">' + tx('Odpri e-pošto znova') + '</a>');
         window.location.href = href;
         return;
       }
@@ -110,10 +111,10 @@
           if (!res.ok || (res.j && String(res.j.success) === 'false')) throw new Error('send');
           form.reset();
           fields.forEach(function (f) { f.removeAttribute('aria-invalid'); });
-          notice(form, 'ok', '<b>Hvala, povpraševanje smo prejeli.</b> Odgovorili vam bomo na ' + (d.email ? d.email.replace(/</g, '') : 'vaš e-naslov') + '.');
+          notice(form, 'ok', '<b>' + tx('Hvala, povpraševanje smo prejeli.') + '</b> ' + tx('Odgovorili vam bomo na') + ' ' + (d.email ? d.email.replace(/</g, '') : tx('vaš e-naslov')) + '.');
         })
         .catch(function () {
-          notice(form, 'error', '<b>Sporočila ni bilo mogoče poslati.</b> Prosimo, pokličite ali pišite: ' + fallback + '.');
+          notice(form, 'error', '<b>' + tx('Sporočila ni bilo mogoče poslati.') + '</b> ' + tx('Prosimo, pokličite ali pišite:') + ' ' + fallback + '.');
         })
         .then(function () { btn.disabled = false; btn.classList.remove('is-loading'); });
     });

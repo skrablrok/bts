@@ -7,16 +7,18 @@
    Telefoni: nižja ločljivost, manjše sence, 30 sličic/s. Varčevanje s podatki / brez WebGL → fotografija. */
 let THREE, GLTFLoader, RGBELoader, MeshoptDecoder;
 
+const tx = window.BTS_T || ((x) => x);
+const ROOT = new URL('../', import.meta.url).href;   // site root, also from /en/ and /bs/ pages
 const stage = document.getElementById('heroCanvas3d');
 const tabs = [...document.querySelectorAll('.showcase__tab')];
 const specEl = document.getElementById('showcaseSpec');
 const still = stage && stage.querySelector('.hero__still');
 
 const MODELS = [
-  { file: 'drsna_vrata_zaluzija', name: 'Drsna vrata',          spec: 'Samonosna vrata 4,4 m · žaluzijsko polnilo · avtomatski pogon' },
-  { file: 'ograja_panel',         name: 'Ograje',               spec: 'Ograjni panel 2,1 m · stebri 100 × 100' },
-  { file: 'nadstresek_avto',      name: 'Nadstreški za avto',   spec: '3,2 × 5,4 m · skrit odtok' },
-  { file: 'ploscad_stopnice',     name: 'Ploščadi in stopnice',     spec: 'Ploščad 1,5 × 1,5 m na višini 2 m · ograja 1,1 m' },
+  { file: 'drsna_vrata_zaluzija', name: tx('Drsna vrata'),          spec: tx('Samonosna vrata 4,4 m · žaluzijsko polnilo · avtomatski pogon') },
+  { file: 'ograja_panel',         name: tx('Ograje'),               spec: tx('Ograjni panel 2,1 m · stebri 100 × 100') },
+  { file: 'nadstresek_avto',      name: tx('Nadstreški za avto'),   spec: tx('3,2 × 5,4 m · skrit odtok') },
+  { file: 'ploscad_stopnice',     name: tx('Ploščadi in stopnice'),     spec: tx('Ploščad 1,5 × 1,5 m na višini 2 m · ograja 1,1 m') },
 ];
 
 const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -28,7 +30,7 @@ function setTabs(i) {
   tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
   if (specEl) specEl.innerHTML = `<b>${MODELS[i].name}</b>${MODELS[i].spec}`;
 }
-function showStill(i) { if (still) still.src = `3d/scene/${MODELS[i].file}.jpg`; }
+function showStill(i) { if (still) still.src = `${ROOT}3d/scene/${MODELS[i].file}.jpg`; }
 
 tabs.forEach((t, i) => t.addEventListener('click', () => {
   current = i; setTabs(i);
@@ -89,7 +91,7 @@ async function init() {
   const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 80);
 
   const pmrem = new THREE.PMREMGenerator(renderer);
-  new RGBELoader().load('3d/studio.hdr', (hdr) => {
+  new RGBELoader().load(ROOT + '3d/studio.hdr', (hdr) => {
     hdr.mapping = THREE.EquirectangularReflectionMapping;
     scene.environment = pmrem.fromEquirectangular(hdr).texture;
     scene.environmentIntensity = 0.6;
@@ -109,8 +111,8 @@ async function init() {
 
   /* poured concrete floor that fades into the dark */
   const texL = new THREE.TextureLoader();
-  const concCol = texL.load('3d/tex/conc_col.jpg'); concCol.colorSpace = THREE.SRGBColorSpace;
-  const concNrm = texL.load('3d/tex/conc_nrm.jpg');
+  const concCol = texL.load(ROOT + '3d/tex/conc_col.jpg'); concCol.colorSpace = THREE.SRGBColorSpace;
+  const concNrm = texL.load(ROOT + '3d/tex/conc_nrm.jpg');
   [concCol, concNrm].forEach((t) => { t.wrapS = t.wrapT = THREE.RepeatWrapping; t.repeat.set(9, 9); t.anisotropy = MOBILE ? 4 : 8; });
   const floor = new THREE.Mesh(
     new THREE.CircleGeometry(13, 64),
@@ -145,7 +147,7 @@ async function init() {
     const s = slots[i];
     if (s.loading) return s.loading;
     s.loading = new Promise((resolve) => {
-      loader.load(`3d/${MODELS[i].file}.glb`, (gltf) => {
+      loader.load(`${ROOT}3d/${MODELS[i].file}.glb`, (gltf) => {
         const obj = gltf.scene;
         obj.traverse((o) => {
           if (!o.isMesh) return;

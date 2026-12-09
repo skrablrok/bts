@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Ograje po meri | BT Inženiring – Skupina BTINOX</title>
-    <meta name="description" content="Inox in jeklene ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža.">
+    <meta name="description" content="Ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža.">
     <meta name="author" content="SKRABLWEB">
     <meta name="theme-color" content="#0a0f1e">
     <meta name="format-detection" content="telephone=no">
@@ -13,7 +13,7 @@
     <meta property="og:locale" content="sl_SI">
     <meta property="og:site_name" content="BT Inženiring">
     <meta property="og:title" content="Ograje po meri | BT Inženiring – Skupina BTINOX">
-    <meta property="og:description" content="Inox in jeklene ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža.">
+    <meta property="og:description" content="Ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža.">
     <meta property="og:image" content="3d/scene/ograja_panel.jpg">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="favicon.ico" sizes="any">
@@ -28,6 +28,10 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="alternate" hreflang="sl" href="ograje.html">
+    <link rel="alternate" hreflang="en" href="en/ograje.html">
+    <link rel="alternate" hreflang="bs" href="bs/ograje.html">
+    <link rel="alternate" hreflang="x-default" href="ograje.html">
 </head>
 <body data-page="service" data-service="ograje">
 
@@ -42,6 +46,7 @@
             <ul class="topbar__list">
                 <li data-bind-wrap><a data-bind="phone" href="tel:+38630391432"><b>+386 30 391 432</b></a></li>
                 <li data-bind-wrap><a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a></li>
+                <li class="lang-switch" aria-label="Jezik"><a href="ograje.html" hreflang="sl" lang="sl" title="Slovenščina" aria-current="page">SL</a><a href="en/ograje.html" hreflang="en" lang="en" title="English">EN</a><a href="bs/ograje.html" hreflang="bs" lang="bs" title="Bosanski">BS</a></li>
             </ul>
         </div>
     </div>
@@ -83,6 +88,7 @@
             <a data-bind="phone" href="tel:+38630391432">+386 30 391 432</a>
             <a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a>
         </div>
+        <div class="mob-lang" aria-label="Jezik"><a href="ograje.html" hreflang="sl" lang="sl" title="Slovenščina" aria-current="page">SL</a><a href="en/ograje.html" hreflang="en" lang="en" title="English">EN</a><a href="bs/ograje.html" hreflang="bs" lang="bs" title="Bosanski">BS</a></div>
     </div>
     <div class="mob-overlay" id="mobOverlay"></div>
 
@@ -145,6 +151,7 @@
     </footer>
 
     <!-- VSEBINA: vse podatke urejaš v js/data/*.js -->
+    <script src="js/i18n.js"></script>
     <script src="js/data/company.js"></script>
     <script src="js/data/contact.js"></script>
     <script src="js/data/services.js"></script>

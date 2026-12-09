@@ -18,6 +18,9 @@
   var C = B.company || {}, K = B.contact || {}, S = (B.services || []), P = (B.projects || []);
   var L = B.locations || {}, LBL = B.projectLabels || { status: {}, scope: {} }, SITE = B.site || {};
   var PREVIEW = /[?&]predogled\b/.test(location.search);
+  /* jeziki: prevodi besedil iz js/lang/<jezik>.js; ROOT = pot do korena strani (»../« v /en/ in /bs/) */
+  var LANG = window.BTS_LANG || 'sl', ROOT = window.BTS_ROOT || '';
+  var tx = window.BTS_T || function (x) { return x; };
   var page = document.body.getAttribute('data-page') || '';
   var root = document.documentElement;
   if (PREVIEW) root.classList.add('is-preview');
@@ -84,7 +87,7 @@
     fill('[data-svc-nav]', liveServices.map(function (s) { return '<li><a href="' + link(s.url) + '">' + esc(s.navName || s.name) + '</a></li>'; }).join(''));
     fill('[data-svc-mob]', liveServices.map(function (s) { return '<li><a href="' + link(s.url) + '" class="mob-sublink">' + esc(s.navName || s.name) + '</a></li>'; }).join(''));
     fill('[data-svc-foot]', liveServices.map(function (s) { return '<li><a href="' + link(s.url) + '">' + esc(s.navName || s.name) + '</a></li>'; }).join(''));
-    fill('[data-svc-options]', '<option value="" selected>Izberite …</option>' + liveServices.map(function (s) {
+    fill('[data-svc-options]', '<option value="" selected>' + tx('Izberite …') + '</option>' + liveServices.map(function (s) {
       var sel = page === 'service' && document.body.getAttribute('data-service') === s.id ? ' selected' : '';
       return '<option' + sel + '>' + esc(s.name) + '</option>';
     }).join('') + '<option>Drugo</option>');
@@ -103,7 +106,7 @@
       return '<a href="' + esc(soc[k]) + '" target="_blank" rel="noopener" class="footer__linkedin">' + names[k] + '</a>';
     }).join(''));
     var reg = K.registry || {}, bits = [];
-    if (reg.registrationNumber) bits.push('Matična št. ' + esc(reg.registrationNumber));
+    if (reg.registrationNumber) bits.push(tx('Matična št.') + ' ' + esc(reg.registrationNumber));
     if (reg.vatNumber) bits.push('ID za DDV ' + esc(reg.vatNumber));
     fill('[data-registry]', bits.length ? bits.join(' · ') : (PREVIEW ? miss('manjka: matična in davčna številka') : ''));
   }
@@ -141,7 +144,7 @@
     if (ph && ph.src) return { src: big ? ph.src : (ph.small || ph.src), alt: ph.alt || s.name, photo: true, kind: ph.kind };
     return { src: t.image, alt: t.alt || s.name, photo: false };
   }
-  function imgTag(kind) { return kind === 'own' ? '' : '<span class="img-tag">' + (kind === 'ai' || !kind ? 'Ilustracija' : 'Ilustrativna fotografija') + '</span>'; }
+  function imgTag(kind) { return kind === 'own' ? '' : '<span class="img-tag">' + (kind === 'ai' || !kind ? tx('Ilustracija') : tx('Ilustrativna fotografija')) + '</span>'; }
 
   function tileHTML(s, i, extra) {
     var t = s.tile || {}, im = svcImg(s, extra && extra.indexOf('feat') > -1);
@@ -149,19 +152,19 @@
     return '<a class="tile' + (extra || '') + '" href="' + link(s.url) + '"' + dim + '>' +
       '<div class="tile__img"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" width="1200" height="800"><span class="tile__no">' + pad(i + 1) + '</span>' + (im.photo ? imgTag(im.kind) : '') + '</div>' +
       '<div class="tile__body"><h3>' + esc(s.name) + '</h3><p>' + esc(t.text) + '</p>' + (t.tags ? '<span class="tile__tags">' + esc(t.tags) + '</span>' : '') +
-      '<span class="link-arrow">Več o storitvi</span></div></a>';
+      '<span class="link-arrow">' + tx('Več o storitvi') + '</span></div></a>';
   }
 
   function projectCardHTML(p) {
     var s = svcById[p.category] || {}, img = p.cover, render = false;
-    if (!img) { img = (s.tile && s.tile.image) || '3d/scene/ograja.jpg'; render = true; }
+    if (!img) { img = (s.tile && s.tile.image) || ROOT + '3d/scene/ograja.jpg'; render = true; }
     var meta = [p.location, p.year].filter(has).map(esc).join(' · ');
     var draft = !p.published;
     var title = has(p.title) ? esc(p.title) : miss('Naziv projekta', 'ph-missing--title');
     var href = link('projekt.html?id=' + encodeURIComponent(p.id));
     var st = LBL.status[p.status] || '';
     return '<article class="pcard reveal' + (draft ? ' pcard--draft' : '') + '" data-status="' + esc(p.status) + '" data-category="' + esc(p.category) + '">' +
-      '<a class="pcard__link" href="' + href + '" aria-label="' + esc(p.title || 'Projekt') + '"></a>' +
+      '<a class="pcard__link" href="' + href + '" aria-label="' + esc(p.title || tx('Projekt')) + '"></a>' +
       '<figure class="pcard__img' + (render ? ' is-render' : '') + '"><img src="' + esc(img) + '" alt="' + esc(p.title || s.name || '') + '" loading="lazy" width="1500" height="1000">' +
       (st ? '<span class="pcard__status pcard__status--' + esc(p.status) + '">' + esc(st) + '</span>' : '') +
       (draft ? '<span class="pcard__draft">Osnutek · ni javno</span>' : '') + '</figure>' +
@@ -169,7 +172,7 @@
       (meta ? '<p class="pcard__meta">' + meta + '</p>' : miss('kraj · leto')) +
       (has(p.summary) ? '<p>' + esc(p.summary) + '</p>' : miss('kratek opis projekta')) +
       ((p.scope || []).length ? '<ul class="pcard__tags">' + p.scope.map(function (x) { return '<li>' + esc(LBL.scope[x] || x) + '</li>'; }).join('') + '</ul>' : '') +
-      '<span class="link-arrow pcard__more">Ogled projekta</span></div></article>';
+      '<span class="link-arrow pcard__more">' + tx('Ogled projekta') + '</span></div></article>';
   }
 
   /* typical executions — honest fallback when no project is published yet */
@@ -177,7 +180,7 @@
     return liveServices.map(function (s, i) {
       var t = s.tile || {}, im = svcImg(s, i === 0);
       return '<a class="typ reveal" href="' + link(s.url) + '">' +
-        '<figure class="typ__img"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" width="1500" height="1000"><span class="typ__tag">' + (im.photo ? (im.kind === 'ai' ? 'Ilustracija' : im.kind === 'own' ? 'Izvedba' : 'Ilustrativna fotografija') : 'Vizualizacija') + '</span></figure>' +
+        '<figure class="typ__img"><img src="' + esc(im.src) + '" alt="' + esc(im.alt) + '" loading="lazy" width="1500" height="1000"><span class="typ__tag">' + (im.photo ? (im.kind === 'ai' ? tx('Ilustracija') : im.kind === 'own' ? tx('Izvedba') : tx('Ilustrativna fotografija')) : tx('Vizualizacija')) + '</span></figure>' +
         '<div class="typ__body"><span class="typ__no">' + pad(i + 1) + '</span><h3>' + esc(s.name) + '</h3><p>' + esc(t.text) + '</p></div></a>';
     }).join('');
   }
@@ -188,7 +191,7 @@
       var img = p.cover;
       var cap = (has(p.title) ? '<b>' + esc(p.title) + '</b>' : '') + ([p.location, p.year].filter(has).length ? '<span>' + [p.location, p.year].filter(has).map(esc).join(', ') + '</span>' : '');
       if (!img) {
-        return '<figure class="shot ' + classes[i % 6] + ' shot--ph"><div class="shot__ph"><span>' + esc((svcById[p.category] || {}).name || 'Projekt') + '</span>' + miss('fotografija projekta') + '</div>' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
+        return '<figure class="shot ' + classes[i % 6] + ' shot--ph"><div class="shot__ph"><span>' + esc((svcById[p.category] || {}).name || tx('Projekt')) + '</span>' + miss('fotografija projekta') + '</div>' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</figure>';
       }
       return '<a class="shot ' + classes[i % 6] + '" href="' + link('projekt.html?id=' + encodeURIComponent(p.id)) + '"><img src="' + esc(img) + '" alt="' + esc(p.title || '') + '" loading="lazy">' + (cap ? '<figcaption>' + cap + '</figcaption>' : '') + '</a>';
     }).join('');
@@ -199,7 +202,7 @@
     if (variant === 'logos') return list.map(function (c) { return '<img src="' + esc(c.image) + '" alt="' + esc(c.standard) + '" loading="lazy">'; }).join('');
     if (variant === 'checks') return '<li>' + list.slice(0, 2).map(function (c) { return esc(c.standard); }).join('</li><li>') + '</li>' + (list.length > 2 ? '<li>' + list.slice(2).map(function (c) { return esc(c.standard.split(':')[0]); }).join(' · ') + '</li>' : '');
     return list.map(function (c) {
-      return '<figure class="cert-card reveal"><img src="' + esc(c.image) + '" alt="' + esc(c.name + ' – ' + c.standard) + '" loading="lazy"><figcaption><b>' + esc(c.name) + '</b><span>' + esc(c.standard) + '</span>' + (c.holder ? '<small>Imetnik: ' + esc(c.holder) + '</small>' : '') + '</figcaption></figure>';
+      return '<figure class="cert-card reveal"><img src="' + esc(c.image) + '" alt="' + esc(c.name + ' – ' + c.standard) + '" loading="lazy"><figcaption><b>' + esc(c.name) + '</b><span>' + esc(c.standard) + '</span>' + (c.holder ? '<small>' + tx('Imetnik:') + ' ' + esc(c.holder) + '</small>' : '') + '</figcaption></figure>';
     }).join('');
   }
 
@@ -219,7 +222,7 @@
     var offices = (K.addresses || []).map(function (a) {
       return '<li class="loc__office"><b>' + esc(a.label) + '</b><span>' + addrLine(a) + '</span><a class="link-arrow" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=' + encodeURIComponent(a.street + ', ' + a.postalCode + ' ' + a.city + (a.countryName ? ', ' + a.countryName : '')) + '">Zemljevid</a></li>';
     }).join('');
-    var groups = [['Države', L.countries], ['Regije', L.regions], ['Kraji', cities]].filter(function (g) { return has(g[1]); });
+    var groups = [[tx('Države'), L.countries], [tx('Regije'), L.regions], [tx('Kraji'), cities]].filter(function (g) { return has(g[1]); });
     var coverage = has(L.coverageText) ? '<p class="loc__lead">' + esc(L.coverageText) + '</p>' : miss('Kje delate? (vsa Slovenija / regije / tujina)');
     var list = groups.map(function (g) { return '<div class="loc__group"><span>' + g[0] + '</span><ul>' + g[1].map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul></div>'; }).join('');
     if (!list && PREVIEW) list = '<div class="loc__group">' + miss('kraji, regije in države – vpiši v locations.js') + '</div>';
@@ -229,7 +232,7 @@
   function renderLocations() {
     var box = $('[data-locations]'); if (!box) return;
     var l = locationsHTML();
-    box.innerHTML = '<div class="loc__intro reveal"><span class="section-tag">Lokacije</span><h2 class="display loc__h">Kje smo in kje delamo</h2>' + l.coverage + '</div>' +
+    box.innerHTML = '<div class="loc__intro reveal"><span class="section-tag">' + tx('Lokacije') + '</span><h2 class="display loc__h">' + tx('Kje smo in kje delamo') + '</h2>' + l.coverage + '</div>' +
       '<div class="loc__body reveal"><ul class="loc__offices">' + l.offices + '</ul>' + (l.list ? '<div class="loc__areas">' + l.list + '</div>' : '') + '</div>';
   }
 
@@ -260,7 +263,7 @@
     photoBand('[data-photo="workshop"]', (C.photos || {}).workshop);
     // services: first tile featured (spans 2), CTA tile at the end
     var tiles = liveServices.map(function (s, i) { return tileHTML(s, i, i === 0 ? ' tile--feat' : ''); }).join('');
-    tiles += '<a class="tile tile--cta" href="' + link('kontakt.html') + '"><div class="tile--cta__in"><span class="tile__no">' + pad(liveServices.length + 1) + '</span><h3>Nekaj drugega?</h3><p>Kos po risbi, popravilo ali predelava. Opišite, kaj potrebujete.</p><span class="link-arrow">Pošljite povpraševanje</span></div></a>';
+    tiles += '<a class="tile tile--cta" href="' + link('kontakt.html') + '"><div class="tile--cta__in"><span class="tile__no">' + pad(liveServices.length + 1) + '</span><h3>' + tx('Nekaj drugega?') + '</h3><p>' + tx('Kos po risbi, popravilo ali predelava. Opišite, kaj potrebujete.') + '</p><span class="link-arrow">' + tx('Pošljite povpraševanje') + '</span></div></a>';
     fill('[data-service-tiles]', tiles);
     fill('[data-cert-checks]', certsHTML('checks'));
     fill('[data-cert-logos]', certsHTML('logos'));
@@ -279,7 +282,7 @@
     fill('[data-process]', processHTML());
     clients();
     var g = C.group || {};
-    fill('[data-group-text]', esc(C.legalName) + ' je ' + esc(g.relation) + ', slovenskega podjetja za izdelke in opremo iz nerjavnega jekla. Skupaj izvajamo ključavničarska dela, jeklene konstrukcije in izdelke iz inoksa – od prve risbe do montaže na objektu.' + draftFlag(g));
+    fill('[data-group-text]', esc(C.legalName) + ' ' + tx('je') + ' ' + esc(g.relation) + tx(', slovenskega podjetja za izdelke in opremo iz nerjavnega jekla. Skupaj izvajamo ključavničarska dela, jeklene konstrukcije in izdelke iz inoksa – od prve risbe do montaže na objektu.') + draftFlag(g));
   };
 
   R.about = function () {
@@ -329,7 +332,7 @@
     fill('[data-cert-note]', esc(C.certificationsNote || ''));
     fill('[data-process]', processHTML());
     var g = C.group || {};
-    fill('[data-group-relation]', 'BTINOX d.o.o. je slovensko podjetje za izdelke in opremo iz nerjavnega jekla. ' + esc(C.legalName) + ' je ' + esc(g.relation) + ' in v skupini skrbi za ključavničarska dela, jeklene konstrukcije in montažo na objektu.' + draftFlag(g));
+    fill('[data-group-relation]', tx('BTINOX d.o.o. je slovensko podjetje za izdelke in opremo iz nerjavnega jekla.') + ' ' + esc(C.legalName) + ' ' + tx('je') + ' ' + esc(g.relation) + tx(' in v skupini skrbi za ključavničarska dela, jeklene konstrukcije in montažo na objektu.') + draftFlag(g));
     clients();
     renderLocations();
     var tm = C.testimonials || [], tsec = $('[data-testimonials-sec]');
@@ -351,48 +354,48 @@
     html += '<section class="page-hero page-hero--svc"><div class="page-hero__bg" style="background-image:url(\'' + esc(h.image) + '\')"></div><div class="page-hero__overlay"></div>' +
       '<div class="page-hero__content container">' +
       '<h1 class="page-hero__title">' + (h.title || esc(s.name)) + '</h1><p class="page-hero__sub">' + esc(h.sub) + draftFlag(s) + '</p>' +
-      '<div class="page-hero__btns"><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn btn-primary">Zahtevajte ponudbo</a>' + (phone ? '<a href="tel:' + esc(phone.href) + '" class="btn btn-ghost">' + esc(phone.display) + '</a>' : '') + '</div></div>' +
+      '<div class="page-hero__btns"><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn btn-primary">' + tx('Zahtevajte ponudbo') + '</a>' + (phone ? '<a href="tel:' + esc(phone.href) + '" class="btn btn-ghost">' + esc(phone.display) + '</a>' : '') + '</div></div>' +
       '<div class="spec-bar"><ul class="container">' + (s.spec || []).map(function (x, i) { return '<li><span>' + pad(i + 1) + '</span>' + esc(x) + '</li>'; }).join('') + '</ul></div></section>';
 
     html += '<section class="sec sv-intro"><div class="container sv-intro__grid"><div class="sv-intro__text reveal"><span class="section-tag">' + esc(s.intro.tag) + '</span><h2>' + esc(s.intro.title) + '</h2>' +
       s.intro.paragraphs.map(function (p) { return '<p>' + esc(p) + '</p>'; }).join('') +
-      '<div class="sv-intro__actions"><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn btn-dark">Pošljite povpraševanje</a><a href="#tehnicno" class="link-arrow">Tehnični podatki</a></div></div>' +
-      '<figure class="model-card"' + (m.dim ? ' data-dim="' + esc(m.dim) + '"' : '') + '><div class="model-card__stage"><img src="' + esc(m.image) + '" alt="' + esc(m.alt) + '" loading="lazy" width="1200" height="1200"></div><figcaption><b>Vizualizacija</b>' + esc(m.caption) + '</figcaption></figure></div></section>';
+      '<div class="sv-intro__actions"><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn btn-dark">' + tx('Pošljite povpraševanje') + '</a><a href="#tehnicno" class="link-arrow">' + tx('Tehnični podatki') + '</a></div></div>' +
+      '<figure class="model-card"' + (m.dim ? ' data-dim="' + esc(m.dim) + '"' : '') + '><div class="model-card__stage"><img src="' + esc(m.image) + '" alt="' + esc(m.alt) + '" loading="lazy" width="1200" height="1200"></div><figcaption><b>' + tx('Vizualizacija') + '</b>' + esc(m.caption) + '</figcaption></figure></div></section>';
 
     // applications + technical
     html += '<section class="sec sec--tint sv-tech" id="tehnicno"><div class="container sv-tech__grid">' +
-      '<div class="sv-apps reveal"><span class="section-tag">Uporaba</span><h2 class="display sv-tech__h">Kje se uporablja</h2><ul class="sv-apps__list">' +
+      '<div class="sv-apps reveal"><span class="section-tag">' + tx('Uporaba') + '</span><h2 class="display sv-tech__h">' + tx('Kje se uporablja') + '</h2><ul class="sv-apps__list">' +
       (s.applications || []).map(function (a, i) { return '<li><span>' + pad(i + 1) + '</span>' + esc(a) + '</li>'; }).join('') + '</ul></div>' +
-      '<div class="sv-spec reveal"><span class="section-tag">Tehnični podatki</span><table class="spec-table"><caption class="sr-only">Tehnični podatki – ' + esc(s.name) + '</caption><tbody>' +
+      '<div class="sv-spec reveal"><span class="section-tag">' + tx('Tehnični podatki') + '</span><table class="spec-table"><caption class="sr-only">' + tx('Tehnični podatki') + ' – ' + esc(s.name) + '</caption><tbody>' +
       tech.map(function (r) { return '<tr' + (has(r.value) ? '' : ' class="tr--ph"') + '><th scope="row">' + esc(r.label) + '</th><td>' + (has(r.value) ? esc(r.value) : miss('potrdi s stranko')) + '</td></tr>'; }).join('') +
-      '</tbody></table><p class="spec-note">Podatki veljajo za tipične izvedbe. Mere, material in obdelavo določimo za vsak objekt posebej.</p></div></div></section>';
+      '</tbody></table><p class="spec-note">' + tx('Podatki veljajo za tipične izvedbe. Mere, material in obdelavo določimo za vsak objekt posebej.') + '</p></div></div></section>';
 
     html += '<section class="sec" id="izvedbe"><div class="container"><div class="section-head reveal"><span class="section-tag">' + esc(v.tag) + '</span><h2>' + esc(v.title) + '</h2><p>' + esc(v.lead) + '</p></div><ol class="variants">' +
-      v.items.map(function (x, i) { return '<li class="variant reveal"><span class="variant__no">' + pad(i + 1) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="variant__go" aria-label="Povpraševanje: ' + esc(x.title) + '">→</a></li>'; }).join('') + '</ol></div></section>';
+      v.items.map(function (x, i) { return '<li class="variant reveal"><span class="variant__no">' + pad(i + 1) + '</span><h3>' + esc(x.title) + '</h3><p>' + esc(x.text) + '</p><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="variant__go" aria-label="' + tx('Povpraševanje:') + ' ' + esc(x.title) + '">→</a></li>'; }).join('') + '</ol></div></section>';
 
     html += '<section class="features-section"><div class="container"><div class="section-head section-head--light reveal"><span class="section-tag section-tag--light">' + esc(b.tag) + '</span><h2>' + esc(b.title) + '</h2></div><div class="features-grid">' + cardsHTML(b.items) + '</div></div></section>';
 
     if (withPhotos.length) {
-      html += '<section class="sec sv-photos"><div class="container"><div class="section-head reveal"><span class="section-tag">Izvedeno</span><h2>Iz delavnice na objekt</h2><p>' + esc(s.photosLead) + '</p></div><div class="pgrid">' + withPhotos.map(projectCardHTML).join('') + '</div></div></section>';
+      html += '<section class="sec sv-photos"><div class="container"><div class="section-head reveal"><span class="section-tag">' + tx('Izvedeno') + '</span><h2>' + tx('Iz delavnice na objekt') + '</h2><p>' + esc(s.photosLead) + '</p></div><div class="pgrid">' + withPhotos.map(projectCardHTML).join('') + '</div></div></section>';
     }
 
     if (faq.length) {
-      html += '<section class="sec sec--tint faq"><div class="container faq__grid"><div class="reveal"><span class="section-tag">Vprašanja</span><h2 class="display faq__h">Pogosta vprašanja</h2></div><div class="faq__list reveal">' + faqHTML(faq) + '</div></div></section>';
+      html += '<section class="sec sec--tint faq"><div class="container faq__grid"><div class="reveal"><span class="section-tag">' + tx('Vprašanja') + '</span><h2 class="display faq__h">' + tx('Pogosta vprašanja') + '</h2></div><div class="faq__list reveal">' + faqHTML(faq) + '</div></div></section>';
     }
 
-    html += '<section class="proces"><div class="container"><div class="section-head reveal"><span class="section-tag">Potek dela</span><h2>Od izmere do predaje</h2><p>Ena kontaktna oseba od prvega klica do zadnjega vijaka.</p></div><ol class="steps">' + processHTML() + '</ol></div></section>';
+    html += '<section class="proces"><div class="container"><div class="section-head reveal"><span class="section-tag">' + tx('Potek dela') + '</span><h2>' + tx('Od izmere do predaje') + '</h2><p>' + tx('Ena kontaktna oseba od prvega klica do zadnjega vijaka.') + '</p></div><ol class="steps">' + processHTML() + '</ol></div></section>';
 
     html += '<section class="cta-band"><div class="container cta-band__inner"><div class="reveal"><h2>' + esc(s.cta.title) + '</h2><p>' + esc(s.cta.text) + '</p></div><div class="cta-band__side reveal">' +
       (phone ? '<a class="cta-band__phone" href="tel:' + esc(phone.href) + '">' + esc(phone.display) + '</a>' : '') +
-      '<a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn">Pošljite povpraševanje</a>' + (email ? '<small>ali pišite na ' + esc(email) + '</small>' : '') + '</div></div></section>';
+      '<a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn">' + tx('Pošljite povpraševanje') + '</a>' + (email ? '<small>' + tx('ali pišite na') + ' ' + esc(email) + '</small>' : '') + '</div></div></section>';
 
     var rel = (s.related || []).map(function (r) { return svcById[r]; }).filter(function (x) { return x && x.published !== false; });
-    if (rel.length) html += '<section class="sec sec--tint"><div class="container"><div class="section-head reveal"><span class="section-tag">Več storitev</span><h2>Odkrijte tudi</h2></div><div class="tiles">' + rel.map(function (r, i) { return tileHTML(r, i); }).join('') + '</div></div></section>';
+    if (rel.length) html += '<section class="sec sec--tint"><div class="container"><div class="section-head reveal"><span class="section-tag">' + tx('Več storitev') + '</span><h2>' + tx('Odkrijte tudi') + '</h2></div><div class="tiles">' + rel.map(function (r, i) { return tileHTML(r, i); }).join('') + '</div></div></section>';
 
     main.innerHTML = html;
     var tl = $('title'); if (tl && s.seo && s.seo.title && PREVIEW) tl.textContent = '[predogled] ' + s.seo.title;
     jsonLd({ '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: (s.seo || {}).description, provider: { '@type': 'LocalBusiness', name: C.legalName }, areaServed: has(L.countries) ? L.countries : 'SI' });
-    breadcrumbLd([['Domov', 'index.html'], [s.name, s.url]]);
+    breadcrumbLd([[tx('Domov'), 'index.html'], [s.name, s.url]]);
   };
 
   /* text-only project row (Projekti page) */
@@ -422,14 +425,17 @@
     list.innerHTML = visibleProjects.map(projectRowHTML).join('');
     var n = P.filter(isComplete).length, m100 = n % 100;
     fill('[data-projects-count]', pad(n));
-    fill('[data-projects-label]', (m100 === 1 ? 'projekt' : m100 === 2 ? 'projekta' : (m100 === 3 || m100 === 4) ? 'projekti' : 'projektov') + '<br>na seznamu');
+    var word = LANG === 'en' ? (n === 1 ? 'project' : 'projects')
+      : LANG === 'bs' ? ((n % 10 === 1 && n % 100 !== 11) ? 'projekat' : (n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14)) ? 'projekta' : 'projekata')
+      : (m100 === 1 ? 'projekt' : m100 === 2 ? 'projekta' : (m100 === 3 || m100 === 4) ? 'projekti' : 'projektov');
+    fill('[data-projects-label]', word + '<br>' + tx('na seznamu'));
   };
 
   R.project = function () {
     var id = q('id'), p = P.filter(function (x) { return x.id === id; })[0];
     var main = $('[data-project-page]'); if (!main) return;
     if (!p || (!p.published && !PREVIEW)) {
-      main.innerHTML = '<section class="page-hero page-hero--short"><div class="page-hero__bg" style="background-image:url(\'slike/foto/hero-gradnja.jpg\')"></div><div class="page-hero__overlay"></div><div class="page-hero__content container"><h1 class="page-hero__title">Projekt ni <span>na voljo</span></h1><p class="page-hero__sub">Projekt je bil umaknjen ali povezava ni pravilna.</p><div class="page-hero__btns"><a class="btn btn-primary" href="projekti.html">Vsi projekti</a></div></div></section>';
+      main.innerHTML = '<section class="page-hero page-hero--short"><div class="page-hero__bg" style="background-image:url(\'' + ROOT + 'slike/foto/hero-gradnja.jpg\')"></div><div class="page-hero__overlay"></div><div class="page-hero__content container"><h1 class="page-hero__title">' + tx('Projekt ni') + ' <span>' + tx('na voljo') + '</span></h1><p class="page-hero__sub">' + tx('Projekt je bil umaknjen ali povezava ni pravilna.') + '</p><div class="page-hero__btns"><a class="btn btn-primary" href="projekti.html">' + tx('Vsi projekti') + '</a></div></div></section>';
       var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r);
       return;
     }
@@ -438,28 +444,28 @@
     document.title = (PREVIEW ? '[predogled] ' : '') + title + ' | Projekti | ' + C.name;
     var md = $('meta[name="description"]'); if (md && p.summary) md.setAttribute('content', p.summary);
     if (SITE.url && p.published) { var cl = document.createElement('link'); cl.rel = 'canonical'; cl.href = abs('projekt.html?id=' + encodeURIComponent(p.id)); document.head.appendChild(cl); }
-    var facts = [['Kategorija', s.name ? '<a href="' + link(s.url) + '">' + esc(s.name) + '</a>' : null], ['Lokacija', has(p.location) ? esc(p.location) : null], ['Leto', has(p.year) ? esc(p.year) : null], ['Status', LBL.status[p.status] ? esc(LBL.status[p.status]) : null], ['Naročnik', p.showClient && has(p.client) ? esc(p.client) : null]];
-    var factsHTML = facts.map(function (f) { return f[1] ? '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>' : (PREVIEW && f[0] !== 'Naročnik' ? '<div><dt>' + f[0] + '</dt><dd>' + miss('vpiši') + '</dd></div>' : ''); }).join('');
+    var facts = [[tx('Kategorija'), s.name ? '<a href="' + link(s.url) + '">' + esc(s.name) + '</a>' : null], [tx('Lokacija'), has(p.location) ? esc(p.location) : null], [tx('Leto'), has(p.year) ? esc(p.year) : null], [tx('Status'), LBL.status[p.status] ? esc(LBL.status[p.status]) : null], [tx('Naročnik'), p.showClient && has(p.client) ? esc(p.client) : null]];
+    var factsHTML = facts.map(function (f) { return f[1] ? '<div><dt>' + f[0] + '</dt><dd>' + f[1] + '</dd></div>' : (PREVIEW && f[0] !== tx('Naročnik') ? '<div><dt>' + f[0] + '</dt><dd>' + miss('vpiši') + '</dd></div>' : ''); }).join('');
     var scope = (p.scope || []).map(function (x) { return '<li>' + esc(LBL.scope[x] || x) + '</li>'; }).join('');
     var gal = (p.gallery || []);
     var html = '<section class="page-hero pj-hero"><div class="page-hero__bg" style="background-image:url(\'' + esc(cover) + '\')"></div><div class="page-hero__overlay"></div><div class="page-hero__content container">' +
       '' + 
       '<span class="pj-hero__cat">' + esc(s.name || '') + '</span><h1 class="page-hero__title pj-hero__title">' + (has(p.title) ? esc(p.title) : miss('Naziv projekta', 'ph-missing--title')) + '</h1>' +
-      (render ? '<span class="pj-hero__render">Vizualizacija tipične izvedbe – fotografija projekta sledi</span>' : '') + (!p.published ? '<span class="pcard__draft pcard__draft--hero">Osnutek · ni javno</span>' : '') + '</div></section>';
-    html += '<section class="sec pj-body"><div class="container pj-grid"><aside class="pj-facts reveal"><dl>' + factsHTML + '</dl><a class="btn btn-primary btn-full" href="' + link('kontakt.html?storitev=' + encodeURIComponent(p.category || '')) + '">Podoben projekt?</a></aside>' +
+      (render ? '<span class="pj-hero__render">' + tx('Vizualizacija tipične izvedbe – fotografija projekta sledi') + '</span>' : '') + (!p.published ? '<span class="pcard__draft pcard__draft--hero">Osnutek · ni javno</span>' : '') + '</div></section>';
+    html += '<section class="sec pj-body"><div class="container pj-grid"><aside class="pj-facts reveal"><dl>' + factsHTML + '</dl><a class="btn btn-primary btn-full" href="' + link('kontakt.html?storitev=' + encodeURIComponent(p.category || '')) + '">' + tx('Podoben projekt?') + '</a></aside>' +
       '<div class="pj-main">' +
-      '<div class="reveal"><span class="section-tag">O projektu</span>' + (has(p.description) ? p.description.map(function (d, i) { return '<p' + (i === 0 ? ' class="pj-lead"' : '') + '>' + esc(d) + '</p>'; }).join('') : (has(p.summary) ? '<p class="pj-lead">' + esc(p.summary) + '</p>' : miss('opis projekta – 1 do 3 odstavki'))) + '</div>' +
-      '<div class="pj-block reveal"><span class="section-tag">Obseg del BT Inženiring</span>' + (scope ? '<ul class="pj-scope">' + scope + '</ul>' : miss('projektiranje / izdelava / montaža?')) + (has(p.scopeText) ? '<p>' + esc(p.scopeText) + '</p>' : miss('natančno: kaj je izvedel BT Inženiring')) + '</div>' +
-      ((p.technical || []).length ? '<div class="pj-block reveal"><span class="section-tag">Tehnični podatki</span><table class="spec-table"><tbody>' + p.technical.map(function (r) { return '<tr><th scope="row">' + esc(r.label) + '</th><td>' + esc(r.value) + '</td></tr>'; }).join('') + '</tbody></table></div>' : (PREVIEW ? '<div class="pj-block"><span class="section-tag">Tehnični podatki</span>' + miss('material · obdelava · mere') + '</div>' : '')) +
+      '<div class="reveal"><span class="section-tag">' + tx('O projektu') + '</span>' + (has(p.description) ? p.description.map(function (d, i) { return '<p' + (i === 0 ? ' class="pj-lead"' : '') + '>' + esc(d) + '</p>'; }).join('') : (has(p.summary) ? '<p class="pj-lead">' + esc(p.summary) + '</p>' : miss('opis projekta – 1 do 3 odstavki'))) + '</div>' +
+      '<div class="pj-block reveal"><span class="section-tag">' + tx('Obseg del BT Inženiring') + '</span>' + (scope ? '<ul class="pj-scope">' + scope + '</ul>' : miss('projektiranje / izdelava / montaža?')) + (has(p.scopeText) ? '<p>' + esc(p.scopeText) + '</p>' : miss('natančno: kaj je izvedel BT Inženiring')) + '</div>' +
+      ((p.technical || []).length ? '<div class="pj-block reveal"><span class="section-tag">' + tx('Tehnični podatki') + '</span><table class="spec-table"><tbody>' + p.technical.map(function (r) { return '<tr><th scope="row">' + esc(r.label) + '</th><td>' + esc(r.value) + '</td></tr>'; }).join('') + '</tbody></table></div>' : (PREVIEW ? '<div class="pj-block"><span class="section-tag">Tehnični podatki</span>' + miss('material · obdelava · mere') + '</div>' : '')) +
       '</div></div></section>';
-    if (gal.length) html += '<section class="sec sec--tint"><div class="container"><div class="section-head reveal"><span class="section-tag">Fotografije</span><h2>Galerija projekta</h2></div><div class="ggrid" data-lightbox>' + gal.map(function (g) { return '<figure class="gitem"><img src="' + esc(g.src) + '" alt="' + esc(g.alt || title) + '" loading="lazy"><figcaption>' + esc(g.alt || title) + '</figcaption></figure>'; }).join('') + '</div></div></section>';
+    if (gal.length) html += '<section class="sec sec--tint"><div class="container"><div class="section-head reveal"><span class="section-tag">' + tx('Fotografije') + '</span><h2>' + tx('Galerija projekta') + '</h2></div><div class="ggrid" data-lightbox>' + gal.map(function (g) { return '<figure class="gitem"><img src="' + esc(g.src) + '" alt="' + esc(g.alt || title) + '" loading="lazy"><figcaption>' + esc(g.alt || title) + '</figcaption></figure>'; }).join('') + '</div></div></section>';
     else if (PREVIEW) html += '<section class="sec sec--tint"><div class="container"><div class="section-head"><span class="section-tag">Fotografije</span><h2>Galerija projekta</h2></div><div class="pj-galph">' + [1, 2, 3].map(function (i) { return '<div class="shot__ph">' + miss('slike/projekti/' + p.id + '/0' + i + '.jpg') + '</div>'; }).join('') + '</div></div></section>';
     // next project
     var pub = visibleProjects, idx = pub.indexOf(p), next = pub[(idx + 1) % pub.length];
-    if (next && next !== p) html += '<a class="pj-next" href="' + link('projekt.html?id=' + encodeURIComponent(next.id)) + '"><span class="container"><small>Naslednji projekt</small><b>' + esc(next.title || (svcById[next.category] || {}).name || 'Projekt') + '</b></span></a>';
+    if (next && next !== p) html += '<a class="pj-next" href="' + link('projekt.html?id=' + encodeURIComponent(next.id)) + '"><span class="container"><small>' + tx('Naslednji projekt') + '</small><b>' + esc(next.title || (svcById[next.category] || {}).name || tx('Projekt')) + '</b></span></a>';
     main.innerHTML = html;
     jsonLd({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, about: s.name, locationCreated: p.location || undefined, dateCreated: p.year || undefined, creator: { '@type': 'Organization', name: C.legalName }, image: p.cover || undefined });
-    breadcrumbLd([['Domov', 'index.html'], ['Projekti', 'projekti.html'], [title, 'projekt.html?id=' + p.id]]);
+    breadcrumbLd([[tx('Domov'), 'index.html'], [tx('Projekti'), 'projekti.html'], [title, 'projekt.html?id=' + p.id]]);
   };
 
   R.gallery = function () {
@@ -471,29 +477,29 @@
       (p.gallery || []).forEach(function (g) { items.push({ src: g.src, alt: g.alt || p.title, cap: p.title, sub: s.name, cat: p.category, photo: true }); });
     });
     liveServices.forEach(function (s) {
-      if (s.tile && s.tile.image) items.push({ src: s.tile.image, alt: s.tile.alt, cap: s.name, sub: 'Vizualizacija', cat: s.id });
-      if (s.model && s.model.image && s.model.image !== s.tile.image) items.push({ src: s.model.image, alt: s.model.alt, cap: s.model.caption, sub: 'Vizualizacija · 3D model', cat: s.id, model: true });
+      if (s.tile && s.tile.image) items.push({ src: s.tile.image, alt: s.tile.alt, cap: s.name, sub: tx('Vizualizacija'), cat: s.id });
+      if (s.model && s.model.image && s.model.image !== s.tile.image) items.push({ src: s.model.image, alt: s.model.alt, cap: s.model.caption, sub: tx('Vizualizacija') + ' · ' + tx('3D model'), cat: s.id, model: true });
     });
     grid.innerHTML = items.map(function (it) {
       return '<figure class="gitem' + (it.model ? ' gitem--model' : '') + '" data-category="' + esc(it.cat) + '"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || it.cap) + '" loading="lazy"><figcaption>' + esc(it.cap) + (it.sub ? '<em>' + esc(it.sub) + '</em>' : '') + '</figcaption></figure>';
     }).join('');
     var cats = []; items.forEach(function (i) { if (cats.indexOf(i.cat) < 0) cats.push(i.cat); });
-    if (bar) bar.innerHTML = '<button class="filter-btn active" data-filter="all" aria-pressed="true">Vse</button>' + cats.map(function (c) { return '<button class="filter-btn" data-filter="' + esc(c) + '" aria-pressed="false">' + esc((svcById[c] || {}).name || c) + '</button>'; }).join('');
+    if (bar) bar.innerHTML = '<button class="filter-btn active" data-filter="all" aria-pressed="true">' + tx('Vse') + '</button>' + cats.map(function (c) { return '<button class="filter-btn" data-filter="' + esc(c) + '" aria-pressed="false">' + esc((svcById[c] || {}).name || c) + '</button>'; }).join('');
     var nPhotos = items.filter(function (i) { return i.photo; }).length;
-    fill('[data-gallery-note]', nPhotos ? '' : 'Prikazane so vizualizacije tipičnih izvedb. Fotografije izvedenih projektov dodajamo sproti.');
+    fill('[data-gallery-note]', nPhotos ? '' : tx('Prikazane so vizualizacije tipičnih izvedb. Fotografije izvedenih projektov dodajamo sproti.'));
   };
 
   R.contact = function () {
     fill('[data-contact-items]', (K.addresses || []).map(function (a) { return '<div class="c-item"><strong>' + esc(a.label) + '</strong><p>' + addrLine(a) + '</p></div>'; }).join('') +
-      (phone ? '<div class="c-item"><strong>Telefon</strong><a href="tel:' + esc(phone.href) + '">' + esc(phone.display) + '</a></div>' : '') +
-      (email ? '<div class="c-item"><strong>E-pošta</strong><a href="mailto:' + esc(email) + '">' + esc(email) + '</a></div>' : '') +
-      (hoursText ? '<div class="c-item"><strong>Delovni čas</strong><p>' + hoursText + '</p></div>' : '') +
-      (C.group && C.group.url ? '<div class="c-item"><strong>Del skupine</strong><a href="' + esc(C.group.url) + '" target="_blank" rel="noopener">' + esc(C.group.name) + '</a></div>' : ''));
+      (phone ? '<div class="c-item"><strong>' + tx('Telefon') + '</strong><a href="tel:' + esc(phone.href) + '">' + esc(phone.display) + '</a></div>' : '') +
+      (email ? '<div class="c-item"><strong>' + tx('E-pošta') + '</strong><a href="mailto:' + esc(email) + '">' + esc(email) + '</a></div>' : '') +
+      (hoursText ? '<div class="c-item"><strong>' + tx('Delovni čas') + '</strong><p>' + hoursText + '</p></div>' : '') +
+      (C.group && C.group.url ? '<div class="c-item"><strong>' + tx('Del skupine') + '</strong><a href="' + esc(C.group.url) + '" target="_blank" rel="noopener">' + esc(C.group.name) + '</a></div>' : ''));
     var mapBox = $('[data-map]');
     if (mapBox && primary) {
       var qy = K.mapQuery || (primary.street + ', ' + primary.postalCode + ' ' + primary.city + (primary.countryName ? ', ' + primary.countryName : ''));
-      mapBox.innerHTML = '<div class="map-sec__frame"><iframe title="Zemljevid – ' + esc(qy) + '" src="https://www.google.com/maps?q=' + encodeURIComponent(qy) + '&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
-        '<div class="map-sec__card"><b>' + esc(C.legalName) + '</b><span>' + addrLine(primary) + '</span><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(qy) + '" target="_blank" rel="noopener">Navodila za pot</a></div>';
+      mapBox.innerHTML = '<div class="map-sec__frame"><iframe title="' + tx('Zemljevid') + ' – ' + esc(qy) + '" src="https://www.google.com/maps?q=' + encodeURIComponent(qy) + '&amp;output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe></div>' +
+        '<div class="map-sec__card"><b>' + esc(C.legalName) + '</b><span>' + addrLine(primary) + '</span><a class="link-arrow" href="https://www.google.com/maps/dir/?api=1&amp;destination=' + encodeURIComponent(qy) + '" target="_blank" rel="noopener">' + tx('Navodila za pot') + '</a></div>';
     } else hide(mapBox);
     renderLocations();
     var faq = C.faq || [], fs = $('[data-faq-sec]');
@@ -510,7 +516,12 @@
   /* ================================================================
      4. STRUCTURED DATA (Google)
   ================================================================ */
-  function abs(u) { return SITE.url ? SITE.url.replace(/\/$/, '') + '/' + String(u).replace(/^\//, '') : u; }
+  function abs(u) {
+    if (!SITE.url) return u;
+    u = String(u); var isPage = /\.html/.test(u);
+    u = u.replace(/^(\.\.\/)+/, '').replace(/^\//, '');
+    return SITE.url.replace(/\/$/, '') + '/' + (isPage && LANG !== 'sl' ? LANG + '/' : '') + u;
+  }
   function jsonLd(obj) {
     var s = document.createElement('script'); s.type = 'application/ld+json';
     s.textContent = JSON.stringify(obj, function (k, v) { return v === undefined || v === null ? undefined : v; });

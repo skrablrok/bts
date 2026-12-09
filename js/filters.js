@@ -21,8 +21,8 @@
   if (!lbGrid) return;
   var box = document.createElement('div');
   box.className = 'lb'; box.setAttribute('role', 'dialog'); box.setAttribute('aria-modal', 'true'); box.hidden = true;
-  box.innerHTML = '<button class="lb__close" aria-label="Zapri">×</button><button class="lb__prev" aria-label="Prejšnja">←</button>' +
-    '<figure class="lb__fig"><img alt=""><figcaption></figcaption></figure><button class="lb__next" aria-label="Naslednja">→</button>';
+  box.innerHTML = '<button class="lb__close" aria-label="' + (window.BTS_T ? BTS_T('Zapri') : 'Zapri') + '">×</button><button class="lb__prev" aria-label="' + (window.BTS_T ? BTS_T('Prejšnja') : 'Prejšnja') + '">←</button>' +
+    '<figure class="lb__fig"><img alt=""><figcaption></figcaption></figure><button class="lb__next" aria-label="' + (window.BTS_T ? BTS_T('Naslednja') : 'Naslednja') + '">→</button>';
   document.body.appendChild(box);
   var img = box.querySelector('img'), cap = box.querySelector('figcaption'), list = [], cur = 0, opener = null;
 

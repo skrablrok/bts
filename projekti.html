@@ -28,6 +28,10 @@
     <link rel="stylesheet" href="css/components.css">
     <link rel="stylesheet" href="css/animations.css">
     <link rel="stylesheet" href="css/responsive.css">
+    <link rel="alternate" hreflang="sl" href="projekti.html">
+    <link rel="alternate" hreflang="en" href="en/projekti.html">
+    <link rel="alternate" hreflang="bs" href="bs/projekti.html">
+    <link rel="alternate" hreflang="x-default" href="projekti.html">
 </head>
 <body data-page="projects">
 
@@ -42,6 +46,7 @@
             <ul class="topbar__list">
                 <li data-bind-wrap><a data-bind="phone" href="tel:+38630391432"><b>+386 30 391 432</b></a></li>
                 <li data-bind-wrap><a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a></li>
+                <li class="lang-switch" aria-label="Jezik"><a href="projekti.html" hreflang="sl" lang="sl" title="Slovenščina" aria-current="page">SL</a><a href="en/projekti.html" hreflang="en" lang="en" title="English">EN</a><a href="bs/projekti.html" hreflang="bs" lang="bs" title="Bosanski">BS</a></li>
             </ul>
         </div>
     </div>
@@ -83,6 +88,7 @@
             <a data-bind="phone" href="tel:+38630391432">+386 30 391 432</a>
             <a data-bind="email" href="mailto:info@btinox.si">info@btinox.si</a>
         </div>
+        <div class="mob-lang" aria-label="Jezik"><a href="projekti.html" hreflang="sl" lang="sl" title="Slovenščina" aria-current="page">SL</a><a href="en/projekti.html" hreflang="en" lang="en" title="English">EN</a><a href="bs/projekti.html" hreflang="bs" lang="bs" title="Bosanski">BS</a></div>
     </div>
     <div class="mob-overlay" id="mobOverlay"></div>
 
@@ -169,6 +175,7 @@
     </footer>
 
     <!-- VSEBINA: vse podatke urejaš v js/data/*.js -->
+    <script src="js/i18n.js"></script>
     <script src="js/data/company.js"></script>
     <script src="js/data/contact.js"></script>
     <script src="js/data/services.js"></script>
