@@ -169,7 +169,7 @@
 .footer { background: var(--dark); color: rgba(255,255,255,.6); font-size: 15px; }
 .footer__top { max-width: var(--wrap); margin: 0 auto; padding: 5rem var(--gutter) 3.5rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1.3fr; gap: 2.5rem; }
 .footer__logo-group { display: flex; align-items: center; gap: 1rem; margin-bottom: 1.5rem; }
-.footer__logo img { height: 52px; width: auto; filter: brightness(0) invert(1); }
+.footer__logo img { height: 38px; width: auto; filter: brightness(0) invert(1); }
 .footer__logo:not(.footer__logo--partner) img { filter: none; }   /* bel logotip BTS (bts_logo_white.png) */
 .footer__logo--partner img { height: 21px; }
 .footer__logo-divider { width: 1px; height: 26px; background: rgba(255,255,255,.2); }
@@ -273,7 +273,7 @@
 .group-band__inner { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 2.5rem clamp(2.5rem, 6vw, 6rem); align-items: start; }
 .group-band__lockup { display: flex; align-items: center; gap: 1.5rem; padding: 2rem 0; border-top: 2px solid var(--accent); }
 .group-band__lockup img { width: auto; filter: brightness(0) invert(1); }
-.group-band__lockup img:first-child { height: 92px; filter: none; }
+.group-band__lockup img:first-child { height: 66px; filter: none; }
 .group-band__lockup img:last-child { height: 38px; }
 .group-band__plus { font-size: 34px; font-weight: 300; color: var(--accent-lt); }
 .group-band__text h2 { font-size: clamp(32px, 3.8vw, 58px); line-height: .98; margin-bottom: 1.25rem; }
@@ -286,7 +286,7 @@
 @media (max-width: 900px) {
   .group-band__inner { grid-template-columns: 1fr; }
   .group-band__facts { grid-template-columns: 1fr; }
-  .group-band__lockup img:first-child { height: 70px; } .group-band__lockup img:last-child { height: 30px; }
+  .group-band__lockup img:first-child { height: 52px; } .group-band__lockup img:last-child { height: 30px; }
 }
 
 .footer__group { border-bottom: 1px solid rgba(255,255,255,.1); }
