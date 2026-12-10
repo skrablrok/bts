@@ -35,6 +35,7 @@
 .nav__logo-group { display: flex; align-items: center; gap: 1.1rem; }
 .nav__logo { display: flex; align-items: center; }
 .nav__logo img { height: 56px; width: auto; filter: brightness(0); }
+.nav__logo:not(.nav__logo--partner) img { filter: none; }   /* novi barvni logotip BTS */
 .nav__logo--partner img { height: 22px; }
 .nav__logo-divider { width: 1px; height: 30px; background: var(--rule); }
 

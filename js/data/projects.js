@@ -99,6 +99,68 @@ BTS.projects = [
     technical: [],
     cover: null,
     gallery: []
+  },
+
+  /* Dodano 10. 12. 2026 – za vse tri velja isti TODO(stranka) kot zgoraj. */
+  {
+    id: 'bitenc-klinika-golnik',
+    published: true,
+    featured: false,
+    title: 'Bitenc – Klinika Golnik',
+    category: null,                 // TODO(stranka)
+    type: 'Zdravstveni objekt',
+    location: 'Golnik',
+    year: null,                     // TODO(stranka)
+    status: null,
+    client: null,
+    showClient: false,
+    summary: null,
+    description: [],
+    scope: [],                      // TODO(stranka)
+    scopeText: null,                // TODO(stranka)
+    technical: [],
+    cover: null,
+    gallery: []
+  },
+  {
+    id: 'prizidek-sola-ilirska-bistrica',
+    published: true,
+    featured: false,
+    title: 'Prizidek šole Ilirska Bistrica',
+    category: null,                 // TODO(stranka)
+    type: 'Prizidek',
+    location: 'Ilirska Bistrica',
+    year: null,                     // TODO(stranka)
+    status: null,
+    client: null,
+    showClient: false,
+    summary: null,
+    description: [],
+    scope: [],                      // TODO(stranka)
+    scopeText: null,                // TODO(stranka)
+    technical: [],
+    cover: null,
+    gallery: []
+  },
+  {
+    id: 'nova-soseska-koper',
+    published: true,
+    featured: false,
+    title: 'Nova soseska Koper',
+    category: null,                 // TODO(stranka)
+    type: 'Novogradnja',
+    location: 'Koper',
+    year: null,                     // TODO(stranka)
+    status: null,
+    client: null,
+    showClient: false,
+    summary: null,
+    description: [],
+    scope: [],                      // TODO(stranka)
+    scopeText: null,                // TODO(stranka)
+    technical: [],
+    cover: null,
+    gallery: []
   }
 
   /* Nov projekt: kopiraj PREDLOGO z vrha datoteke in jo prilepi sem (ne pozabi vejice). */
