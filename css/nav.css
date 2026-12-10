@@ -34,9 +34,9 @@
 }
 .nav__logo-group { display: flex; align-items: center; gap: 1.1rem; }
 .nav__logo { display: flex; align-items: center; }
-.nav__logo img { height: 40px; width: auto; filter: brightness(0); }
+.nav__logo img { height: 38px; width: auto; filter: brightness(0); }
 .nav__logo:not(.nav__logo--partner) img { filter: none; }   /* novi barvni logotip BTS */
-.nav__logo--partner img { height: 22px; }
+.nav__logo--partner img { height: 26px; }
 .nav__logo-divider { width: 1px; height: 30px; background: var(--rule); }
 
 .nav__links { display: flex; align-items: center; gap: 2.25rem; }
@@ -125,8 +125,8 @@
   .nav__links { display: none; }
   .hamburger { display: flex; }
   .nav__container { height: 70px; }
-  .nav__logo img { height: 33px; }
-  .nav__logo--partner img { height: 18px; }
+  .nav__logo img { height: 32px; }
+  .nav__logo--partner img { height: 21px; }
 }
 
 /* jezikovni preklopnik SL · EN · BS (doda orodja/prevodi/prevedi.js) */
