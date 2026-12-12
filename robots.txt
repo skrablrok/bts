@@ -3,4 +3,4 @@ Allow: /
 Disallow: /_*
 Disallow: /orodja/
 
-# Sitemap: vrstico doda  node orodja/objava.js  ko je znana domena
+Sitemap: https://www.btinzeniring.si/sitemap.xml

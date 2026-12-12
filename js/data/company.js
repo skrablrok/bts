@@ -197,7 +197,7 @@ BTS.company = {
 BTS.site = {
   // TODO: končna domena, npr. 'https://www.bt-inzeniring.si' (brez / na koncu).
   // Ko je vpisana, zaženi:  node orodja/objava.js  (posodobi canonical, OG, sitemap).
-  url: null,
+  url: 'https://www.btinzeniring.si',
   language: 'sl',
   // Pripravljeno za prevode — glej CLIENT_HANDOVER_GUIDE.md, razdelek »Jeziki«.
   languages: [{ code: 'sl', label: 'SL', active: true }, { code: 'en', label: 'EN', active: false }, { code: 'de', label: 'DE', active: false }],

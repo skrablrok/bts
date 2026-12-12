@@ -272,7 +272,7 @@ BTS.company = {
 };
 
 BTS.site = {
-  "url": null,
+  "url": "https://www.btinzeniring.si",
   "language": "sl",
   "languages": [
     {
