@@ -64,7 +64,7 @@ BTS.contact = {
     "vatNumber": null
   },
   "form": {
-    "active": false,
+    "active": true,
     "provider": "formsubmit",
     "endpoint": "https://formsubmit.co/ajax/info@btinox.si",
     "recipient": "info@btinox.si",

@@ -82,7 +82,7 @@ BTS.contact = {
                      dobi potrditev. Pred tem preveri navodila v CLIENT_HANDOVER_GUIDE.md.
   */
   form: {
-    active: false,
+    active: true,
     provider: 'formsubmit',
     endpoint: 'https://formsubmit.co/ajax/info@btinox.si',   // TODO: končni e-naslov za povpraševanja
     recipient: 'info@btinox.si',
