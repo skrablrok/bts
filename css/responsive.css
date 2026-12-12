@@ -3,3 +3,42 @@
   body { font-size: 16.5px; }
   .btn { min-height: 50px; padding: 0 1.25rem; }
 }
+
+/* ---------- prenosniki (laptop): 901–1600 px širine ali do 900 px višine ----------
+   Na velikih zaslonih ostane vse kot je, tu le zmanjšamo merilo, da je glava
+   s trakom izdelkov v celoti vidna in naslovi niso prevelika. */
+@media (min-width: 901px) and (max-width: 1600px), (min-width: 901px) and (max-height: 900px) {
+  body { font-size: 16px; }
+  .topbar__inner { height: 34px; }
+  .nav__container { height: 72px; }
+  .nav__logo img { height: 32px; }
+  .nav__logo--partner img { height: 22px; }
+  .nav__logo-divider { height: 26px; }
+  .btn { min-height: 48px; padding: 0 1.5rem; font-size: 12.5px; }
+  .link-arrow { font-size: 12px; }
+
+  /* glava domače strani */
+  .hero { min-height: calc(100vh - 106px); min-height: calc(100svh - 106px); }
+  .hero__inner { padding-top: clamp(2rem, 6vh, 4rem); padding-bottom: clamp(2rem, 6vh, 4rem); }
+  .hero__title { font-size: clamp(36px, 3.7vw, 58px); margin-bottom: 1.25rem; }
+  .hero__sub { font-size: 16.5px; margin-bottom: 1.9rem; }
+  .hero .eyebrow { margin-bottom: 1rem; }
+
+  /* naslovi in razmiki razdelkov */
+  .section-head h2 { font-size: clamp(30px, 3.5vw, 50px); }
+  .section-head { margin-bottom: clamp(2rem, 4vw, 3.25rem); }
+  .section-head p { font-size: 16.5px; }
+  .display { font-size: clamp(30px, 3.4vw, 50px); }
+  .page-hero__title { font-size: clamp(34px, 4.2vw, 62px); }
+  .sec, .proces, .kontakt { padding: clamp(4rem, 7.5vw, 6.5rem) 0; }
+  .group-band { padding: clamp(3.5rem, 7vw, 5.5rem) 0; }
+  .cta-band { padding: clamp(3.25rem, 6vw, 5rem) 0; }
+  .feature__body { padding: clamp(2.5rem, 5vw, 4.5rem) clamp(1.5rem, 4vw, 4.5rem); }
+  .intro__lead { font-size: clamp(24px, 2.3vw, 32px); }
+  .figure__num { font-size: clamp(40px, 4vw, 60px); }
+  .marquee__track span { font-size: clamp(40px, 6vw, 84px); }
+  .step__num { font-size: 48px; }
+  .tile__body h3 { font-size: 22px; }
+  .cta-band__phone { font-size: clamp(26px, 2.6vw, 36px); }
+  .photo-band img { max-height: 520px; object-fit: cover; width: 100%; }
+}
