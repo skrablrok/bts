@@ -13,7 +13,8 @@
       ter pretvori og:image v polni naslov (Facebook/LinkedIn to zahtevata).
    3. Ustvari sitemap.xml z vsemi stranmi IN objavljenimi projekti
       (projekt.html?id=… iz js/data/projects.js, samo published: true).
-   4. Posodobi robots.txt s potjo do sitemap.xml.
+   4. Posodobi robots.txt s potjo do sitemap.xml (in izrecno dovoli AI iskalnike).
+   5. Zažene orodja/predrender.js – vsebino iz js/data zapiše v HTML.
 
    Varno za večkratni zagon — prejšnje vrednosti zamenja.
    Potrebuje samo Node.js (brez dodatnih paketov).
@@ -78,6 +79,48 @@ const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.s
   urls.map(u => `  <url><loc>${u.loc.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod><priority>${u.pr}</priority></url>`).join('\n') +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
-fs.writeFileSync(path.join(ROOT, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /_*\nDisallow: /orodja/\n\nSitemap: ${base}/sitemap.xml\n`);
+// robots.txt – vsi pajki smejo vse razen delovnih map; AI iskalniki so navedeni izrecno,
+// da je jasno, da jih stran dovoljuje (skupina za posameznega pajka mora ponoviti pravila).
+const rules = 'Allow: /\nDisallow: /_*\nDisallow: /orodja/\n';
+const aiBots = ['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot', 'Claude-User', 'PerplexityBot', 'Perplexity-User', 'Google-Extended', 'Applebot-Extended', 'Bingbot'];
+fs.writeFileSync(path.join(ROOT, 'robots.txt'),
+  `User-agent: *\n${rules}\n# AI iskalniki in asistenti\n` + aiBots.map(b => `User-agent: ${b}\n`).join('') + rules +
+  `\nSitemap: ${base}/sitemap.xml\n`);
 
-console.log(`\n  Domena: ${base}\n  Strani posodobljene: ${pages.length} × ${langs.length} jezik(i)\n  sitemap.xml: ${urls.length} naslovov (od tega projektov: ${B.projects.filter(p => p.published).length})\n  robots.txt: posodobljen\n`);
+// llms.txt – kratek povzetek za AI asistente (https://llmstxt.org). Samo podatki, ki so že na strani.
+{
+  const C = B.company, K = B.contact, svc = B.services.filter(s => s.published !== false);
+  const prim = (K.addresses || []).find(a => a.primary) || (K.addresses || [])[0];
+  const plain = (h) => String(h || '').replace(/<[^>]+>/g, '').replace(/\s+/g, ' ').trim();
+  const L = [];
+  L.push(`# ${C.legalName}`, '');
+  L.push(`> ${C.shortDescription}`, '');
+  if (C.about && C.about.body) C.about.body.forEach(t => L.push(plain(t), ''));
+  L.push('## Storitve', '');
+  for (const s of svc) L.push(`- [${s.name}](${base}/${s.url}): ${plain((s.seo || {}).description || (s.hero || {}).sub)}`);
+  L.push('', '## Podjetje', '');
+  L.push(`- Ime: ${C.legalName}${C.name && C.name !== C.legalName ? ` (${C.name})` : ''}`);
+  if (C.group) L.push(`- Skupina: ${C.group.name} – ${C.group.url}`);
+  if ((C.certifications || []).some(c => c.show)) L.push(`- Certifikati skupine ${C.group ? C.group.shortName : ''}: ${C.certifications.filter(c => c.show).map(c => c.standard).join('; ')} (${plain(C.certificationsNote)})`);
+  L.push(`- Jeziki strani: slovenščina, angleščina (${base}/en/), bosanščina (${base}/bs/)`);
+  L.push('', '## Kontakt', '');
+  if (K.phone && K.phone.display) L.push(`- Telefon: ${K.phone.display}`);
+  if (K.email && K.email.value) L.push(`- E-pošta: ${K.email.value}`);
+  if (prim) L.push(`- ${prim.label || 'Naslov'}: ${prim.street}, ${prim.postalCode} ${prim.city}${prim.countryName ? ', ' + prim.countryName : ''}`);
+  if ((K.hours || []).length) L.push(`- Delovni čas: ${K.hours.map(h => h.label + ' ' + h.time).join(', ')}`);
+  L.push(`- Povpraševanje: ${base}/kontakt.html`);
+  L.push('', '## Strani', '');
+  L.push(`- [Domov](${base}/)`, `- [O nas](${base}/o-nas.html)`, `- [Projekti](${base}/projekti.html)`, `- [Kontakt](${base}/kontakt.html)`);
+  const pubs = B.projects.filter(p => p.published);
+  if (pubs.length) {
+    L.push('', '## Projekti', '');
+    for (const p of pubs) L.push(`- [${p.title}](${base}/projekt.html?id=${encodeURIComponent(p.id)})${[p.type, p.location].filter(Boolean).length ? ': ' + [p.type, p.location].filter(Boolean).join(', ') : ''}`);
+  }
+  fs.writeFileSync(path.join(ROOT, 'llms.txt'), L.join('\n') + '\n');
+}
+
+// 5. predizris vsebine v HTML (za AI iskalnike in pajke brez JavaScripta)
+const pre = require('child_process').spawnSync(process.execPath, [path.join(__dirname, 'predrender.js')], { stdio: 'inherit' });
+if (pre.status !== 0) console.warn('\n  POZOR: predizris ni bil narejen (glej sporočilo zgoraj). Stran deluje, AI iskalniki pa ne vidijo celotne vsebine.\n');
+
+console.log(`\n  Domena: ${base}\n  Strani posodobljene: ${pages.length} × ${langs.length} jezik(i)\n  sitemap.xml: ${urls.length} naslovov (od tega projektov: ${B.projects.filter(p => p.published).length})\n  robots.txt, llms.txt: posodobljena\n`);

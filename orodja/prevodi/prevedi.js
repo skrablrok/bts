@@ -20,6 +20,9 @@
    - Besedila brez prevoda ostanejo slovenska in se izpišejo v
      orodja/prevodi/manjka-en.txt / manjka-bs.txt → dodaj jih v en.json / bs.json.
 
+   - Po prevodih VEDNO zaženi še  node orodja/objava.js  (izriše vsebino
+     iz prevedenih podatkov v HTML – glej orodja/predrender.js).
+
    Varno za večkratni zagon.
    ===================================================================== */
 'use strict';
@@ -172,6 +175,8 @@ for (const L of LANGS.filter((l) => l.code !== 'sl')) {
   fs.mkdirSync(path.join(ROOT, L.code), { recursive: true });
   for (const page of pages) {
     let html = fs.readFileSync(path.join(ROOT, page), 'utf8');
+    // vsebino, ki jo je izrisal orodja/predrender.js, izpusti – objava.js jo izriše znova v tem jeziku
+    html = html.replace(/<!--pre-->[\s\S]*?<!--\/pre-->/g, '<!--pre--><!--/pre-->');
     html = translateHTML(html, dict, L.code, missing);
     html = html.replace(/<html lang="[^"]*"[^>]*>/, `<html lang="${L.code}" data-root="../">`);
     html = html.replace(/(<meta property="og:locale" content=")[^"]*"/, `$1${L.locale}"`);

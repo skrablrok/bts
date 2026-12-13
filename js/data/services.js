@@ -237,7 +237,7 @@ BTS.services = [
     "name": "Nadstreški",
     "navName": "Nadstreški",
     "seo": {
-      "title": "Nadstreški in nadstrešnice za avto | BT Inženiring – Skupina BTINOX",
+      "title": "Nadstreški in nadstrešnice za avto | BT Inženiring",
       "description": "Jekleni nadstreški po meri – nadstrešnice za avto, vhodni nadstreški in pokritja dvorišč za hiše in industrijo. Izmera, izdelava in montaža."
     },
     "hero": {
@@ -526,7 +526,7 @@ BTS.services = [
     "navName": "Jeklene konstrukcije",
     "seo": {
       "title": "Jeklene konstrukcije | BT Inženiring – Skupina BTINOX",
-      "description": "Jeklene konstrukcije po meri – delovne ploščadi, nosilci, mostički in fasadne podkonstrukcije za industrijo in gradbeništvo. Varjenje po SIST EN 1090-2."
+      "description": "Jeklene konstrukcije po meri – delovne ploščadi, nosilci, mostički in fasadne podkonstrukcije za industrijo. Varjenje po SIST EN 1090-2."
     },
     "hero": {
       "image": "slike/storitve/konstrukcije.jpg",

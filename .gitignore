@@ -10,3 +10,7 @@ _verzija_2_katalog/
 .vscode/
 3d/*.blend
 3d/blender/
+
+# Orodja – paketi za predizris (namesti: npm install --prefix orodja)
+orodja/node_modules/
+orodja/package-lock.json

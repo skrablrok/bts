@@ -287,7 +287,7 @@ BTS.services = [
     "name": "Nadstrešnice",
     "navName": "Nadstrešnice",
     "seo": {
-      "title": "Nadstrešnice za ulaze, dvorišta i automobile | BT Inženiring – Grupacija BTINOX",
+      "title": "Nadstrešnice za ulaze i automobile | BT Inženiring",
       "description": "Čelične nadstrešnice po mjeri – nadstrešnice za auto, ulazne nadstrešnice i natkrivanja dvorišta za kuće i industriju. Mjerenje, izrada i montaža."
     },
     "hero": {
@@ -696,7 +696,7 @@ BTS.services = [
     "navName": "Čelične konstrukcije",
     "seo": {
       "title": "Čelične konstrukcije | BT Inženiring – Grupacija BTINOX",
-      "description": "Čelične konstrukcije po mjeri – radne platforme, nosači, mostići i fasadne podkonstrukcije za industriju i građevinarstvo. Zavarivanje po SIST EN 1090-2."
+      "description": "Čelične konstrukcije po mjeri – radne platforme, nosači, mostići i fasadne podkonstrukcije za industriju. Zavarivanje po SIST EN 1090-2."
     },
     "hero": {
       "image": "../slike/storitve/konstrukcije.jpg",

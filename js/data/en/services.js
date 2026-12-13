@@ -287,7 +287,7 @@ BTS.services = [
     "name": "Canopies",
     "navName": "Canopies",
     "seo": {
-      "title": "Canopies and carports | BT Inženiring – BTINOX Group",
+      "title": "Canopies and carports | BT Inženiring",
       "description": "Custom steel canopies – carports, entrance canopies and yard covers for homes and industry. Measuring, manufacture and installation."
     },
     "hero": {
@@ -696,7 +696,7 @@ BTS.services = [
     "navName": "Steel structures",
     "seo": {
       "title": "Steel structures | BT Inženiring – BTINOX Group",
-      "description": "Custom steel structures – work platforms, beams, walkways and facade substructures for industry and construction. Welding to SIST EN 1090-2."
+      "description": "Custom steel structures – work platforms, beams, walkways and facade substructures for industry. Welding to SIST EN 1090-2."
     },
     "hero": {
       "image": "../slike/storitve/konstrukcije.jpg",

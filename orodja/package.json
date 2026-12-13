@@ -1,0 +1,8 @@
+{
+  "name": "bts-orodja",
+  "private": true,
+  "description": "Orodja za objavo strani BT Inženiring (predizris vsebine za iskalnike).",
+  "dependencies": {
+    "jsdom": "^24.1.3"
+  }
+}

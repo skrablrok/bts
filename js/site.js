@@ -24,6 +24,10 @@
   var page = document.body.getAttribute('data-page') || '';
   var root = document.documentElement;
   if (PREVIEW) root.classList.add('is-preview');
+  /* razdelki, ki jih je skril predizris (orodja/predrender.js), se znova odprejo – spodaj jih site.js skrije, če so še vedno prazni */
+  [].slice.call(document.querySelectorAll('[data-pre-hidden]')).forEach(function (el) { el.hidden = false; el.classList.remove('is-hidden-empty'); el.removeAttribute('data-pre-hidden'); });
+  /* JSON-LD je že v HTML (predizris) → ne dodajaj ga še enkrat */
+  var STATIC_LD = !!document.querySelector('script[type="application/ld+json"][data-ld]');
 
   /* ---------------- helpers ---------------- */
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -394,7 +398,8 @@
 
     main.innerHTML = html;
     var tl = $('title'); if (tl && s.seo && s.seo.title && PREVIEW) tl.textContent = '[predogled] ' + s.seo.title;
-    jsonLd({ '@context': 'https://schema.org', '@type': 'Service', name: s.name, serviceType: s.name, description: (s.seo || {}).description, provider: { '@type': 'LocalBusiness', name: C.legalName }, areaServed: has(L.countries) ? L.countries : 'SI' });
+    jsonLd({ '@context': 'https://schema.org', '@type': 'Service', '@id': abs(s.url) + '#storitev', name: s.name, serviceType: s.name, url: abs(s.url), description: (s.seo || {}).description, inLanguage: LANG, image: s.hero && s.hero.image ? abs(s.hero.image) : undefined, provider: { '@type': 'LocalBusiness', '@id': orgId(), name: C.legalName, url: SITE.url || undefined }, areaServed: has(L.countries) ? L.countries : { '@type': 'Country', name: 'SI' } });
+    if ((s.faq || []).length) jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: LANG, mainEntity: s.faq.filter(function (f) { return f.q && f.a; }).map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) });
     breadcrumbLd([[tx('Domov'), 'index.html'], [s.name, s.url]]);
   };
 
@@ -523,6 +528,7 @@
     return SITE.url.replace(/\/$/, '') + '/' + (isPage && LANG !== 'sl' ? LANG + '/' : '') + u;
   }
   function jsonLd(obj) {
+    if (STATIC_LD) return;
     var s = document.createElement('script'); s.type = 'application/ld+json';
     s.textContent = JSON.stringify(obj, function (k, v) { return v === undefined || v === null ? undefined : v; });
     document.head.appendChild(s);
@@ -530,18 +536,23 @@
   function breadcrumbLd(items) {
     jsonLd({ '@context': 'https://schema.org', '@type': 'BreadcrumbList', itemListElement: items.map(function (it, i) { return { '@type': 'ListItem', position: i + 1, name: it[0], item: abs(it[1]) }; }) });
   }
+  function orgId() { return (SITE.url ? SITE.url.replace(/\/$/, '') : '') + '/#podjetje'; }
   function orgLd() {
     if (page !== 'home' && page !== 'contact' && page !== 'about') return;
-    var o = { '@context': 'https://schema.org', '@type': 'LocalBusiness', name: C.legalName, alternateName: C.name, description: C.shortDescription, logo: abs(C.logo), image: abs(C.logo), url: SITE.url || undefined };
+    var o = { '@context': 'https://schema.org', '@type': 'LocalBusiness', '@id': orgId(), name: C.legalName, alternateName: C.name, legalName: C.legalName, description: C.shortDescription, logo: abs(C.logo), image: abs(C.logo), url: SITE.url || undefined, knowsAbout: liveServices.map(function (s) { return s.name; }) };
     if (phone) o.telephone = phone.href;
     if (email) o.email = email;
     if (primary) o.address = { '@type': 'PostalAddress', streetAddress: primary.street, postalCode: primary.postalCode, addressLocality: primary.city, addressCountry: primary.country };
     if ((K.hours || []).length) o.openingHoursSpecification = K.hours.map(function (h) { return { '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes }; });
     if (C.group) o.parentOrganization = { '@type': 'Organization', name: C.group.name, url: C.group.url };
-    var soc = K.social || {}; o.sameAs = Object.keys(soc).map(function (k) { return soc[k]; }).filter(Boolean);
-    if (has(L.countries)) o.areaServed = L.countries;
+    var soc = K.social || {}; var gKey = (C.group && C.group.shortName || '').toLowerCase(), allSoc = Object.keys(soc).map(function (k) { return soc[k]; }).filter(Boolean);
+    /* profili skupine (npr. LinkedIn BTINOX) sodijo k skupini, ne k BT Inženiringu – tako AI in Google ne pomešata podjetij */
+    o.sameAs = allSoc.filter(function (u) { return !gKey || u.toLowerCase().indexOf(gKey) < 0; }); if (!o.sameAs.length) delete o.sameAs;
+    if (o.parentOrganization && gKey) { var gs = allSoc.filter(function (u) { return u.toLowerCase().indexOf(gKey) > -1; }); if (gs.length) o.parentOrganization.sameAs = gs; }
+    o.areaServed = has(L.countries) ? L.countries : { '@type': 'Country', name: 'SI' };
     o.makesOffer = liveServices.map(function (s) { return { '@type': 'Offer', itemOffered: { '@type': 'Service', name: s.name, url: abs(s.url) } }; });
     jsonLd(o);
+    if (page === 'home' && SITE.url) jsonLd({ '@context': 'https://schema.org', '@type': 'WebSite', '@id': SITE.url.replace(/\/$/, '') + '/#splet', name: C.name, url: abs('index.html').replace(/index\.html$/, ''), inLanguage: LANG, publisher: { '@id': orgId() } });
   }
 
   /* ================================================================
