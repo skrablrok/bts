@@ -68,15 +68,26 @@ for (const dir of langs) {
 
     const isService = B.services.some(s => s.url === file);
     if (skip.has(file) || file === 'projekt.html' || (isService && !live.has(file))) continue;
-    urls.push({ loc: url, pr: priority[file] || (isService ? '0.8' : '0.5') });
+    urls.push({ loc: url, pr: priority[file] || (isService ? '0.8' : '0.5'), key: file });
   }
   for (const p of B.projects.filter(p => p.published)) {
-    urls.push({ loc: `${base}/${dir}projekt.html?id=${encodeURIComponent(p.id)}`, pr: '0.6' });
+    urls.push({ loc: `${base}/${dir}projekt.html?id=${encodeURIComponent(p.id)}`, pr: '0.6', key: 'projekt.html?id=' + encodeURIComponent(p.id) });
   }
 }
 
-const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
-  urls.map(u => `  <url><loc>${u.loc.replace(/&/g, '&amp;')}</loc><lastmod>${today}</lastmod><priority>${u.pr}</priority></url>`).join('\n') +
+// jezikovne različice iste strani (hreflang) – slovenščina je privzeta (x-default)
+const esc = (u) => u.replace(/&/g, '&amp;');
+const byKey = {};
+for (const u of urls) (byKey[u.key] = byKey[u.key] || []).push(u);
+const langOf = (u) => { const m = u.loc.slice(base.length + 1).match(/^(en|bs)\//); return m ? m[1] : 'sl'; };
+const alts = (u) => {
+  const g = byKey[u.key] || []; if (g.length < 2) return '';
+  const sl = g.find(x => langOf(x) === 'sl');
+  return g.map(x => `\n    <xhtml:link rel="alternate" hreflang="${langOf(x)}" href="${esc(x.loc)}"/>`).join('') +
+    (sl ? `\n    <xhtml:link rel="alternate" hreflang="x-default" href="${esc(sl.loc)}"/>` : '') + '\n  ';
+};
+const xml = '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
+  urls.map(u => `  <url><loc>${esc(u.loc)}</loc><lastmod>${today}</lastmod><priority>${u.pr}</priority>${alts(u)}</url>`).join('\n') +
   '\n</urlset>\n';
 fs.writeFileSync(path.join(ROOT, 'sitemap.xml'), xml);
 // robots.txt – vsi pajki smejo vse razen delovnih map; AI iskalniki so navedeni izrecno,
