@@ -41,8 +41,8 @@ BTS.services = [
     "name": "Ograje",
     "navName": "Ograje",
     "seo": {
-      "title": "Ograje po meri | BT Inženiring – Skupina BTINOX",
-      "description": "Ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža."
+      "title": "Kovinske ograje po meri | BT Inženiring",
+      "description": "Kovinske ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža."
     },
     "hero": {
       "image": "slike/storitve/ograje.jpg",
@@ -100,7 +100,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Kaj potrebujete za ponudbo za ograjo?",
+        "a": "Dolžino ograje ali skico z merami, želeno višino, vrsto polnila (palice, lamele ali paneli), način pritrditve (na zid, ploščo ali betonske temelje) in nekaj fotografij mesta. Natančne mere nato vzamemo na ogledu."
+      },
+      {
+        "q": "Kaj vpliva na ceno kovinske ograje?",
+        "a": "Na ceno vplivajo dolžina in višina ograje, vrsta polnila, material, površinska obdelava, način pritrditve in teren (naklon, temelji). Zato ceno pripravimo po izmeri na objektu in ne kot enotno ceno na meter."
+      },
+      {
+        "q": "Kako visoka mora biti balkonska ali stopniščna ograja?",
+        "a": "Višino varovalne ograje in največji razmik med polnili določajo gradbeni predpisi in projekt objekta. Pri balkonskih in stopniščnih ograjah ju preverimo na ogledu in ograjo izdelamo tako, da ustreza zahtevam za varovalne ograje."
+      },
+      {
+        "q": "Ali lahko ograjo uskladite z drsnimi vrati in nadstreškom?",
+        "a": "Da. Polnilo, barvo in višino uskladimo, ograjo, drsna vrata in nadstrešek pa lahko izdelamo skupaj v enakem slogu."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – ograje po meri.",
     "cta": {
       "title": "Načrtujete novo ograjo?",
@@ -137,8 +154,8 @@ BTS.services = [
     "name": "Drsna vrata",
     "navName": "Drsna vrata",
     "seo": {
-      "title": "Drsna vrata | BT Inženiring – Skupina BTINOX",
-      "description": "Samonosna in tirna drsna vrata po meri za hiše, poslovne objekte in industrijo – ročna ali z elektromotornim pogonom. Izdelava in montaža."
+      "title": "Samonosna drsna vrata po meri | BT Inženiring",
+      "description": "Samonosna in tirna dvoriščna drsna vrata po meri – ročna ali avtomatska, usklajena z ograjo. Izdelava, montaža in popravila."
     },
     "hero": {
       "image": "slike/storitve/drsna-vrata.jpg",
@@ -200,7 +217,28 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Kaj so samonosna drsna vrata?",
+        "a": "Samonosna drsna vrata visijo na vozičkih ob strani prehoda in se odpirajo vzdolž ograje, zato v prehodu na tleh ni tirnice. Dovoz ostane raven, sneg in listje pa ne ovirata delovanja vrat."
+      },
+      {
+        "q": "Kakšna je razlika med samonosnimi in tirnimi drsnimi vrati?",
+        "a": "Tirna vrata tečejo po tirnici, vgrajeni v tla čez celoten prehod. Samonosna vrata v prehodu nimajo tirnice, potrebujejo pa ob strani dodaten prostor za nosilni del vrat. Izbira je odvisna od širine prehoda, prostora ob ograji in terena."
+      },
+      {
+        "q": "Ali je drsna vrata mogoče avtomatizirati?",
+        "a": "Da. Vgradimo elektromotorni pogon z daljinskim upravljanjem ter varnostnimi fotocelicami in letvami, ki vrata ustavijo, če je v prehodu ovira."
+      },
+      {
+        "q": "Kaj potrebujete za ponudbo za drsna vrata?",
+        "a": "Širino in višino prehoda, prostor ob ograji na strani odpiranja, naklon dovoza, želeno polnilo ter podatek, ali želite ročna ali avtomatska vrata. Fotografije dovoza pomagajo, končne mere pa vzamemo na ogledu."
+      },
+      {
+        "q": "Ali popravljate tudi obstoječa drsna vrata?",
+        "a": "Da, popravimo in prenovimo tudi obstoječa drsna vrata."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – drsna vrata po meri.",
     "cta": {
       "title": "Potrebujete drsna vrata?",
@@ -237,8 +275,8 @@ BTS.services = [
     "name": "Nadstreški",
     "navName": "Nadstreški",
     "seo": {
-      "title": "Nadstreški in nadstrešnice za avto | BT Inženiring",
-      "description": "Jekleni nadstreški po meri – nadstrešnice za avto, vhodni nadstreški in pokritja dvorišč za hiše in industrijo. Izmera, izdelava in montaža."
+      "title": "Kovinski nadstreški in nadstrešnice za avto | BT Inženiring",
+      "description": "Kovinski nadstreški po meri – nadstrešnice za avto, vhodni nadstreški in pokritja dvorišč. Izmera, izdelava in montaža."
     },
     "hero": {
       "image": "slike/storitve/nadstreski.jpg",
@@ -296,7 +334,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Zakaj nadstrešek po meri namesto kompleta iz trgovine?",
+        "a": "Kompleti imajo vnaprej določene mere. Nadstrešek po meri izdelamo za dejanski prostor ob objektu, z linijami, usklajenimi s fasado, ograjo in vrati, pri večjih nadstreških pa upoštevamo obtežbo snega in vetra na lokaciji."
+      },
+      {
+        "q": "Ali za nadstrešek potrebujem gradbeno dovoljenje?",
+        "a": "To je odvisno od velikosti in lokacije nadstreška ter od prostorskih aktov občine. Nekateri manjši nadstreški so lahko enostavni objekti. Pred naročilom pogoje preverite na občini ali pri projektantu."
+      },
+      {
+        "q": "Katero kritino lahko izberem?",
+        "a": "Pri jeklenih nadstreških so pogoste polikarbonatne plošče, trapezna pločevina, sendvič paneli in kaljeno steklo. Kritino izberemo skupaj z vami glede na namen, svetlobo in videz objekta."
+      },
+      {
+        "q": "Kako se z nadstreška odvaja voda?",
+        "a": "Z vgrajenim skritim ali zunanjim žlebom z odtokom, ki ga umestimo tako, da voda ne teče na vhod ali dovoz."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – nadstreški po meri.",
     "cta": {
       "title": "Načrtujete nadstrešek?",
@@ -333,8 +388,8 @@ BTS.services = [
     "name": "Stopnice",
     "navName": "Stopnice",
     "seo": {
-      "title": "Stopnice po meri | BT Inženiring – Skupina BTINOX",
-      "description": "Jeklene stopnice po meri – ravne, zavite in spiralne. Izmera, izdelava in montaža."
+      "title": "Kovinske stopnice po meri | BT Inženiring",
+      "description": "Kovinske in jeklene stopnice po meri – ravne, dvoramne, zavite in spiralne, notranje in zunanje. Izmera, izdelava in montaža."
     },
     "hero": {
       "image": "slike/storitve/stopnice.jpg",
@@ -392,7 +447,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Kaj določa obliko in naklon stopnic?",
+        "a": "Višina etaže, dolžina prostora in velikost odprtine v plošči. Iz teh mer določimo število, višino in globino nastopov, zato vse mere vzamemo na objektu."
+      },
+      {
+        "q": "Kdaj so primerne spiralne stopnice?",
+        "a": "Kadar je odprtina v plošči ali talna površina majhna. Spiralne stopnice zavzamejo najmanj prostora, so pa manj udobne za prenašanje večjih predmetov kot ravne ali dvoramne stopnice."
+      },
+      {
+        "q": "Ali so kovinske stopnice primerne za zunanjo uporabo?",
+        "a": "Da, z ustrezno protikorozijsko zaščito in protizdrsnimi nastopi, na primer rešetkastimi."
+      },
+      {
+        "q": "Ali izdelate tudi ograjo za stopnice?",
+        "a": "Da. Ograjo izdelamo in montiramo skupaj s stopnicami, zato se ujemata po merah in videzu."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – kovinske stopnice po meri.",
     "cta": {
       "title": "Potrebujete stopnice po meri?",
@@ -429,8 +501,8 @@ BTS.services = [
     "name": "Požarne stopnice",
     "navName": "Požarne stopnice",
     "seo": {
-      "title": "Požarne stopnice | BT Inženiring – Skupina BTINOX",
-      "description": "Jeklene požarne in evakuacijske stopnice po SIST EN 1090-2, EXC 2 – s protizdrsnimi nastopi in montažo na objektu."
+      "title": "Požarne in evakuacijske stopnice | BT Inženiring",
+      "description": "Jeklene požarne in evakuacijske stopnice po SIST EN 1090-2, EXC 2 – s podesti, ograjo in protizdrsnimi nastopi. Izdelava in montaža."
     },
     "hero": {
       "image": "slike/storitve/pozarne-stopnice.jpg",
@@ -488,7 +560,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Kaj pomenita SIST EN 1090-2 in EXC 2?",
+        "a": "SIST EN 1090-2 je evropski standard za izvedbo jeklenih konstrukcij. Določa zahteve za izdelavo, varjenje in kontrolo. EXC 2 je razred izvedbe, ki se uporablja za večino nosilnih jeklenih konstrukcij v stavbah. Varimo po certificiranem postopku skupine BTINOX."
+      },
+      {
+        "q": "Kdo določi mere požarnih stopnic?",
+        "a": "Širine, podeste in izhode določa projekt oziroma študija požarne varnosti objekta. Stopnice izdelamo po teh zahtevah in projektni dokumentaciji."
+      },
+      {
+        "q": "Ali pripravite statični izračun in izjavo o lastnostih?",
+        "a": "Da, delavniške risbe, statični izračun in izjavo o lastnostih pripravimo po dogovoru."
+      },
+      {
+        "q": "Kako so požarne stopnice zaščitene pred korozijo?",
+        "a": "Zaščito izberemo glede na lokacijo objekta. Za stopnice, ki so stalno na prostem, je pogosta izbira vroče cinkanje, po potrebi v kombinaciji z barvanjem."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – požarne stopnice in evakuacijske poti.",
     "cta": {
       "title": "Potrebujete požarne stopnice?",
@@ -525,8 +614,8 @@ BTS.services = [
     "name": "Jeklene konstrukcije",
     "navName": "Jeklene konstrukcije",
     "seo": {
-      "title": "Jeklene konstrukcije | BT Inženiring – Skupina BTINOX",
-      "description": "Jeklene konstrukcije po meri – delovne ploščadi, nosilci, mostički in fasadne podkonstrukcije za industrijo. Varjenje po SIST EN 1090-2."
+      "title": "Jeklene konstrukcije po meri | BT Inženiring",
+      "description": "Jeklene konstrukcije po meri – delovne ploščadi, nosilci, mostički in fasadne podkonstrukcije. Varjenje po SIST EN 1090-2, EXC 2."
     },
     "hero": {
       "image": "slike/storitve/konstrukcije.jpg",
@@ -584,7 +673,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Kaj potrebujete za ponudbo za jekleno konstrukcijo?",
+        "a": "Projekt ali skico z merami, namen konstrukcije in predvidene obremenitve, lokacijo ter zahteve za protikorozijsko zaščito. Če statičnega izračuna še ni, se o njem dogovorimo na začetku."
+      },
+      {
+        "q": "Ali konstrukcije izdelujete po SIST EN 1090-2?",
+        "a": "Da. Nosilne konstrukcije varimo po SIST EN 1090-2 v razredu izvedbe EXC 2, po certificiranem postopku skupine BTINOX."
+      },
+      {
+        "q": "Pocinkana ali barvana jeklena konstrukcija?",
+        "a": "Vroče cinkanje daje dolgotrajno zaščito na prostem in v vlažnem okolju. Barvanje omogoča izbiro barve in videza. V zahtevnih okoljih se oba načina kombinirata. Zaščito izberemo glede na okolje objekta."
+      },
+      {
+        "q": "Ali konstrukcijo tudi montirate?",
+        "a": "Da. Konstrukcijo pripeljemo na objekt in jo sestavimo z lastno ekipo."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – jeklene konstrukcije po meri.",
     "cta": {
       "title": "Imate načrte za konstrukcijo?",
@@ -621,8 +727,8 @@ BTS.services = [
     "name": "Ključavničarska dela",
     "navName": "Ključavničarska dela",
     "seo": {
-      "title": "Ključavničarska dela | BT Inženiring – Skupina BTINOX",
-      "description": "Ključavničarska dela po meri – vhodna vrata, varnostne rešetke, nabiralniki, korita, popravila in obnove kovinskih elementov."
+      "title": "Ključavničarska dela in kovinarstvo | BT Inženiring",
+      "description": "Ključavničarska dela po meri – vhodna vrata, varnostne rešetke, nabiralniki, korita ter popravila in obnove kovinskih elementov."
     },
     "hero": {
       "image": "slike/storitve/kljucavnicarska-dela.jpg",
@@ -676,7 +782,20 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Katere kovinske izdelke izdelate po meri?",
+        "a": "Vhodna vrata, varnostne rešetke za okna in kleti, nabiralnike, korita, hišne številke, zvončne panele in kovinsko pohištvo."
+      },
+      {
+        "q": "Ali popravljate obstoječe kovinske elemente?",
+        "a": "Da. Popravimo, ojačimo ali obnovimo obstoječe ograje, vrata in druge kovinske elemente na objektu."
+      },
+      {
+        "q": "Kdaj izvem rok izdelave?",
+        "a": "Rok izdelave zapišemo že v ponudbo."
+      }
+    ],
     "photosLead": "Izbor izvedenih projektov – ključavničarska dela in kovinarstvo.",
     "cta": {
       "title": "Potrebujete kos po meri?",

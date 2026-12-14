@@ -268,7 +268,20 @@ BTS.company = {
     }
   },
   "testimonials": [],
-  "faq": []
+  "faq": [
+    {
+      "q": "Šta izrađuje BT Inženiring?",
+      "a": "Ograde, klizna vrata, nadstrešnice, stepenice, protupožarne stepenice, čelične konstrukcije i bravarske proizvode po mjeri – od pregleda i mjerenja do izrade u radionici i montaže na objektu."
+    },
+    {
+      "q": "Kakva je veza između BT Inženiring i BTINOX?",
+      "a": "BT Inženiring d.o.o. je inženjerski i proizvodni partner kompanije BTINOX d.o.o. Zavarujemo po certificiranom postupku grupacije prema SIST EN 1090-2, EXC 2."
+    },
+    {
+      "q": "Kako teče narudžba?",
+      "a": "Prvo pregledamo objekt i uzmemo mjere. Zatim pripremamo radionički crtež i ponudu s terminom izvedbe. Proizvod izrađujemo u vlastitoj radionici, montiramo ga na objektu i predajemo s dokumentacijom."
+    }
+  ]
 };
 
 BTS.site = {

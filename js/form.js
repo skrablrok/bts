@@ -109,6 +109,7 @@
         .then(function (r) { return r.json().then(function (j) { return { ok: r.ok, j: j }; }); })
         .then(function (res) {
           if (!res.ok || (res.j && String(res.j.success) === 'false')) throw new Error('send');
+          try { document.dispatchEvent(new CustomEvent('bts:lead', { detail: { type: 'form', service: (form.querySelector('[name=service]') || {}).value || '' } })); } catch (e) {}
           form.reset();
           fields.forEach(function (f) { f.removeAttribute('aria-invalid'); });
           notice(form, 'ok', '<b>' + tx('Hvala, povpraševanje smo prejeli.') + '</b> ' + tx('Odgovorili vam bomo na') + ' ' + (d.email ? d.email.replace(/</g, '') : tx('vaš e-naslov')) + '.');

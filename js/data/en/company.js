@@ -268,7 +268,20 @@ BTS.company = {
     }
   },
   "testimonials": [],
-  "faq": []
+  "faq": [
+    {
+      "q": "What does BT Inženiring make?",
+      "a": "Custom fences, sliding gates, canopies, stairs, fire escape stairs, steel structures and locksmith products – from the site visit and measuring to manufacture in the workshop and installation on site."
+    },
+    {
+      "q": "How is BT Inženiring related to BTINOX?",
+      "a": "BT Inženiring d.o.o. is the engineering and production partner of BTINOX d.o.o. We weld to the group's certified procedure under SIST EN 1090-2, EXC 2."
+    },
+    {
+      "q": "How does ordering work?",
+      "a": "First we visit the site and take measurements. Then we prepare a workshop drawing and a quote with the delivery date. The product is made in our own workshop, installed on site and handed over with documentation."
+    }
+  ]
 };
 
 BTS.site = {

@@ -188,7 +188,11 @@ BTS.company = {
 
   /* ---------- POGOSTA VPRAŠANJA (splošna) ----------
      [{ q: 'Ali izdelate tudi brez montaže?', a: '…' }] — prazno = ni prikazano. */
-  faq: []
+  faq: [
+    { q: 'Kaj izdeluje BT Inženiring?', a: 'Ograje, drsna vrata, nadstreške, stopnice, požarne stopnice, jeklene konstrukcije in ključavničarske izdelke po meri – od ogleda in izmere do izdelave v delavnici in montaže na objektu.' },
+    { q: 'Kakšna je povezava med BT Inženiring in BTINOX?', a: 'BT Inženiring d.o.o. je inženirski in proizvodni partner podjetja BTINOX d.o.o. Varimo po certificiranem postopku skupine po SIST EN 1090-2, EXC 2.' },
+    { q: 'Kako poteka naročilo?', a: 'Najprej si objekt ogledamo in vzamemo mere. Nato pripravimo delavniško risbo in ponudbo s terminom izvedbe. Izdelek izdelamo v lastni delavnici, ga montiramo na objektu in predamo z dokumentacijo.' }
+  ]
 };
 
 /* =====================================================================

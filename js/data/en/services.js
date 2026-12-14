@@ -11,8 +11,8 @@ BTS.services = [
     "name": "Fences",
     "navName": "Fences",
     "seo": {
-      "title": "Custom fences | BT Inženiring – BTINOX Group",
-      "description": "Custom fences – balcony, stair, terrace and garden. Measured on site, made in our own workshop and installed."
+      "title": "Custom metal fences | BT Inženiring",
+      "description": "Custom metal fences and railings – balcony, stair, terrace and yard. Measured on site, made in our own workshop and installed."
     },
     "hero": {
       "image": "../slike/storitve/ograje.jpg",
@@ -113,7 +113,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "What do you need to quote for a fence?",
+        "a": "The length of the fence or a sketch with dimensions, the required height, the type of infill (bars, slats or panels), the fixing method (to a wall, slab or concrete footings) and a few photos of the site. Exact dimensions are then taken on site."
+      },
+      {
+        "q": "What affects the price of a metal fence?",
+        "a": "The price depends on the length and height of the fence, the infill type, material, surface finish, fixing method and terrain (slope, footings). That is why we price it after measuring on site, not as a flat price per metre."
+      },
+      {
+        "q": "How high must a balcony or stair railing be?",
+        "a": "The height of a safety railing and the maximum gap between infill members are set by building regulations and the building's design. For balcony and stair railings we check them on site and make the railing to meet the requirements for safety barriers."
+      },
+      {
+        "q": "Can you match the fence with sliding gates and a canopy?",
+        "a": "Yes. We match the infill, colour and height, and the fence, sliding gate and canopy can be made together in the same style."
+      }
+    ],
     "photosLead": "A selection of completed projects – custom fences.",
     "cta": {
       "title": "Planning a new fence?",
@@ -147,8 +164,8 @@ BTS.services = [
     "name": "Sliding gates",
     "navName": "Sliding gates",
     "seo": {
-      "title": "Sliding gates | BT Inženiring – BTINOX Group",
-      "description": "Custom cantilever and track sliding gates for homes, commercial buildings and industry – manual or with an electric motor drive. Manufacture and installation."
+      "title": "Custom cantilever sliding gates | BT Inženiring",
+      "description": "Custom cantilever and track sliding gates for driveways – manual or automatic, matched to the fence. Manufacture, installation and repairs."
     },
     "hero": {
       "image": "../slike/storitve/drsna-vrata.jpg",
@@ -253,7 +270,28 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "What are cantilever sliding gates?",
+        "a": "Cantilever sliding gates hang on rollers beside the opening and slide along the fence, so there is no track on the ground across the opening. The driveway stays level, and snow and leaves do not block the gate."
+      },
+      {
+        "q": "What is the difference between cantilever and track sliding gates?",
+        "a": "Track gates run on a rail set into the ground across the whole opening. Cantilever gates have no track in the opening, but need extra space at the side for the gate's supporting section. The choice depends on the opening width, the space beside the fence and the terrain."
+      },
+      {
+        "q": "Can sliding gates be automated?",
+        "a": "Yes. We install an electric drive with remote control plus safety photocells and edges that stop the gate if something is in the way."
+      },
+      {
+        "q": "What do you need to quote for a sliding gate?",
+        "a": "The width and height of the opening, the space beside the fence on the opening side, the slope of the driveway, the preferred infill and whether you want a manual or automatic gate. Photos of the driveway help; final dimensions are taken on site."
+      },
+      {
+        "q": "Do you also repair existing sliding gates?",
+        "a": "Yes, we also repair and refurbish existing sliding gates."
+      }
+    ],
     "photosLead": "A selection of completed projects – custom sliding gates.",
     "cta": {
       "title": "Need a sliding gate?",
@@ -287,8 +325,8 @@ BTS.services = [
     "name": "Canopies",
     "navName": "Canopies",
     "seo": {
-      "title": "Canopies and carports | BT Inženiring",
-      "description": "Custom steel canopies – carports, entrance canopies and yard covers for homes and industry. Measuring, manufacture and installation."
+      "title": "Metal canopies and carports | BT Inženiring",
+      "description": "Custom metal canopies – carports, entrance canopies and yard roofs. Measuring, manufacture and installation."
     },
     "hero": {
       "image": "../slike/storitve/nadstreski.jpg",
@@ -389,7 +427,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Why a custom canopy instead of a kit from a store?",
+        "a": "Kits come in fixed sizes. A custom canopy is made for the actual space at the building, with lines matched to the facade, fence and gates; for larger canopies we take the local snow and wind loads into account."
+      },
+      {
+        "q": "Do I need a building permit for a canopy?",
+        "a": "It depends on the size and location of the canopy and on the municipality's spatial plans. Some smaller canopies can count as simple structures. Check the conditions with the municipality or a designer before ordering."
+      },
+      {
+        "q": "Which roofing can I choose?",
+        "a": "Common choices for steel canopies are polycarbonate sheets, trapezoidal sheet metal, sandwich panels and toughened glass. We choose the roofing with you based on use, light and the look of the building."
+      },
+      {
+        "q": "How is water drained from the canopy?",
+        "a": "With a concealed or external gutter and downpipe, placed so that water does not run onto the entrance or driveway."
+      }
+    ],
     "photosLead": "A selection of completed projects – custom canopies.",
     "cta": {
       "title": "Planning a canopy?",
@@ -423,8 +478,8 @@ BTS.services = [
     "name": "Stairs",
     "navName": "Stairs",
     "seo": {
-      "title": "Custom stairs | BT Inženiring – BTINOX Group",
-      "description": "Custom steel stairs – straight, winding and spiral. Measuring, manufacture and installation."
+      "title": "Custom metal stairs | BT Inženiring",
+      "description": "Custom metal and steel stairs – straight, two-flight, winder and spiral, indoor and outdoor. Measuring, manufacture and installation."
     },
     "hero": {
       "image": "../slike/storitve/stopnice.jpg",
@@ -525,7 +580,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "What determines the shape and pitch of the stairs?",
+        "a": "The storey height, the length of the room and the size of the slab opening. From these we set the number, height and depth of the treads, which is why all dimensions are taken on site."
+      },
+      {
+        "q": "When are spiral stairs a good choice?",
+        "a": "When the slab opening or floor area is small. Spiral stairs take up the least space, but are less convenient for carrying larger items than straight or two-flight stairs."
+      },
+      {
+        "q": "Are metal stairs suitable for outdoor use?",
+        "a": "Yes, with suitable corrosion protection and anti-slip treads, for example grating treads."
+      },
+      {
+        "q": "Do you also make the railing for the stairs?",
+        "a": "Yes. The railing is made and installed together with the stairs, so the two match in dimensions and appearance."
+      }
+    ],
     "photosLead": "A selection of completed projects – custom metal stairs.",
     "cta": {
       "title": "Need custom stairs?",
@@ -559,8 +631,8 @@ BTS.services = [
     "name": "Fire escape stairs",
     "navName": "Fire escape stairs",
     "seo": {
-      "title": "Fire escape stairs | BT Inženiring – BTINOX Group",
-      "description": "Steel fire and escape stairs to SIST EN 1090-2, EXC 2 – with non-slip treads and installation on site."
+      "title": "Fire escape and evacuation stairs | BT Inženiring",
+      "description": "Steel fire escape and evacuation stairs to SIST EN 1090-2, EXC 2 – with landings, railings and anti-slip treads. Manufacture and installation."
     },
     "hero": {
       "image": "../slike/storitve/pozarne-stopnice.jpg",
@@ -661,7 +733,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "What do SIST EN 1090-2 and EXC 2 mean?",
+        "a": "SIST EN 1090-2 is the European standard for the execution of steel structures. It sets requirements for fabrication, welding and inspection. EXC 2 is the execution class used for most load-bearing steel structures in buildings. We weld to the BTINOX group's certified procedure."
+      },
+      {
+        "q": "Who sets the dimensions of fire escape stairs?",
+        "a": "Widths, landings and exits are set by the building's fire safety design or study. We make the stairs to those requirements and the project documentation."
+      },
+      {
+        "q": "Do you prepare a structural calculation and a declaration of performance?",
+        "a": "Yes, workshop drawings, a structural calculation and a declaration of performance are prepared by arrangement."
+      },
+      {
+        "q": "How are fire escape stairs protected against corrosion?",
+        "a": "We choose the protection based on the building's location. For stairs that are permanently outdoors, hot-dip galvanising is a common choice, combined with painting where needed."
+      }
+    ],
     "photosLead": "A selection of completed projects – fire escape stairs and escape routes.",
     "cta": {
       "title": "Need fire escape stairs?",
@@ -695,8 +784,8 @@ BTS.services = [
     "name": "Steel structures",
     "navName": "Steel structures",
     "seo": {
-      "title": "Steel structures | BT Inženiring – BTINOX Group",
-      "description": "Custom steel structures – work platforms, beams, walkways and facade substructures for industry. Welding to SIST EN 1090-2."
+      "title": "Custom steel structures | BT Inženiring",
+      "description": "Custom steel structures – work platforms, beams, walkways and facade substructures. Welding to SIST EN 1090-2, EXC 2."
     },
     "hero": {
       "image": "../slike/storitve/konstrukcije.jpg",
@@ -797,7 +886,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "What do you need to quote for a steel structure?",
+        "a": "A design or sketch with dimensions, the purpose of the structure and expected loads, the location and corrosion protection requirements. If there is no structural calculation yet, we agree on it at the start."
+      },
+      {
+        "q": "Do you build structures to SIST EN 1090-2?",
+        "a": "Yes. Load-bearing structures are welded to SIST EN 1090-2 in execution class EXC 2, following the BTINOX group's certified procedure."
+      },
+      {
+        "q": "Galvanised or painted steel structure?",
+        "a": "Hot-dip galvanising gives long-lasting protection outdoors and in damp environments. Painting allows a choice of colour and finish. In demanding environments the two are combined. We choose the protection to suit the building's environment."
+      },
+      {
+        "q": "Do you also install the structure?",
+        "a": "Yes. We deliver the structure to site and assemble it with our own team."
+      }
+    ],
     "photosLead": "A selection of completed projects – custom steel structures.",
     "cta": {
       "title": "Have plans for a structure?",
@@ -831,8 +937,8 @@ BTS.services = [
     "name": "Locksmith work",
     "navName": "Locksmith work",
     "seo": {
-      "title": "Locksmith work | BT Inženiring – BTINOX Group",
-      "description": "Custom locksmith work – entrance doors, security grilles, letterboxes, planters, repairs and renovation of metal elements."
+      "title": "Locksmith work and metalwork | BT Inženiring",
+      "description": "Custom locksmith work – entrance doors, security grilles, mailboxes, planters, plus repair and refurbishment of metal elements."
     },
     "hero": {
       "image": "../slike/storitve/kljucavnicarska-dela.jpg",
@@ -929,7 +1035,20 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Which metal products do you make to measure?",
+        "a": "Entrance doors, security grilles for windows and basements, mailboxes, planters, house numbers, doorbell panels and metal furniture."
+      },
+      {
+        "q": "Do you repair existing metal elements?",
+        "a": "Yes. We repair, reinforce or refurbish existing fences, gates and other metal elements on site."
+      },
+      {
+        "q": "When will I know the production time?",
+        "a": "We state the lead time in the quote."
+      }
+    ],
     "photosLead": "A selection of completed projects – locksmith work and metalwork.",
     "cta": {
       "title": "Need a custom piece?",

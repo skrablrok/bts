@@ -11,8 +11,8 @@ BTS.services = [
     "name": "Ograde",
     "navName": "Ograde",
     "seo": {
-      "title": "Ograde po mjeri | BT Inženiring – Grupacija BTINOX",
-      "description": "Ograde po mjeri – balkonske, stepenišne, terasne i dvorišne. Mjerenje na objektu, izrada u vlastitoj radionici i montaža."
+      "title": "Metalne ograde po mjeri | BT Inženiring",
+      "description": "Metalne ograde po mjeri – balkonske, stepenišne, terasne i dvorišne. Mjerenje na objektu, izrada u vlastitoj radionici i montaža."
     },
     "hero": {
       "image": "../slike/storitve/ograje.jpg",
@@ -113,7 +113,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Šta vam treba za ponudu za ogradu?",
+        "a": "Dužinu ograde ili skicu s mjerama, željenu visinu, vrstu ispune (šipke, lamele ili paneli), način pričvršćivanja (na zid, ploču ili betonske temelje) i nekoliko fotografija mjesta. Tačne mjere zatim uzimamo na licu mjesta."
+      },
+      {
+        "q": "Šta utiče na cijenu metalne ograde?",
+        "a": "Na cijenu utiču dužina i visina ograde, vrsta ispune, materijal, površinska obrada, način pričvršćivanja i teren (nagib, temelji). Zato cijenu pripremamo nakon mjerenja na objektu, a ne kao jedinstvenu cijenu po metru."
+      },
+      {
+        "q": "Koliko visoka mora biti balkonska ili stepenišna ograda?",
+        "a": "Visinu zaštitne ograde i najveći razmak između ispuna određuju građevinski propisi i projekat objekta. Kod balkonskih i stepenišnih ograda provjeravamo ih na licu mjesta i ogradu izrađujemo tako da ispunjava zahtjeve za zaštitne ograde."
+      },
+      {
+        "q": "Možete li ogradu uskladiti s kliznim vratima i nadstrešnicom?",
+        "a": "Da. Uskladimo ispunu, boju i visinu, a ogradu, klizna vrata i nadstrešnicu možemo izraditi zajedno u istom stilu."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – ograde po mjeri.",
     "cta": {
       "title": "Planirate novu ogradu?",
@@ -147,8 +164,8 @@ BTS.services = [
     "name": "Klizna vrata",
     "navName": "Klizna vrata",
     "seo": {
-      "title": "Klizna vrata | BT Inženiring – Grupacija BTINOX",
-      "description": "Samonosiva i klizna vrata na šini po mjeri za kuće, poslovne objekte i industriju – ručna ili s elektromotornim pogonom. Izrada i montaža."
+      "title": "Samonosiva klizna vrata po mjeri | BT Inženiring",
+      "description": "Samonosiva i klizna vrata na šini po mjeri za dvorišta – ručna ili automatska, usklađena s ogradom. Izrada, montaža i popravci."
     },
     "hero": {
       "image": "../slike/storitve/drsna-vrata.jpg",
@@ -253,7 +270,28 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Šta su samonosiva klizna vrata?",
+        "a": "Samonosiva klizna vrata vise na kolicima uz bok prolaza i otvaraju se duž ograde, pa u prolazu na tlu nema šine. Prilaz ostaje ravan, a snijeg i lišće ne ometaju rad vrata."
+      },
+      {
+        "q": "Koja je razlika između samonosivih kliznih vrata i vrata na šini?",
+        "a": "Vrata na šini kreću se po šini ugrađenoj u tlo preko cijelog prolaza. Samonosiva vrata nemaju šinu u prolazu, ali trebaju dodatni prostor sa strane za noseći dio vrata. Izbor zavisi od širine prolaza, prostora uz ogradu i terena."
+      },
+      {
+        "q": "Mogu li se klizna vrata automatizirati?",
+        "a": "Da. Ugrađujemo elektromotorni pogon s daljinskim upravljanjem te sigurnosnim fotoćelijama i letvama koje zaustave vrata ako je u prolazu prepreka."
+      },
+      {
+        "q": "Šta vam treba za ponudu za klizna vrata?",
+        "a": "Širinu i visinu prolaza, prostor uz ogradu na strani otvaranja, nagib prilaza, željenu ispunu te podatak želite li ručna ili automatska vrata. Fotografije prilaza pomažu, a konačne mjere uzimamo na licu mjesta."
+      },
+      {
+        "q": "Popravljate li i postojeća klizna vrata?",
+        "a": "Da, popravljamo i obnavljamo i postojeća klizna vrata."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – klizna vrata po mjeri.",
     "cta": {
       "title": "Trebaju Vam klizna vrata?",
@@ -287,8 +325,8 @@ BTS.services = [
     "name": "Nadstrešnice",
     "navName": "Nadstrešnice",
     "seo": {
-      "title": "Nadstrešnice za ulaze i automobile | BT Inženiring",
-      "description": "Čelične nadstrešnice po mjeri – nadstrešnice za auto, ulazne nadstrešnice i natkrivanja dvorišta za kuće i industriju. Mjerenje, izrada i montaža."
+      "title": "Nadstrešnice za automobile i ulaze | BT Inženiring",
+      "description": "Metalne nadstrešnice po mjeri – za automobile, iznad ulaza i za pokrivanje dvorišta. Mjerenje, izrada i montaža."
     },
     "hero": {
       "image": "../slike/storitve/nadstreski.jpg",
@@ -389,7 +427,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Zašto nadstrešnica po mjeri umjesto kompleta iz trgovine?",
+        "a": "Kompleti imaju unaprijed određene mjere. Nadstrešnicu po mjeri izrađujemo za stvarni prostor uz objekt, s linijama usklađenim s fasadom, ogradom i vratima, a kod većih nadstrešnica uzimamo u obzir opterećenje snijegom i vjetrom na lokaciji."
+      },
+      {
+        "q": "Treba li mi građevinska dozvola za nadstrešnicu?",
+        "a": "To zavisi od veličine i lokacije nadstrešnice te od prostornih planova općine. Neke manje nadstrešnice mogu biti jednostavni objekti. Prije narudžbe provjerite uslove u općini ili kod projektanta."
+      },
+      {
+        "q": "Koji pokrov mogu odabrati?",
+        "a": "Kod čeličnih nadstrešnica česti su polikarbonatne ploče, trapezni lim, sendvič paneli i kaljeno staklo. Pokrov biramo zajedno s vama prema namjeni, svjetlu i izgledu objekta."
+      },
+      {
+        "q": "Kako se odvodi voda s nadstrešnice?",
+        "a": "Skrivenim ili vanjskim olukom s odvodom, postavljenim tako da voda ne teče na ulaz ili prilaz."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – nadstrešnice po mjeri.",
     "cta": {
       "title": "Planirate nadstrešnicu?",
@@ -423,8 +478,8 @@ BTS.services = [
     "name": "Stepenice",
     "navName": "Stepenice",
     "seo": {
-      "title": "Stepenice po mjeri | BT Inženiring – Grupacija BTINOX",
-      "description": "Čelične stepenice po mjeri – ravne, zavojite i spiralne. Mjerenje, izrada i montaža."
+      "title": "Metalne stepenice po mjeri | BT Inženiring",
+      "description": "Metalne i čelične stepenice po mjeri – ravne, dvokrake, zavojite i spiralne, unutrašnje i vanjske. Mjerenje, izrada i montaža."
     },
     "hero": {
       "image": "../slike/storitve/stopnice.jpg",
@@ -525,7 +580,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Šta određuje oblik i nagib stepenica?",
+        "a": "Visina etaže, dužina prostora i veličina otvora u ploči. Iz tih mjera određujemo broj, visinu i dubinu gazišta, zato sve mjere uzimamo na objektu."
+      },
+      {
+        "q": "Kada su spiralne stepenice dobar izbor?",
+        "a": "Kada je otvor u ploči ili površina poda mala. Spiralne stepenice zauzimaju najmanje prostora, ali su manje udobne za nošenje većih predmeta od ravnih ili dvokrakih stepenica."
+      },
+      {
+        "q": "Jesu li metalne stepenice prikladne za vanjsku upotrebu?",
+        "a": "Da, uz odgovarajuću antikorozivnu zaštitu i protuklizna gazišta, na primjer rešetkasta."
+      },
+      {
+        "q": "Izrađujete li i ogradu za stepenice?",
+        "a": "Da. Ogradu izrađujemo i montiramo zajedno sa stepenicama, pa se slažu po mjerama i izgledu."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – metalne stepenice po mjeri.",
     "cta": {
       "title": "Trebaju Vam stepenice po mjeri?",
@@ -559,8 +631,8 @@ BTS.services = [
     "name": "Protupožarne stepenice",
     "navName": "Protupožarne stepenice",
     "seo": {
-      "title": "Protupožarne stepenice | BT Inženiring – Grupacija BTINOX",
-      "description": "Čelične protupožarne i evakuacijske stepenice po SIST EN 1090-2, EXC 2 – s protukliznim gazištima i montažom na objektu."
+      "title": "Protupožarne i evakuacijske stepenice | BT Inženiring",
+      "description": "Čelične protupožarne i evakuacijske stepenice po SIST EN 1090-2, EXC 2 – s podestima, ogradom i protukliznim gazištima. Izrada i montaža."
     },
     "hero": {
       "image": "../slike/storitve/pozarne-stopnice.jpg",
@@ -661,7 +733,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Šta znače SIST EN 1090-2 i EXC 2?",
+        "a": "SIST EN 1090-2 je evropski standard za izvedbu čeličnih konstrukcija. Određuje zahtjeve za izradu, zavarivanje i kontrolu. EXC 2 je klasa izvedbe koja se koristi za većinu nosivih čeličnih konstrukcija u zgradama. Zavarujemo po certificiranom postupku grupacije BTINOX."
+      },
+      {
+        "q": "Ko određuje mjere protupožarnih stepenica?",
+        "a": "Širine, podeste i izlaze određuje projekat ili studija zaštite od požara objekta. Stepenice izrađujemo prema tim zahtjevima i projektnoj dokumentaciji."
+      },
+      {
+        "q": "Pripremate li statički proračun i izjavu o svojstvima?",
+        "a": "Da, radioničke crteže, statički proračun i izjavu o svojstvima pripremamo po dogovoru."
+      },
+      {
+        "q": "Kako su protupožarne stepenice zaštićene od korozije?",
+        "a": "Zaštitu biramo prema lokaciji objekta. Za stepenice koje su stalno na otvorenom čest izbor je vruće cinčanje, po potrebi u kombinaciji s bojenjem."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – protupožarne stepenice i evakuacijski putevi.",
     "cta": {
       "title": "Trebaju Vam protupožarne stepenice?",
@@ -695,8 +784,8 @@ BTS.services = [
     "name": "Čelične konstrukcije",
     "navName": "Čelične konstrukcije",
     "seo": {
-      "title": "Čelične konstrukcije | BT Inženiring – Grupacija BTINOX",
-      "description": "Čelične konstrukcije po mjeri – radne platforme, nosači, mostići i fasadne podkonstrukcije za industriju. Zavarivanje po SIST EN 1090-2."
+      "title": "Čelične konstrukcije po mjeri | BT Inženiring",
+      "description": "Čelične konstrukcije po mjeri – radne platforme, nosači, mostići i fasadne podkonstrukcije. Zavarivanje po SIST EN 1090-2, EXC 2."
     },
     "hero": {
       "image": "../slike/storitve/konstrukcije.jpg",
@@ -797,7 +886,24 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Šta vam treba za ponudu za čeličnu konstrukciju?",
+        "a": "Projekat ili skicu s mjerama, namjenu konstrukcije i predviđena opterećenja, lokaciju te zahtjeve za antikorozivnu zaštitu. Ako statičkog proračuna još nema, dogovorimo ga na početku."
+      },
+      {
+        "q": "Izrađujete li konstrukcije po SIST EN 1090-2?",
+        "a": "Da. Noseće konstrukcije zavarujemo po SIST EN 1090-2 u klasi izvedbe EXC 2, po certificiranom postupku grupacije BTINOX."
+      },
+      {
+        "q": "Pocinčana ili bojena čelična konstrukcija?",
+        "a": "Vruće cinčanje daje dugotrajnu zaštitu na otvorenom i u vlažnom okruženju. Bojenje omogućava izbor boje i izgleda. U zahtjevnim okruženjima ova dva načina se kombinuju. Zaštitu biramo prema okruženju objekta."
+      },
+      {
+        "q": "Montirate li i konstrukciju?",
+        "a": "Da. Konstrukciju dovezemo na objekt i sastavimo je s vlastitom ekipom."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – čelične konstrukcije po mjeri.",
     "cta": {
       "title": "Imate nacrte za konstrukciju?",
@@ -831,8 +937,8 @@ BTS.services = [
     "name": "Bravarski radovi",
     "navName": "Bravarski radovi",
     "seo": {
-      "title": "Bravarski radovi | BT Inženiring – Grupacija BTINOX",
-      "description": "Bravarski radovi po mjeri – ulazna vrata, sigurnosne rešetke, poštanski sandučići, žardinjere, popravke i obnova metalnih elemenata."
+      "title": "Bravarski radovi i obrada metala | BT Inženiring",
+      "description": "Bravarski radovi po mjeri – ulazna vrata, sigurnosne rešetke, poštanski sandučići, žardinjere te popravci i obnove metalnih elemenata."
     },
     "hero": {
       "image": "../slike/storitve/kljucavnicarska-dela.jpg",
@@ -929,7 +1035,20 @@ BTS.services = [
         "value": null
       }
     ],
-    "faq": [],
+    "faq": [
+      {
+        "q": "Koje metalne proizvode izrađujete po mjeri?",
+        "a": "Ulazna vrata, sigurnosne rešetke za prozore i podrume, poštanske sandučiće, žardinjere, kućne brojeve, panele za zvono i metalni namještaj."
+      },
+      {
+        "q": "Popravljate li postojeće metalne elemente?",
+        "a": "Da. Popravljamo, ojačavamo ili obnavljamo postojeće ograde, vrata i druge metalne elemente na objektu."
+      },
+      {
+        "q": "Kada saznajem rok izrade?",
+        "a": "Rok izrade upisujemo već u ponudu."
+      }
+    ],
     "photosLead": "Izbor izvedenih projekata – bravarski radovi i obrada metala.",
     "cta": {
       "title": "Treba Vam komad po mjeri?",

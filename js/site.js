@@ -577,4 +577,20 @@
   orgLd();
   previewBar();
   root.classList.add('is-rendered');
+
+  /* ---------- MERJENJE POVPRAŠEVANJ ----------
+     Klik na telefon / e-pošto in uspešno oddan obrazec se pošljeta orodju za analitiko, če je na strani
+     (Google Analytics 4 → gtag, Plausible → plausible). Brez orodja se ne zgodi nič in nič se ne shrani. */
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params || {});
+      if (typeof window.plausible === 'function') window.plausible(name, { props: params || {} });
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href^="tel:"], a[href^="mailto:"]') : null;
+    if (!a) return;
+    track(a.getAttribute('href').indexOf('tel:') === 0 ? 'klik_telefon' : 'klik_email', { stran: location.pathname });
+  });
+  document.addEventListener('bts:lead', function (e) { track('povprasevanje', { stran: location.pathname, storitev: (e.detail && e.detail.service) || '' }); });
 })();
