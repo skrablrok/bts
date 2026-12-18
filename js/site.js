@@ -544,7 +544,7 @@
     if (email) o.email = email;
     if (primary) o.address = { '@type': 'PostalAddress', streetAddress: primary.street, postalCode: primary.postalCode, addressLocality: primary.city, addressCountry: primary.country };
     if ((K.hours || []).length) o.openingHoursSpecification = K.hours.map(function (h) { return { '@type': 'OpeningHoursSpecification', dayOfWeek: h.days, opens: h.opens, closes: h.closes }; });
-    if (C.group) o.parentOrganization = { '@type': 'Organization', name: C.group.name, url: C.group.url };
+    if (C.group) o.parentOrganization = { '@type': 'Organization', '@id': C.group.url.replace(/\/$/, '') + '/#organization', name: C.group.name, url: C.group.url };
     var soc = K.social || {}; var gKey = (C.group && C.group.shortName || '').toLowerCase(), allSoc = Object.keys(soc).map(function (k) { return soc[k]; }).filter(Boolean);
     /* profili skupine (npr. LinkedIn BTINOX) sodijo k skupini, ne k BT Inženiringu – tako AI in Google ne pomešata podjetij */
     o.sameAs = allSoc.filter(function (u) { return !gKey || u.toLowerCase().indexOf(gKey) < 0; }); if (!o.sameAs.length) delete o.sameAs;
