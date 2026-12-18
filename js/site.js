@@ -40,7 +40,16 @@
   function miss(label, cls) { return PREVIEW ? '<span class="ph-missing' + (cls ? ' ' + cls : '') + '">' + esc(label) + '</span>' : ''; }
   /* "OKVIRNO" flag for provisional copy — preview only */
   function draftFlag(obj) { return PREVIEW && obj && obj.confirmed === false ? '<span class="ph-flag" title="Okvirno besedilo – potrdi s stranko">Okvirno</span>' : ''; }
-  function fill(sel, html) { $$(sel).forEach(function (el) { el.innerHTML = html; }); }
+  /* Vsebina je že predizrisana v HTML (orodja/predrender.js). Če je enaka, je ne gradimo znova:
+     brskalnik tako ne ustvari elementov na novo (hitrejši izris, nižji LCP/TBT v PageSpeed). */
+  var tplCmp = document.createElement('template');
+  function setHTML(el, html) {
+    if (!el) return;
+    tplCmp.innerHTML = html;
+    if (tplCmp.innerHTML === el.innerHTML.replace(/<!--\/?pre-->/g, '')) return;
+    el.innerHTML = html;
+  }
+  function fill(sel, html) { $$(sel).forEach(function (el) { setHTML(el, html); }); }
   function hide(el) { if (el) { el.hidden = true; el.classList.add('is-hidden-empty'); } }
   /* preview link helper: keep ?predogled when navigating internally */
   function link(href) {
@@ -82,7 +91,7 @@
         if (PREVIEW) el.innerHTML = miss('manjka: ' + k); else wrap.remove();
         return;
       }
-      el.innerHTML = v;
+      setHTML(el, v);
       if (href && el.tagName === 'A') el.setAttribute('href', href);
     });
   }
@@ -161,7 +170,7 @@
 
   function projectCardHTML(p) {
     var s = svcById[p.category] || {}, img = p.cover, render = false;
-    if (!img) { img = (s.tile && s.tile.image) || ROOT + '3d/scene/ograja.jpg'; render = true; }
+    if (!img) { img = (s.tile && s.tile.image) || ROOT + '3d/scene/ograja.webp'; render = true; }
     var meta = [p.location, p.year].filter(has).map(esc).join(' · ');
     var draft = !p.published;
     var title = has(p.title) ? esc(p.title) : miss('Naziv projekta', 'ph-missing--title');
@@ -217,7 +226,7 @@
   function photoBand(sel, ph) {
     var el = $(sel); if (!el) return;
     if (!ph || !ph.src) { hide(el); return; }
-    el.innerHTML = '<img src="' + esc(ph.src) + '" alt="' + esc(ph.alt) + '" loading="lazy" width="2400" height="1000"><figcaption class="container">' + esc(ph.caption) + (PREVIEW && ph.stock ? ' <span class="ph-flag">Fotografija iz banke slik – zamenjaj</span>' : '') + '</figcaption>';
+    setHTML(el, '<img src="' + esc(ph.src) + '" alt="' + esc(ph.alt) + '" loading="lazy" width="2400" height="1000"><figcaption class="container">' + esc(ph.caption) + (PREVIEW && ph.stock ? ' <span class="ph-flag">Fotografija iz banke slik – zamenjaj</span>' : '') + '</figcaption>');
   }
 
   function locationsHTML() {
@@ -355,7 +364,7 @@
     var faq = (s.faq || []).length ? s.faq : (PREVIEW ? [{ q: 'Pogosto vprašanje strank …', a: '' }] : []);
 
     var html = '';
-    html += '<section class="page-hero page-hero--svc"><div class="page-hero__bg" style="background-image:url(\'' + esc(h.image) + '\')"></div><div class="page-hero__overlay"></div>' +
+    html += '<section class="page-hero page-hero--svc"><div class="page-hero__bg" style="background-image:url(\'' + esc(h.image) + '\')' + (/\/storitve\/[a-z-]+\.webp$/.test(h.image || '') ? ';--bg-sm:url(\'/' + esc(h.image.replace(/^(\.\.\/)+/, '').replace(/\.webp$/, '-800.webp')) + '\')' : '') + '"></div><div class="page-hero__overlay"></div>' +
       '<div class="page-hero__content container">' +
       '<h1 class="page-hero__title">' + (h.title || esc(s.name)) + '</h1><p class="page-hero__sub">' + esc(h.sub) + draftFlag(s) + '</p>' +
       '<div class="page-hero__btns"><a href="' + link('kontakt.html?storitev=' + encodeURIComponent(s.id)) + '" class="btn btn-primary">' + tx('Zahtevajte ponudbo') + '</a>' + (phone ? '<a href="tel:' + esc(phone.href) + '" class="btn btn-ghost">' + esc(phone.display) + '</a>' : '') + '</div></div>' +
@@ -396,7 +405,7 @@
     var rel = (s.related || []).map(function (r) { return svcById[r]; }).filter(function (x) { return x && x.published !== false; });
     if (rel.length) html += '<section class="sec sec--tint"><div class="container"><div class="section-head reveal"><span class="section-tag">' + tx('Več storitev') + '</span><h2>' + tx('Odkrijte tudi') + '</h2></div><div class="tiles">' + rel.map(function (r, i) { return tileHTML(r, i); }).join('') + '</div></div></section>';
 
-    main.innerHTML = html;
+    setHTML(main, html);
     var tl = $('title'); if (tl && s.seo && s.seo.title && PREVIEW) tl.textContent = '[predogled] ' + s.seo.title;
     jsonLd({ '@context': 'https://schema.org', '@type': 'Service', '@id': abs(s.url) + '#storitev', name: s.name, serviceType: s.name, url: abs(s.url), description: (s.seo || {}).description, inLanguage: LANG, image: s.hero && s.hero.image ? abs(s.hero.image) : undefined, provider: { '@type': 'LocalBusiness', '@id': orgId(), name: C.legalName, url: SITE.url || undefined }, areaServed: has(L.countries) ? L.countries : { '@type': 'Country', name: 'SI' } });
     if ((s.faq || []).length) jsonLd({ '@context': 'https://schema.org', '@type': 'FAQPage', inLanguage: LANG, mainEntity: s.faq.filter(function (f) { return f.q && f.a; }).map(function (f) { return { '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } }; }) });
@@ -427,7 +436,7 @@
   R.projects = function () {
     var list = $('[data-projects]'), sec = $('[data-projects-sec]');
     if (!visibleProjects.length) { hide(sec); return; }
-    list.innerHTML = visibleProjects.map(projectRowHTML).join('');
+    setHTML(list, visibleProjects.map(projectRowHTML).join(''));
     var n = P.filter(isComplete).length, m100 = n % 100;
     fill('[data-projects-count]', pad(n));
     var word = LANG === 'en' ? (n === 1 ? 'project' : 'projects')
@@ -440,7 +449,7 @@
     var id = q('id'), p = P.filter(function (x) { return x.id === id; })[0];
     var main = $('[data-project-page]'); if (!main) return;
     if (!p || (!p.published && !PREVIEW)) {
-      main.innerHTML = '<section class="page-hero page-hero--short"><div class="page-hero__bg" style="background-image:url(\'' + ROOT + 'slike/foto/hero-gradnja.jpg\')"></div><div class="page-hero__overlay"></div><div class="page-hero__content container"><h1 class="page-hero__title">' + tx('Projekt ni') + ' <span>' + tx('na voljo') + '</span></h1><p class="page-hero__sub">' + tx('Projekt je bil umaknjen ali povezava ni pravilna.') + '</p><div class="page-hero__btns"><a class="btn btn-primary" href="projekti.html">' + tx('Vsi projekti') + '</a></div></div></section>';
+      main.innerHTML = '<section class="page-hero page-hero--short"><div class="page-hero__bg" style="background-image:url(\'' + ROOT + 'slike/foto/hero-gradnja.webp\')"></div><div class="page-hero__overlay"></div><div class="page-hero__content container"><h1 class="page-hero__title">' + tx('Projekt ni') + ' <span>' + tx('na voljo') + '</span></h1><p class="page-hero__sub">' + tx('Projekt je bil umaknjen ali povezava ni pravilna.') + '</p><div class="page-hero__btns"><a class="btn btn-primary" href="projekti.html">' + tx('Vsi projekti') + '</a></div></div></section>';
       var r = document.createElement('meta'); r.name = 'robots'; r.content = 'noindex'; document.head.appendChild(r);
       return;
     }
@@ -468,7 +477,7 @@
     // next project
     var pub = visibleProjects, idx = pub.indexOf(p), next = pub[(idx + 1) % pub.length];
     if (next && next !== p) html += '<a class="pj-next" href="' + link('projekt.html?id=' + encodeURIComponent(next.id)) + '"><span class="container"><small>' + tx('Naslednji projekt') + '</small><b>' + esc(next.title || (svcById[next.category] || {}).name || tx('Projekt')) + '</b></span></a>';
-    main.innerHTML = html;
+    setHTML(main, html);
     jsonLd({ '@context': 'https://schema.org', '@type': 'CreativeWork', name: title, about: s.name, locationCreated: p.location || undefined, dateCreated: p.year || undefined, creator: { '@type': 'Organization', name: C.legalName }, image: p.cover || undefined });
     breadcrumbLd([[tx('Domov'), 'index.html'], [tx('Projekti'), 'projekti.html'], [title, 'projekt.html?id=' + p.id]]);
   };
@@ -489,7 +498,7 @@
       return '<figure class="gitem' + (it.model ? ' gitem--model' : '') + '" data-category="' + esc(it.cat) + '"><img src="' + esc(it.src) + '" alt="' + esc(it.alt || it.cap) + '" loading="lazy"><figcaption>' + esc(it.cap) + (it.sub ? '<em>' + esc(it.sub) + '</em>' : '') + '</figcaption></figure>';
     }).join('');
     var cats = []; items.forEach(function (i) { if (cats.indexOf(i.cat) < 0) cats.push(i.cat); });
-    if (bar) bar.innerHTML = '<button class="filter-btn active" data-filter="all" aria-pressed="true">' + tx('Vse') + '</button>' + cats.map(function (c) { return '<button class="filter-btn" data-filter="' + esc(c) + '" aria-pressed="false">' + esc((svcById[c] || {}).name || c) + '</button>'; }).join('');
+    if (bar) setHTML(bar, '<button class="filter-btn active" data-filter="all" aria-pressed="true">' + tx('Vse') + '</button>' + cats.map(function (c) { return '<button class="filter-btn" data-filter="' + esc(c) + '" aria-pressed="false">' + esc((svcById[c] || {}).name || c) + '</button>'; }).join(''));
     var nPhotos = items.filter(function (i) { return i.photo; }).length;
     fill('[data-gallery-note]', nPhotos ? '' : tx('Prikazane so vizualizacije tipičnih izvedb. Fotografije izvedenih projektov dodajamo sproti.'));
   };

@@ -15,7 +15,7 @@ BTS.services = [
       "description": "Metalne ograde po mjeri – balkonske, stepenišne, terasne i dvorišne. Mjerenje na objektu, izrada u vlastitoj radionici i montaža."
     },
     "hero": {
-      "image": "../slike/storitve/ograje.jpg",
+      "image": "../slike/storitve/ograje.webp",
       "crumb": "Ograde po mjeri",
       "title": "Ograde <span>po mjeri</span>",
       "sub": "Balkonske, stepenišne, terasne i dvorišne ograde po mjeri – izmjerene na objektu, izrađene u vlastitoj radionici i montirane na licu mjesta."
@@ -137,14 +137,14 @@ BTS.services = [
       "text": "Pošaljite približne dužine i fotografiju mjesta montaže – pripremit ćemo prijedlog i ponudu."
     },
     "photo": {
-      "src": "../slike/storitve/ograje.jpg",
-      "small": "../slike/storitve/ograje-1200.jpg",
+      "src": "../slike/storitve/ograje.webp",
+      "small": "../slike/storitve/ograje-1200.webp",
       "alt": "Ograda s horizontalnim lamelama ispred moderne kuće",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/ograja_panel.jpg",
+      "image": "../3d/scene/ograja_panel.webp",
       "alt": "Ogradni panel s ravnim daskama",
       "dim": "L = 2 100 mm",
       "text": "Balkonske, stepenišne, terasne i dvorišne ograde po mjeri.",
@@ -168,7 +168,7 @@ BTS.services = [
       "description": "Samonosiva i klizna vrata na šini po mjeri za dvorišta – ručna ili automatska, usklađena s ogradom. Izrada, montaža i popravci."
     },
     "hero": {
-      "image": "../slike/storitve/drsna-vrata.jpg",
+      "image": "../slike/storitve/drsna-vrata.webp",
       "crumb": "Klizna vrata po mjeri",
       "title": "Klizna vrata <span>po mjeri</span>",
       "sub": "Samonosiva i klizna vrata na šini za dvorišta, poslovne objekte i industriju – s ručnim ili elektromotornim pogonom."
@@ -298,14 +298,14 @@ BTS.services = [
       "text": "Pošaljite širinu prolaza i fotografiju prilaza – predložit ćemo izvedbu i pripremiti ponudu."
     },
     "photo": {
-      "src": "../slike/storitve/drsna-vrata.jpg",
-      "small": "../slike/storitve/drsna-vrata-1200.jpg",
+      "src": "../slike/storitve/drsna-vrata.webp",
+      "small": "../slike/storitve/drsna-vrata-1200.webp",
       "alt": "Samonosiva klizna vrata s lamelnom ispunom na industrijskom dvorištu",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/drsna_vrata_zaluzija.jpg",
+      "image": "../3d/scene/drsna_vrata_zaluzija.webp",
       "alt": "Samonosiva klizna vrata sa žaluzinskom ispunom",
       "dim": "L = 4 400 mm",
       "text": "Samonosiva i klizna vrata na šini za dvorišta i industriju, ručna ili s automatikom.",
@@ -329,7 +329,7 @@ BTS.services = [
       "description": "Metalne nadstrešnice po mjeri – za automobile, iznad ulaza i za pokrivanje dvorišta. Mjerenje, izrada i montaža."
     },
     "hero": {
-      "image": "../slike/storitve/nadstreski.jpg",
+      "image": "../slike/storitve/nadstreski.webp",
       "crumb": "Nadstrešnice po mjeri",
       "title": "Nadstrešnice <span>po mjeri</span>",
       "sub": "Nadstrešnice za auto, ulazne nadstrešnice i natkrivanja dvorišta – čelična konstrukcija po mjeri objekta, izrađena u vlastitoj radionici i montirana na licu mjesta."
@@ -451,14 +451,14 @@ BTS.services = [
       "text": "Pošaljite fotografiju mjesta i približne mjere – predložit ćemo izvedbu i pripremiti ponudu."
     },
     "photo": {
-      "src": "../slike/storitve/nadstreski.jpg",
-      "small": "../slike/storitve/nadstreski-1200.jpg",
+      "src": "../slike/storitve/nadstreski.webp",
+      "small": "../slike/storitve/nadstreski-1200.webp",
       "alt": "Čelična nadstrešnica za auto s drvenim plafonom pored moderne kuće",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/nadstresek_avto.jpg",
+      "image": "../3d/scene/nadstresek_avto.webp",
       "alt": "Nadstrešnica za auto s plafonom od letvica",
       "dim": "3 200 × 5 400 mm",
       "text": "Nadstrešnice za auto, ulazne nadstrešnice i natkrivanja dvorišta po mjeri objekta.",
@@ -482,7 +482,7 @@ BTS.services = [
       "description": "Metalne i čelične stepenice po mjeri – ravne, dvokrake, zavojite i spiralne, unutrašnje i vanjske. Mjerenje, izrada i montaža."
     },
     "hero": {
-      "image": "../slike/storitve/stopnice.jpg",
+      "image": "../slike/storitve/stopnice.webp",
       "crumb": "Metalne stepenice po mjeri",
       "title": "Metalne stepenice <span>po mjeri</span>",
       "sub": "Ravne, zavojite i spiralne stepenice po mjeri – izrađene za Vaš prostor."
@@ -604,14 +604,14 @@ BTS.services = [
       "text": "Pošaljite visinu etaže, tlocrt ili fotografiju prostora – predložit ćemo oblik i pripremiti ponudu."
     },
     "photo": {
-      "src": "../slike/storitve/stopnice.jpg",
-      "small": "../slike/storitve/stopnice-1200.jpg",
+      "src": "../slike/storitve/stopnice.webp",
+      "small": "../slike/storitve/stopnice-1200.webp",
       "alt": "Unutrašnje stepenice sa središnjim čeličnim nosačem",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/stopnice.jpg",
+      "image": "../3d/scene/stopnice.webp",
       "alt": "Stepenice sa središnjim nosačem",
       "dim": "9 × 180 mm",
       "text": "Unutrašnje i vanjske stepenice – ravne, zavojite ili spiralne, s gazištima po mjeri.",
@@ -635,7 +635,7 @@ BTS.services = [
       "description": "Čelične protupožarne i evakuacijske stepenice po SIST EN 1090-2, EXC 2 – s podestima, ogradom i protukliznim gazištima. Izrada i montaža."
     },
     "hero": {
-      "image": "../slike/storitve/pozarne-stopnice.jpg",
+      "image": "../slike/storitve/pozarne-stopnice.webp",
       "crumb": "Protupožarne stepenice i evakuacijski putevi",
       "title": "Protupožarne stepenice i <span>evakuacijski putevi</span>",
       "sub": "Vanjske čelične protupožarne i evakuacijske stepenice s podestima i ogradom – s protukliznim gazištima, montirane na objektu."
@@ -757,14 +757,14 @@ BTS.services = [
       "text": "Pošaljite projekat ili tlocrt objekta s visinom etaža – pripremit ćemo ponudu."
     },
     "photo": {
-      "src": "../slike/storitve/pozarne-stopnice.jpg",
-      "small": "../slike/storitve/pozarne-stopnice-1200.jpg",
+      "src": "../slike/storitve/pozarne-stopnice.webp",
+      "small": "../slike/storitve/pozarne-stopnice-1200.webp",
       "alt": "Vanjske protupožarne stepenice na proizvodnoj hali",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/pozarne_stopnice.jpg",
+      "image": "../3d/scene/pozarne_stopnice.webp",
       "alt": "Dvokrake protupožarne stepenice",
       "dim": "H = 3 240 mm",
       "text": "Vanjske evakuacijske stepenice s podestima, izrađene po zahtjevima zaštite od požara.",
@@ -788,7 +788,7 @@ BTS.services = [
       "description": "Čelične konstrukcije po mjeri – radne platforme, nosači, mostići i fasadne podkonstrukcije. Zavarivanje po SIST EN 1090-2, EXC 2."
     },
     "hero": {
-      "image": "../slike/storitve/konstrukcije.jpg",
+      "image": "../slike/storitve/konstrukcije.webp",
       "crumb": "Čelične konstrukcije po mjeri",
       "title": "Čelične konstrukcije <span>po mjeri</span>",
       "sub": "Radne platforme, nosači, mostići i fasadne podkonstrukcije – izrađeni po statičkom proračunu i zavareni po SIST EN 1090-2."
@@ -910,14 +910,14 @@ BTS.services = [
       "text": "Pošaljite nacrte ili mjere – pripremit ćemo ponudu s rokom izrade i montaže."
     },
     "photo": {
-      "src": "../slike/storitve/konstrukcije.jpg",
-      "small": "../slike/storitve/konstrukcije-1200.jpg",
+      "src": "../slike/storitve/konstrukcije.webp",
+      "small": "../slike/storitve/konstrukcije-1200.webp",
       "alt": "Industrijska čelična konstrukcija s platformama i stepenicama",
       "kind": "stock",
       "credit": "Ryan Lansdown / Pexels"
     },
     "tile": {
-      "image": "../3d/scene/ploscad_stopnice.jpg",
+      "image": "../3d/scene/ploscad_stopnice.webp",
       "alt": "Radna platforma sa stepenicama",
       "dim": "H = 2 000 mm",
       "text": "Platforme, nosači, mostići i fasadne podkonstrukcije za nove i postojeće objekte.",
@@ -941,7 +941,7 @@ BTS.services = [
       "description": "Bravarski radovi po mjeri – ulazna vrata, sigurnosne rešetke, poštanski sandučići, žardinjere te popravci i obnove metalnih elemenata."
     },
     "hero": {
-      "image": "../slike/storitve/kljucavnicarska-dela.jpg",
+      "image": "../slike/storitve/kljucavnicarska-dela.webp",
       "crumb": "Bravarski radovi i obrada metala",
       "title": "Bravarski radovi <span>i obrada metala</span>",
       "sub": "Ulazna vrata, sigurnosne rešetke, poštanski sandučići, žardinjere i drugi metalni dijelovi po mjeri te popravke postojećih elemenata."
@@ -1055,14 +1055,14 @@ BTS.services = [
       "text": "Pošaljite skicu, fotografiju ili opis – pripremit ćemo ponudu s rokom izrade."
     },
     "photo": {
-      "src": "../slike/storitve/kljucavnicarska-dela.jpg",
-      "small": "../slike/storitve/kljucavnicarska-dela-1200.jpg",
+      "src": "../slike/storitve/kljucavnicarska-dela.webp",
+      "small": "../slike/storitve/kljucavnicarska-dela-1200.webp",
       "alt": "Zavarivanje čeličnog okvira u radionici",
       "kind": "stock",
       "credit": "Jafar Gidado / Pexels"
     },
     "tile": {
-      "image": "../3d/scene/vhodna_vrata.jpg",
+      "image": "../3d/scene/vhodna_vrata.webp",
       "alt": "Ulazna vrata sa šipkama i poštanskim sandučićem",
       "dim": "B = 1 100 mm",
       "text": "Ulazna vrata, sigurnosne rešetke, poštanski sandučići, žardinjere i drugi komadi po mjeri.",

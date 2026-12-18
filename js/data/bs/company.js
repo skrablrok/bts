@@ -255,13 +255,13 @@ BTS.company = {
   },
   "photos": {
     "workshop": {
-      "src": "../slike/delavnica.jpg",
+      "src": "../slike/delavnica.webp",
       "alt": "Zavarivanje čelične konstrukcije",
       "caption": "Zavarivanje i obrada metala",
       "stock": true
     },
     "team": {
-      "src": "../slike/ekipa.jpg",
+      "src": "../slike/ekipa.webp",
       "alt": "Rezanje čelika ugaonom brusilicom",
       "caption": "Precizna obrada čelika",
       "stock": true

@@ -255,13 +255,13 @@ BTS.company = {
   },
   "photos": {
     "workshop": {
-      "src": "../slike/delavnica.jpg",
+      "src": "../slike/delavnica.webp",
       "alt": "Welding a steel structure",
       "caption": "Welding and metalworking",
       "stock": true
     },
     "team": {
-      "src": "../slike/ekipa.jpg",
+      "src": "../slike/ekipa.webp",
       "alt": "Cutting steel with an angle grinder",
       "caption": "Precision steel processing",
       "stock": true

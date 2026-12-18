@@ -45,7 +45,7 @@ BTS.services = [
       "description": "Kovinske ograje po meri – balkonske, stopniščne, terasne in dvoriščne. Izmera na objektu, izdelava v lastni delavnici in montaža."
     },
     "hero": {
-      "image": "slike/storitve/ograje.jpg",
+      "image": "slike/storitve/ograje.webp",
       "crumb": "Ograje po meri",
       "title": "Ograje po <span>meri</span>",
       "sub": "Balkonske, stopniščne, terasne in dvoriščne ograje po meri – izmerjene na objektu, izdelane v lastni delavnici in montirane na mestu."
@@ -124,14 +124,14 @@ BTS.services = [
       "text": "Pošljite približne dolžine in fotografijo mesta montaže – pripravimo predlog in ponudbo."
     },
     "photo": {
-      "src": "slike/storitve/ograje.jpg",
-      "small": "slike/storitve/ograje-1200.jpg",
+      "src": "slike/storitve/ograje.webp",
+      "small": "slike/storitve/ograje-1200.webp",
       "alt": "Ograja z vodoravnimi lamelami pred sodobno hišo",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "3d/scene/ograja_panel.jpg",
+      "image": "3d/scene/ograja_panel.webp",
       "alt": "Ograjni panel s ploskimi deskami",
       "dim": "L = 2 100 mm",
       "text": "Balkonske, stopniščne, terasne in dvoriščne ograje po meri.",
@@ -158,7 +158,7 @@ BTS.services = [
       "description": "Samonosna in tirna dvoriščna drsna vrata po meri – ročna ali avtomatska, usklajena z ograjo. Izdelava, montaža in popravila."
     },
     "hero": {
-      "image": "slike/storitve/drsna-vrata.jpg",
+      "image": "slike/storitve/drsna-vrata.webp",
       "crumb": "Drsna vrata po meri",
       "title": "Drsna vrata <span>po meri</span>",
       "sub": "Samonosna in tirna drsna vrata za dvorišča, poslovne objekte in industrijo – z ročnim ali elektromotornim pogonom."
@@ -245,14 +245,14 @@ BTS.services = [
       "text": "Pošljite širino prehoda in fotografijo dovoza – predlagamo izvedbo in pripravimo ponudbo."
     },
     "photo": {
-      "src": "slike/storitve/drsna-vrata.jpg",
-      "small": "slike/storitve/drsna-vrata-1200.jpg",
+      "src": "slike/storitve/drsna-vrata.webp",
+      "small": "slike/storitve/drsna-vrata-1200.webp",
       "alt": "Samonosna drsna vrata z lamelnim polnilom na industrijskem dvorišču",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "3d/scene/drsna_vrata_zaluzija.jpg",
+      "image": "3d/scene/drsna_vrata_zaluzija.webp",
       "alt": "Samonosna drsna vrata z žaluzijskim polnilom",
       "dim": "L = 4 400 mm",
       "text": "Samonosna in tirna drsna vrata za dvorišča in industrijo, ročna ali z avtomatiko.",
@@ -279,7 +279,7 @@ BTS.services = [
       "description": "Kovinski nadstreški po meri – nadstrešnice za avto, vhodni nadstreški in pokritja dvorišč. Izmera, izdelava in montaža."
     },
     "hero": {
-      "image": "slike/storitve/nadstreski.jpg",
+      "image": "slike/storitve/nadstreski.webp",
       "crumb": "Nadstreški po meri",
       "title": "Nadstreški <span>po meri</span>",
       "sub": "Nadstrešnice za avto, vhodni nadstreški in pokritja dvorišč – jeklena konstrukcija po meri objekta, izdelana v lastni delavnici in montirana na mestu."
@@ -358,14 +358,14 @@ BTS.services = [
       "text": "Pošljite fotografijo mesta in približne mere – predlagamo izvedbo in pripravimo ponudbo."
     },
     "photo": {
-      "src": "slike/storitve/nadstreski.jpg",
-      "small": "slike/storitve/nadstreski-1200.jpg",
+      "src": "slike/storitve/nadstreski.webp",
+      "small": "slike/storitve/nadstreski-1200.webp",
       "alt": "Jeklena nadstrešnica za avto z lesenim stropom ob sodobni hiši",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "3d/scene/nadstresek_avto.jpg",
+      "image": "3d/scene/nadstresek_avto.webp",
       "alt": "Nadstrešnica za avto z letvičnim stropom",
       "dim": "3 200 × 5 400 mm",
       "text": "Nadstrešnice za avto, vhodni nadstreški in pokritja dvorišč po meri objekta.",
@@ -392,7 +392,7 @@ BTS.services = [
       "description": "Kovinske in jeklene stopnice po meri – ravne, dvoramne, zavite in spiralne, notranje in zunanje. Izmera, izdelava in montaža."
     },
     "hero": {
-      "image": "slike/storitve/stopnice.jpg",
+      "image": "slike/storitve/stopnice.webp",
       "crumb": "Kovinske stopnice po meri",
       "title": "Kovinske stopnice <span>po meri</span>",
       "sub": "Ravne, zavite in spiralne stopnice po meri – izdelane za vaš prostor."
@@ -471,14 +471,14 @@ BTS.services = [
       "text": "Pošljite višino etaže, tloris ali fotografijo prostora – predlagamo obliko in pripravimo ponudbo."
     },
     "photo": {
-      "src": "slike/storitve/stopnice.jpg",
-      "small": "slike/storitve/stopnice-1200.jpg",
+      "src": "slike/storitve/stopnice.webp",
+      "small": "slike/storitve/stopnice-1200.webp",
       "alt": "Notranje stopnice s centralnim jeklenim nosilcem",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "3d/scene/stopnice.jpg",
+      "image": "3d/scene/stopnice.webp",
       "alt": "Stopnice s centralnim nosilcem",
       "dim": "9 × 180 mm",
       "text": "Notranje in zunanje stopnice – ravne, zavite ali spiralne, z nastopi po meri.",
@@ -505,7 +505,7 @@ BTS.services = [
       "description": "Jeklene požarne in evakuacijske stopnice po SIST EN 1090-2, EXC 2 – s podesti, ograjo in protizdrsnimi nastopi. Izdelava in montaža."
     },
     "hero": {
-      "image": "slike/storitve/pozarne-stopnice.jpg",
+      "image": "slike/storitve/pozarne-stopnice.webp",
       "crumb": "Požarne stopnice in evakuacijske poti",
       "title": "Požarne stopnice in <span>evakuacijske poti</span>",
       "sub": "Zunanje jeklene požarne in evakuacijske stopnice s podesti in ograjo – s protizdrsnimi nastopi, montirane na objektu."
@@ -584,14 +584,14 @@ BTS.services = [
       "text": "Pošljite projekt ali tloris objekta z višino etaž – pripravimo ponudbo."
     },
     "photo": {
-      "src": "slike/storitve/pozarne-stopnice.jpg",
-      "small": "slike/storitve/pozarne-stopnice-1200.jpg",
+      "src": "slike/storitve/pozarne-stopnice.webp",
+      "small": "slike/storitve/pozarne-stopnice-1200.webp",
       "alt": "Zunanje požarne stopnice na proizvodni hali",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "3d/scene/pozarne_stopnice.jpg",
+      "image": "3d/scene/pozarne_stopnice.webp",
       "alt": "Dvoramne požarne stopnice",
       "dim": "H = 3 240 mm",
       "text": "Zunanje evakuacijske stopnice s podesti, izdelane po zahtevah požarne varnosti.",
@@ -618,7 +618,7 @@ BTS.services = [
       "description": "Jeklene konstrukcije po meri – delovne ploščadi, nosilci, mostički in fasadne podkonstrukcije. Varjenje po SIST EN 1090-2, EXC 2."
     },
     "hero": {
-      "image": "slike/storitve/konstrukcije.jpg",
+      "image": "slike/storitve/konstrukcije.webp",
       "crumb": "Jeklene konstrukcije po meri",
       "title": "Jeklene konstrukcije <span>po meri</span>",
       "sub": "Delovne ploščadi, nosilci, mostički in fasadne podkonstrukcije – izdelani po statičnem izračunu in varjeni po SIST EN 1090-2."
@@ -697,14 +697,14 @@ BTS.services = [
       "text": "Pošljite načrte ali mere – pripravimo ponudbo z rokom izdelave in montaže."
     },
     "photo": {
-      "src": "slike/storitve/konstrukcije.jpg",
-      "small": "slike/storitve/konstrukcije-1200.jpg",
+      "src": "slike/storitve/konstrukcije.webp",
+      "small": "slike/storitve/konstrukcije-1200.webp",
       "alt": "Industrijska jeklena konstrukcija s ploščadmi in stopnicami",
       "kind": "stock",
       "credit": "Ryan Lansdown / Pexels"
     },
     "tile": {
-      "image": "3d/scene/ploscad_stopnice.jpg",
+      "image": "3d/scene/ploscad_stopnice.webp",
       "alt": "Delovna ploščad s stopnicami",
       "dim": "H = 2 000 mm",
       "text": "Ploščadi, nosilci, mostički in fasadne podkonstrukcije za nove in obstoječe objekte.",
@@ -731,7 +731,7 @@ BTS.services = [
       "description": "Ključavničarska dela po meri – vhodna vrata, varnostne rešetke, nabiralniki, korita ter popravila in obnove kovinskih elementov."
     },
     "hero": {
-      "image": "slike/storitve/kljucavnicarska-dela.jpg",
+      "image": "slike/storitve/kljucavnicarska-dela.webp",
       "crumb": "Ključavničarska dela in kovinarstvo",
       "title": "Ključavničarska dela <span>in kovinarstvo</span>",
       "sub": "Vhodna vrata, varnostne rešetke, nabiralniki, korita in drugi kovinski kosi po meri ter popravila obstoječih elementov."
@@ -802,14 +802,14 @@ BTS.services = [
       "text": "Pošljite skico, fotografijo ali opis – pripravimo ponudbo z rokom izdelave."
     },
     "photo": {
-      "src": "slike/storitve/kljucavnicarska-dela.jpg",
-      "small": "slike/storitve/kljucavnicarska-dela-1200.jpg",
+      "src": "slike/storitve/kljucavnicarska-dela.webp",
+      "small": "slike/storitve/kljucavnicarska-dela-1200.webp",
       "alt": "Varjenje jeklenega okvirja v delavnici",
       "kind": "stock",
       "credit": "Jafar Gidado / Pexels"
     },
     "tile": {
-      "image": "3d/scene/vhodna_vrata.jpg",
+      "image": "3d/scene/vhodna_vrata.webp",
       "alt": "Vhodna vrata s palicami in nabiralnikom",
       "dim": "B = 1 100 mm",
       "text": "Vhodna vrata, varnostne rešetke, nabiralniki, korita in drugi kosi po meri.",

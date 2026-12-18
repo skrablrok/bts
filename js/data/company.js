@@ -178,8 +178,8 @@ BTS.company = {
      Zato napis ne trdi, da gre za našo delavnico. Ko dobiš prave fotografije,
      jih shrani pod istim imenom (ali spremeni src) in nastavi stock: false. */
   photos: {
-    workshop: { src: 'slike/delavnica.jpg', alt: 'Varjenje jeklene konstrukcije', caption: 'Varjenje in obdelava kovin', stock: true },     // TODO: prava fotografija delavnice 2400 × 1000
-    team:     { src: 'slike/ekipa.jpg', alt: 'Rezanje jekla s kotno brusilko', caption: 'Natančna obdelava jekla', stock: true }              // TODO: fotografija ekipe pri delu 2400 × 1000
+    workshop: { src: 'slike/delavnica.webp', alt: 'Varjenje jeklene konstrukcije', caption: 'Varjenje in obdelava kovin', stock: true },     // TODO: prava fotografija delavnice 2400 × 1000
+    team:     { src: 'slike/ekipa.webp', alt: 'Rezanje jekla s kotno brusilko', caption: 'Natančna obdelava jekla', stock: true }              // TODO: fotografija ekipe pri delu 2400 × 1000
   },
 
   /* ---------- PRIPOROČILA STRANK ----------

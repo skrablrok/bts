@@ -30,7 +30,12 @@ function setTabs(i) {
   tabs.forEach((t, k) => t.setAttribute('aria-selected', k === i ? 'true' : 'false'));
   if (specEl) specEl.innerHTML = `<b>${MODELS[i].name}</b>${MODELS[i].spec}`;
 }
-function showStill(i) { if (still) still.src = `${ROOT}3d/scene/${MODELS[i].file}.jpg`; }
+function showStill(i) {
+  if (!still) return;
+  const f = `${ROOT}3d/scene/${MODELS[i].file}`;
+  still.srcset = `${f}-800.webp 800w, ${f}.webp 1500w`;
+  still.src = `${f}.webp`;
+}
 
 tabs.forEach((t, i) => t.addEventListener('click', () => {
   current = i; setTabs(i);
@@ -53,11 +58,21 @@ if (stage && !REDUCED) setInterval(() => {
   current = (current + 1) % MODELS.length; setTabs(current); showStill(current);
 }, HOLD * 1000);
 
-// start 3D only after the page (text, photo, fonts) has loaded
+// 3D se zažene šele ob prvem premiku miške, dotiku, drsenju ali tipki (ali po 6 s brez dejanja).
+// Do takrat je viden fotografski posnetek istega modela. Tako nalaganje 3D (≈700 KB three.js, senčila, model)
+// ne blokira strani med prvim nalaganjem – to močno zniža TBT v PageSpeed/Lighthouse.
 function start() {
   if (!stage || !wants3D()) return;
-  const go = () => init().catch(() => {});
-  if ('requestIdleCallback' in window) requestIdleCallback(go, { timeout: 1500 }); else setTimeout(go, 200);
+  let started = false;
+  const evs = ['pointermove', 'pointerdown', 'touchstart', 'wheel', 'scroll', 'keydown'];
+  const go = () => {
+    if (started) return; started = true;
+    evs.forEach((e) => removeEventListener(e, go, { passive: true }));
+    const run = () => init().catch(() => {});
+    if ('requestIdleCallback' in window) requestIdleCallback(run, { timeout: 600 }); else setTimeout(run, 50);
+  };
+  evs.forEach((e) => addEventListener(e, go, { passive: true, once: true }));
+  setTimeout(go, 6000);
 }
 if (document.readyState === 'complete') start(); else addEventListener('load', start, { once: true });
 

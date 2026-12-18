@@ -15,7 +15,7 @@ BTS.services = [
       "description": "Custom metal fences and railings – balcony, stair, terrace and yard. Measured on site, made in our own workshop and installed."
     },
     "hero": {
-      "image": "../slike/storitve/ograje.jpg",
+      "image": "../slike/storitve/ograje.webp",
       "crumb": "Custom fences",
       "title": "Fences <span>made to measure</span>",
       "sub": "Custom balcony, stair, terrace and garden fences – measured on site, made in our own workshop and installed in place."
@@ -137,14 +137,14 @@ BTS.services = [
       "text": "Send approximate lengths and a photo of the installation spot – we will prepare a proposal and a quote."
     },
     "photo": {
-      "src": "../slike/storitve/ograje.jpg",
-      "small": "../slike/storitve/ograje-1200.jpg",
+      "src": "../slike/storitve/ograje.webp",
+      "small": "../slike/storitve/ograje-1200.webp",
       "alt": "Fence with horizontal louvres in front of a modern house",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/ograja_panel.jpg",
+      "image": "../3d/scene/ograja_panel.webp",
       "alt": "Fence panel with flat boards",
       "dim": "L = 2 100 mm",
       "text": "Custom balcony, stair, terrace and garden fences.",
@@ -168,7 +168,7 @@ BTS.services = [
       "description": "Custom cantilever and track sliding gates for driveways – manual or automatic, matched to the fence. Manufacture, installation and repairs."
     },
     "hero": {
-      "image": "../slike/storitve/drsna-vrata.jpg",
+      "image": "../slike/storitve/drsna-vrata.webp",
       "crumb": "Custom sliding gates",
       "title": "Sliding gates <span>made to measure</span>",
       "sub": "Cantilever and track sliding gates for yards, commercial buildings and industry – manual or with an electric motor drive."
@@ -298,14 +298,14 @@ BTS.services = [
       "text": "Send the opening width and a photo of the driveway – we will suggest a version and prepare a quote."
     },
     "photo": {
-      "src": "../slike/storitve/drsna-vrata.jpg",
-      "small": "../slike/storitve/drsna-vrata-1200.jpg",
+      "src": "../slike/storitve/drsna-vrata.webp",
+      "small": "../slike/storitve/drsna-vrata-1200.webp",
       "alt": "Cantilever sliding gate with slatted infill in an industrial yard",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/drsna_vrata_zaluzija.jpg",
+      "image": "../3d/scene/drsna_vrata_zaluzija.webp",
       "alt": "Cantilever sliding gate with louvre infill",
       "dim": "L = 4 400 mm",
       "text": "Cantilever and track sliding gates for yards and industry, manual or automated.",
@@ -329,7 +329,7 @@ BTS.services = [
       "description": "Custom metal canopies – carports, entrance canopies and yard roofs. Measuring, manufacture and installation."
     },
     "hero": {
-      "image": "../slike/storitve/nadstreski.jpg",
+      "image": "../slike/storitve/nadstreski.webp",
       "crumb": "Custom canopies",
       "title": "Canopies <span>made to measure</span>",
       "sub": "Carports, entrance canopies and yard covers – a steel structure made to fit the building, built in our own workshop and installed on site."
@@ -451,14 +451,14 @@ BTS.services = [
       "text": "Send a photo of the spot and approximate dimensions – we will suggest a version and prepare a quote."
     },
     "photo": {
-      "src": "../slike/storitve/nadstreski.jpg",
-      "small": "../slike/storitve/nadstreski-1200.jpg",
+      "src": "../slike/storitve/nadstreski.webp",
+      "small": "../slike/storitve/nadstreski-1200.webp",
       "alt": "Steel carport with a timber ceiling next to a modern house",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/nadstresek_avto.jpg",
+      "image": "../3d/scene/nadstresek_avto.webp",
       "alt": "Carport with a slatted ceiling",
       "dim": "3 200 × 5 400 mm",
       "text": "Carports, entrance canopies and yard covers made to fit the building.",
@@ -482,7 +482,7 @@ BTS.services = [
       "description": "Custom metal and steel stairs – straight, two-flight, winder and spiral, indoor and outdoor. Measuring, manufacture and installation."
     },
     "hero": {
-      "image": "../slike/storitve/stopnice.jpg",
+      "image": "../slike/storitve/stopnice.webp",
       "crumb": "Custom metal stairs",
       "title": "Metal stairs <span>made to measure</span>",
       "sub": "Straight, winding and spiral stairs made to measure – built for your space."
@@ -604,14 +604,14 @@ BTS.services = [
       "text": "Send the floor height, a floor plan or a photo of the space – we will suggest a design and prepare a quote."
     },
     "photo": {
-      "src": "../slike/storitve/stopnice.jpg",
-      "small": "../slike/storitve/stopnice-1200.jpg",
+      "src": "../slike/storitve/stopnice.webp",
+      "small": "../slike/storitve/stopnice-1200.webp",
       "alt": "Indoor stairs with a central steel stringer",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/stopnice.jpg",
+      "image": "../3d/scene/stopnice.webp",
       "alt": "Stairs with a central stringer",
       "dim": "9 × 180 mm",
       "text": "Indoor and outdoor stairs – straight, winding or spiral, with treads made to measure.",
@@ -635,7 +635,7 @@ BTS.services = [
       "description": "Steel fire escape and evacuation stairs to SIST EN 1090-2, EXC 2 – with landings, railings and anti-slip treads. Manufacture and installation."
     },
     "hero": {
-      "image": "../slike/storitve/pozarne-stopnice.jpg",
+      "image": "../slike/storitve/pozarne-stopnice.webp",
       "crumb": "Fire escape stairs and escape routes",
       "title": "Fire escape stairs and <span>escape routes</span>",
       "sub": "External steel fire and escape stairs with landings and railings – with non-slip treads, installed on site."
@@ -757,14 +757,14 @@ BTS.services = [
       "text": "Send the design or floor plan of the building with floor heights – we will prepare a quote."
     },
     "photo": {
-      "src": "../slike/storitve/pozarne-stopnice.jpg",
-      "small": "../slike/storitve/pozarne-stopnice-1200.jpg",
+      "src": "../slike/storitve/pozarne-stopnice.webp",
+      "small": "../slike/storitve/pozarne-stopnice-1200.webp",
       "alt": "External fire escape stairs on a production hall",
       "kind": "ai",
       "credit": "Canva AI"
     },
     "tile": {
-      "image": "../3d/scene/pozarne_stopnice.jpg",
+      "image": "../3d/scene/pozarne_stopnice.webp",
       "alt": "Dog-leg fire escape stairs",
       "dim": "H = 3 240 mm",
       "text": "External escape stairs with landings, made to fire safety requirements.",
@@ -788,7 +788,7 @@ BTS.services = [
       "description": "Custom steel structures – work platforms, beams, walkways and facade substructures. Welding to SIST EN 1090-2, EXC 2."
     },
     "hero": {
-      "image": "../slike/storitve/konstrukcije.jpg",
+      "image": "../slike/storitve/konstrukcije.webp",
       "crumb": "Custom steel structures",
       "title": "Steel structures <span>made to measure</span>",
       "sub": "Work platforms, beams, walkways and facade substructures – made to structural calculations and welded to SIST EN 1090-2."
@@ -910,14 +910,14 @@ BTS.services = [
       "text": "Send the plans or dimensions – we will prepare a quote with manufacturing and installation times."
     },
     "photo": {
-      "src": "../slike/storitve/konstrukcije.jpg",
-      "small": "../slike/storitve/konstrukcije-1200.jpg",
+      "src": "../slike/storitve/konstrukcije.webp",
+      "small": "../slike/storitve/konstrukcije-1200.webp",
       "alt": "Industrial steel structure with platforms and stairs",
       "kind": "stock",
       "credit": "Ryan Lansdown / Pexels"
     },
     "tile": {
-      "image": "../3d/scene/ploscad_stopnice.jpg",
+      "image": "../3d/scene/ploscad_stopnice.webp",
       "alt": "Work platform with stairs",
       "dim": "H = 2 000 mm",
       "text": "Platforms, beams, walkways and facade substructures for new and existing buildings.",
@@ -941,7 +941,7 @@ BTS.services = [
       "description": "Custom locksmith work – entrance doors, security grilles, mailboxes, planters, plus repair and refurbishment of metal elements."
     },
     "hero": {
-      "image": "../slike/storitve/kljucavnicarska-dela.jpg",
+      "image": "../slike/storitve/kljucavnicarska-dela.webp",
       "crumb": "Locksmith work and metalwork",
       "title": "Locksmith work <span>and metalwork</span>",
       "sub": "Custom entrance doors, security grilles, letterboxes, planters and other metal pieces, plus repairs to existing elements."
@@ -1055,14 +1055,14 @@ BTS.services = [
       "text": "Send a sketch, photo or description – we will prepare a quote with the lead time."
     },
     "photo": {
-      "src": "../slike/storitve/kljucavnicarska-dela.jpg",
-      "small": "../slike/storitve/kljucavnicarska-dela-1200.jpg",
+      "src": "../slike/storitve/kljucavnicarska-dela.webp",
+      "small": "../slike/storitve/kljucavnicarska-dela-1200.webp",
       "alt": "Welding a steel frame in the workshop",
       "kind": "stock",
       "credit": "Jafar Gidado / Pexels"
     },
     "tile": {
-      "image": "../3d/scene/vhodna_vrata.jpg",
+      "image": "../3d/scene/vhodna_vrata.webp",
       "alt": "Entrance door with bars and a letterbox",
       "dim": "B = 1 100 mm",
       "text": "Entrance doors, security grilles, letterboxes, planters and other custom pieces.",

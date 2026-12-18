@@ -107,6 +107,8 @@ function rebase(html) {
     if (/^js\/data\/[a-z]+\.js$/.test(u)) return m;               // handled separately
     return ` ${a}="${ASSET.test(u) || /^favicon\.ico$/.test(u) ? '../' + u : u}"`;
   });
+  html = html.replace(/\s(srcset|imagesrcset)="([^"]+)"/g, (m, a, v) =>          // več slik: "pot 800w, pot 1500w"
+    ` ${a}="${v.split(',').map((part) => { const t = part.trim().split(/\s+/); if (!/^(https?:|\/\/|data:|\.\.\/)/.test(t[0])) t[0] = fix(t[0]); return t.join(' '); }).join(', ')}"`);
   html = html.replace(/url\((['"]?)([^'")]+)\1\)/g, (m, q, u) => `url(${q}${fix(u)}${q})`);
   html = html.replace(/(<meta property="og:image" content=")(?!https?:)([^"]+)"/, (m, a, u) => a + fix(u) + '"');
   html = html.replace(/"\.\/js\//g, '"../js/');                    // importmap

@@ -14,6 +14,8 @@
   position: absolute; inset: 0; z-index: -2;
   background-size: cover; background-position: center 60%;
 }
+/* telefoni: manjša uvodna slika (800 px), če jo stran ponudi (--bg-sm) – hitrejše nalaganje */
+@media (max-width: 760px) { .page-hero__bg[style*="--bg-sm"] { background-image: var(--bg-sm) !important; } }
 .page-hero__overlay {
   position: absolute; inset: 0; z-index: -1;
   background: linear-gradient(180deg, rgba(10,15,30,0) 30%, rgba(10,15,30,.55) 62%, rgba(10,15,30,.92) 100%);
